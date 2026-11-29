@@ -1,27 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070614" />
   <meta name="color-scheme" content="dark" />
-  
+
   <title>Ghost Chat — Decentralized P2P Encrypted Messenger &amp; Desktop Companion</title>
-  <meta name="description" content="Ghost Chat is a serverless peer-to-peer encrypted messaging platform for Android, iOS, Windows, macOS, and Linux. Zero central servers, zero cloud databases, zero metadata collection. Powered by Waku P2P mesh &amp; X25519 ChaCha20-Poly1305 encryption." />
-  
+  <meta name="description"
+    content="Ghost Chat is a serverless peer-to-peer encrypted messaging platform for Android, iOS, Windows, macOS, and Linux. Zero central servers, zero cloud databases, zero metadata collection. Powered by Waku P2P mesh &amp; X25519 ChaCha20-Poly1305 encryption." />
+
   <meta property="og:title" content="Ghost Chat — Decentralized P2P Encrypted Messenger" />
-  <meta property="og:description" content="Zero central servers. Zero phone numbers. Multi-device companion linking for Windows, macOS, Linux, iOS &amp; Android. 100% peer-to-peer end-to-end encrypted." />
+  <meta property="og:description"
+    content="Zero central servers. Zero phone numbers. Multi-device companion linking for Windows, macOS, Linux, iOS &amp; Android. 100% peer-to-peer end-to-end encrypted." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://juvianstudio.github.io/ghostchat/" />
 
   <!-- Favicon & Mobile Touch Icons -->
   <link rel="icon" href="https://i.imgur.com/Fom6god.png" type="image/png" />
   <link rel="apple-touch-icon" href="https://i.imgur.com/Fom6god.png" />
-  
+
   <!-- Premium Typography (Outfit, Plus Jakarta Sans, JetBrains Mono) & FontAwesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <style>
@@ -63,7 +68,7 @@
 
     body {
       background: var(--bg-dark);
-      background-image: 
+      background-image:
         radial-gradient(ellipse at 15% 15%, rgba(121, 40, 202, 0.22) 0%, transparent 45%),
         radial-gradient(ellipse at 85% 35%, rgba(0, 240, 255, 0.15) 0%, transparent 50%),
         radial-gradient(ellipse at 50% 80%, rgba(255, 0, 128, 0.12) 0%, transparent 50%);
@@ -270,7 +275,9 @@
     }
 
     @media (max-width: 860px) {
-      .nav-links a:not(.btn-discord-nav):not(.btn-download-nav) { display: none; }
+      .nav-links a:not(.btn-discord-nav):not(.btn-download-nav) {
+        display: none;
+      }
     }
 
     /* LAYOUT CONTAINER */
@@ -335,8 +342,17 @@
     }
 
     @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.5; }
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.4);
+        opacity: 0.5;
+      }
     }
 
     .hero-heading {
@@ -540,13 +556,23 @@
     }
 
     @keyframes floatTag1 {
-      0% { transform: translateY(0px); }
-      100% { transform: translateY(-8px); }
+      0% {
+        transform: translateY(0px);
+      }
+
+      100% {
+        transform: translateY(-8px);
+      }
     }
 
     @keyframes floatTag2 {
-      0% { transform: translateY(0px); }
-      100% { transform: translateY(8px); }
+      0% {
+        transform: translateY(0px);
+      }
+
+      100% {
+        transform: translateY(8px);
+      }
     }
 
     /* DEEP LINK INVITE CARD */
@@ -639,7 +665,8 @@
       opacity: 0.65;
     }
 
-    .thumb-pill:hover, .thumb-pill.active {
+    .thumb-pill:hover,
+    .thumb-pill.active {
       opacity: 1;
       transform: translateY(-8px);
       border-color: var(--accent-cyan);
@@ -797,8 +824,15 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .tab-content h2 {
@@ -902,12 +936,28 @@
       transform: translateY(-50%) scale(1.12);
     }
 
-    .prev-btn { left: 2.5rem; }
-    .next-btn { right: 2.5rem; }
+    .prev-btn {
+      left: 2.5rem;
+    }
+
+    .next-btn {
+      right: 2.5rem;
+    }
 
     @media (max-width: 640px) {
-      .prev-btn { left: 0.6rem; width: 44px; height: 44px; font-size: 1.1rem; }
-      .next-btn { right: 0.6rem; width: 44px; height: 44px; font-size: 1.1rem; }
+      .prev-btn {
+        left: 0.6rem;
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+      }
+
+      .next-btn {
+        right: 0.6rem;
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+      }
     }
 
     .lightbox-counter-badge {
@@ -1048,13 +1098,16 @@
       width: 8px;
       height: 8px;
     }
+
     ::-webkit-scrollbar-track {
       background: var(--bg-dark);
     }
+
     ::-webkit-scrollbar-thumb {
       background: rgba(121, 40, 202, 0.4);
       border-radius: 4px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: var(--accent-cyan);
     }
@@ -1213,18 +1266,40 @@
     }
 
     /* RESPONSIVE MEDIA QUERIES FOR MOBILE & TABLET */
-    html, body {
+    html,
+    body {
       -webkit-tap-highlight-color: transparent;
       max-width: 100vw;
     }
 
     @media (max-width: 860px) {
-      .nav-links { display: none; }
-      .mobile-hamburger-btn { display: flex; }
-      header { top: 0.6rem; padding: 0 0.75rem; }
-      nav { height: 58px; padding: 0 1rem; }
-      .nav-brand-text { font-size: 0.95rem; letter-spacing: 0.08em; }
-      .nav-logo-img { width: 32px; height: 32px; }
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-hamburger-btn {
+        display: flex;
+      }
+
+      header {
+        top: 0.6rem;
+        padding: 0 0.75rem;
+      }
+
+      nav {
+        height: 58px;
+        padding: 0 1rem;
+      }
+
+      .nav-brand-text {
+        font-size: 0.95rem;
+        letter-spacing: 0.08em;
+      }
+
+      .nav-logo-img {
+        width: 32px;
+        height: 32px;
+      }
 
       .hero-split {
         padding: 2.25rem 0 3rem;
@@ -1239,7 +1314,11 @@
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
       }
-      .carousel-thumb-bar::-webkit-scrollbar { display: none; }
+
+      .carousel-thumb-bar::-webkit-scrollbar {
+        display: none;
+      }
+
       .thumb-pill {
         width: 122px;
         height: 218px;
@@ -1247,24 +1326,49 @@
         scroll-snap-align: center;
       }
 
-      .features-section { padding: 3.5rem 0; }
-      .docs-section { padding: 3rem 0 4.5rem; }
-      .section-header { margin-bottom: 2.25rem; }
+      .features-section {
+        padding: 3.5rem 0;
+      }
+
+      .docs-section {
+        padding: 3rem 0 4.5rem;
+      }
+
+      .section-header {
+        margin-bottom: 2.25rem;
+      }
 
       .docs-portal-container {
         padding: 1.15rem;
         gap: 1.25rem;
         border-radius: 20px;
       }
+
       .tab-content {
         padding: 0.25rem 0.15rem;
         overflow-wrap: break-word;
         word-wrap: break-word;
       }
-      .tab-content h2 { font-size: 1.45rem; }
-      .tab-content h3 { font-size: 1.05rem; margin: 1.35rem 0 0.55rem; }
-      .tab-content p, .tab-content li { font-size: 0.9rem; line-height: 1.65; }
-      .tab-content code { word-break: break-all; font-size: 0.82rem; }
+
+      .tab-content h2 {
+        font-size: 1.45rem;
+      }
+
+      .tab-content h3 {
+        font-size: 1.05rem;
+        margin: 1.35rem 0 0.55rem;
+      }
+
+      .tab-content p,
+      .tab-content li {
+        font-size: 0.9rem;
+        line-height: 1.65;
+      }
+
+      .tab-content code {
+        word-break: break-all;
+        font-size: 0.82rem;
+      }
 
       /* Mobile Legal Sidebar Tabs - Horizontal Scrollable Segment Bar */
       .sidebar-tabs {
@@ -1277,7 +1381,11 @@
         scrollbar-width: none;
         border-bottom: 1px solid var(--border-light);
       }
-      .sidebar-tabs::-webkit-scrollbar { display: none; }
+
+      .sidebar-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
       .side-tab-btn {
         flex-shrink: 0;
         scroll-snap-align: start;
@@ -1295,6 +1403,7 @@
       footer {
         padding: 2.5rem 0 calc(2.5rem + env(safe-area-inset-bottom));
       }
+
       .footer-links {
         gap: 0.75rem 1.25rem;
         font-size: 0.86rem;
@@ -1305,6 +1414,7 @@
       .container {
         padding: 0 1rem;
       }
+
       .pill-status-badge {
         font-size: 0.68rem;
         padding: 0.35rem 0.85rem;
@@ -1314,24 +1424,29 @@
         justify-content: center;
         text-align: center;
       }
+
       .hero-heading {
         font-size: clamp(1.85rem, 8.2vw, 2.5rem);
         line-height: 1.14;
         margin-bottom: 1rem;
       }
+
       .hero-subtext {
         font-size: 0.94rem;
         line-height: 1.65;
         margin-bottom: 1.75rem;
       }
+
       .section-title {
         font-size: clamp(1.5rem, 6.8vw, 2rem);
       }
+
       .cta-row-stores {
         flex-direction: column;
         width: 100%;
         gap: 0.75rem;
       }
+
       .cta-row-stores .btn-primary {
         width: 100%;
         justify-content: center;
@@ -1339,6 +1454,7 @@
         padding: 0.85rem 1.25rem;
         font-size: 0.88rem;
       }
+
       .btn-discord-hero {
         width: 100%;
         justify-content: center;
@@ -1346,64 +1462,78 @@
         padding: 0.85rem 1.25rem;
         font-size: 0.88rem;
       }
+
       .hero-stage-right {
         width: 100%;
         padding: 0.5rem 0;
         overflow: hidden;
       }
+
       .phone-stage-glow {
         width: 240px;
         height: 240px;
       }
+
       .phone-mockup-frame {
         width: 235px;
         height: 480px;
         padding: 8px;
         border-radius: 34px;
       }
+
       .floating-feature-tag {
         font-size: 0.66rem;
         padding: 0.36rem 0.68rem;
       }
+
       .tag-top-left {
         left: 4px;
         top: 2%;
       }
+
       .tag-bottom-right {
         right: 4px;
         bottom: 2%;
       }
+
       .bento-grid {
         gap: 1rem;
       }
+
       .bento-card {
         padding: 1.35rem;
         border-radius: 18px;
       }
+
       .bento-icon {
         width: 46px;
         height: 46px;
         font-size: 1.2rem;
         margin-bottom: 1rem;
       }
+
       .bento-card h3 {
         font-size: 1.12rem;
       }
+
       .bento-card p {
         font-size: 0.88rem;
         line-height: 1.6;
       }
+
       #lightbox img {
         max-width: 92vw;
         max-height: 76vh;
         border-radius: 14px;
       }
+
       #lightbox-close {
         top: calc(0.85rem + env(safe-area-inset-top));
         right: 1rem;
         font-size: 2.2rem;
         padding: 0.25rem 0.5rem;
       }
+
       .modal-card {
         width: 92vw;
         padding: 1.75rem 1.35rem;
@@ -1411,6 +1541,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- FLOATING PILL HEADER -->
@@ -1429,11 +1560,16 @@
             Privacy &amp; Terms <i class="fa-solid fa-chevron-down nav-chevron"></i>
           </a>
           <div class="nav-dropdown-menu">
-            <a href="#privacy" onclick="switchTab(event, 'privacy')"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</a>
-            <a href="#terms" onclick="switchTab(event, 'terms')"><i class="fa-solid fa-file-contract"></i> Terms of Service</a>
-            <a href="#disclaimer" onclick="switchTab(event, 'disclaimer')"><i class="fa-solid fa-gavel"></i> Legal Disclaimer</a>
-            <a href="#delete-data" onclick="switchTab(event, 'delete-data')"><i class="fa-solid fa-trash-can"></i> Data Deletion Policy</a>
-            <a href="#support" onclick="switchTab(event, 'support')"><i class="fa-solid fa-circle-question"></i> Support &amp; Reviewer FAQ</a>
+            <a href="#privacy" onclick="switchTab(event, 'privacy')"><i class="fa-solid fa-shield-halved"></i> Privacy
+              Policy</a>
+            <a href="#terms" onclick="switchTab(event, 'terms')"><i class="fa-solid fa-file-contract"></i> Terms of
+              Service</a>
+            <a href="#disclaimer" onclick="switchTab(event, 'disclaimer')"><i class="fa-solid fa-gavel"></i> Legal
+              Disclaimer</a>
+            <a href="#delete-data" onclick="switchTab(event, 'delete-data')"><i class="fa-solid fa-trash-can"></i> Data
+              Deletion Policy</a>
+            <a href="#support" onclick="switchTab(event, 'support')"><i class="fa-solid fa-circle-question"></i> Support
+              &amp; Reviewer FAQ</a>
           </div>
         </li>
         <li>
@@ -1443,10 +1579,11 @@
         </li>
         <li class="nav-dropdown-wrapper">
           <a href="#download" class="btn-download-nav">
-            <i class="fa-solid fa-download"></i> Download <i class="fa-solid fa-chevron-down nav-chevron" style="font-size: 0.65rem; color: #FFF;"></i>
+            <i class="fa-solid fa-download"></i> Download <i class="fa-solid fa-chevron-down nav-chevron"
+              style="font-size: 0.65rem; color: #FFF;"></i>
           </a>
           <div class="nav-dropdown-menu download-dropdown-menu">
-            <a href="#" onclick="openComingSoon(event, 'Google Play (Android)')"><i class="fa-brands fa-google-play"></i> Android (Google Play)</a>
+            <a href="https://play.google.com/store/apps/details?id=com.juvianstudio.ghostchat" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google-play"></i> Android (Google Play)</a>
             <a href="#" onclick="openComingSoon(event, 'App Store (iOS)')"><i class="fa-brands fa-apple"></i> iOS (App Store)</a>
             <a href="#" onclick="openComingSoon(event, 'macOS Companion')"><i class="fa-brands fa-apple"></i> macOS (Companion)</a>
             <a href="#" onclick="openComingSoon(event, 'Windows Companion')"><i class="fa-brands fa-windows"></i> Windows (Companion)</a>
@@ -1474,36 +1611,48 @@
       </div>
 
       <div class="mobile-nav-links">
-        <a href="#features" onclick="closeMobileMenu()"><i class="fa-solid fa-network-wired"></i> Architecture Features</a>
-        <a href="#screenshots" onclick="closeMobileMenu()"><i class="fa-solid fa-mobile-screen"></i> Interface Showcase</a>
-        
+        <a href="#features" onclick="closeMobileMenu()"><i class="fa-solid fa-network-wired"></i> Architecture
+          Features</a>
+        <a href="#screenshots" onclick="closeMobileMenu()"><i class="fa-solid fa-mobile-screen"></i> Interface
+          Showcase</a>
+
         <div class="mobile-legal-group">
           <div class="mobile-group-title"><i class="fa-solid fa-shield-halved"></i> Compliance &amp; Legal</div>
-          <a href="#privacy" onclick="switchTab(event, 'privacy'); closeMobileMenu();"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</a>
-          <a href="#terms" onclick="switchTab(event, 'terms'); closeMobileMenu();"><i class="fa-solid fa-file-contract"></i> Terms of Service</a>
-          <a href="#disclaimer" onclick="switchTab(event, 'disclaimer'); closeMobileMenu();"><i class="fa-solid fa-gavel"></i> Legal Disclaimer</a>
-          <a href="#delete-data" onclick="switchTab(event, 'delete-data'); closeMobileMenu();"><i class="fa-solid fa-trash-can"></i> Data Deletion</a>
-          <a href="#support" onclick="switchTab(event, 'support'); closeMobileMenu();"><i class="fa-solid fa-circle-question"></i> Store Support &amp; FAQ</a>
+          <a href="#privacy" onclick="switchTab(event, 'privacy'); closeMobileMenu();"><i
+              class="fa-solid fa-shield-halved"></i> Privacy Policy</a>
+          <a href="#terms" onclick="switchTab(event, 'terms'); closeMobileMenu();"><i
+              class="fa-solid fa-file-contract"></i> Terms of Service</a>
+          <a href="#disclaimer" onclick="switchTab(event, 'disclaimer'); closeMobileMenu();"><i
+              class="fa-solid fa-gavel"></i> Legal Disclaimer</a>
+          <a href="#delete-data" onclick="switchTab(event, 'delete-data'); closeMobileMenu();"><i
+              class="fa-solid fa-trash-can"></i> Data Deletion</a>
+          <a href="#support" onclick="switchTab(event, 'support'); closeMobileMenu();"><i
+              class="fa-solid fa-circle-question"></i> Store Support &amp; FAQ</a>
         </div>
 
-        <a href="https://discord.gg/sCf68qus9z" target="_blank" class="btn-discord-nav" style="justify-content: center; margin-top: 0.4rem; padding: 0.75rem;">
+        <a href="https://discord.gg/sCf68qus9z" target="_blank" class="btn-discord-nav"
+          style="justify-content: center; margin-top: 0.4rem; padding: 0.75rem;">
           <i class="fa-brands fa-discord"></i> Discord Community
         </a>
 
         <div class="mobile-stores-row" style="flex-wrap: wrap; gap: 0.5rem;">
-          <a href="#" class="btn-primary" onclick="openComingSoon(event, 'Google Play (Android)'); closeMobileMenu();" style="flex: 1 1 45%; font-size: 0.8rem; padding: 0.7rem 0.5rem; justify-content: center;">
+          <a href="https://play.google.com/store/apps/details?id=com.juvianstudio.ghostchat" target="_blank" rel="noopener noreferrer" class="btn-primary" onclick="closeMobileMenu();" style="flex: 1 1 45%; font-size: 0.8rem; padding: 0.7rem 0.5rem; justify-content: center;">
             <i class="fa-brands fa-google-play"></i> Android
           </a>
-          <a href="#" class="btn-primary" onclick="openComingSoon(event, 'App Store (iOS)'); closeMobileMenu();" style="flex: 1 1 45%; font-size: 0.8rem; padding: 0.7rem 0.5rem; justify-content: center;">
+          <a href="#" class="btn-primary" onclick="openComingSoon(event, 'App Store (iOS)'); closeMobileMenu();"
+            style="flex: 1 1 45%; font-size: 0.8rem; padding: 0.7rem 0.5rem; justify-content: center;">
             <i class="fa-brands fa-apple"></i> iOS
           </a>
-          <a href="#" class="btn-primary" onclick="openComingSoon(event, 'macOS Companion'); closeMobileMenu();" style="flex: 1 1 30%; font-size: 0.8rem; padding: 0.7rem 0.5rem; justify-content: center;">
+          <a href="#" class="btn-primary" onclick="openComingSoon(event, 'macOS Companion'); closeMobileMenu();"
+            style="flex: 1 1 30%; font-size: 0.8rem; padding: 0.7rem 0.5rem; justify-content: center;">
             <i class="fa-brands fa-apple"></i> macOS
           </a>
-          <a href="#" class="btn-primary" onclick="openComingSoon(event, 'Windows Companion'); closeMobileMenu();" style="flex: 1 1 30%; font-size: 0.8rem; padding: 0.7rem 0.5rem; justify-content: center;">
+          <a href="#" class="btn-primary" onclick="openComingSoon(event, 'Windows Companion'); closeMobileMenu();"
+            style="flex: 1 1 30%; font-size: 0.8rem; padding: 0.7rem 0.5rem; justify-content: center;">
             <i class="fa-brands fa-windows"></i> Windows
           </a>
-          <a href="#" class="btn-primary" onclick="openComingSoon(event, 'Linux Companion'); closeMobileMenu();" style="flex: 1 1 30%; font-size: 0.8rem; padding: 0.7rem 0.5rem; justify-content: center;">
+          <a href="#" class="btn-primary" onclick="openComingSoon(event, 'Linux Companion'); closeMobileMenu();"
+            style="flex: 1 1 30%; font-size: 0.8rem; padding: 0.7rem 0.5rem; justify-content: center;">
             <i class="fa-brands fa-linux"></i> Linux
           </a>
         </div>
@@ -1525,7 +1674,9 @@
       </h1>
 
       <p class="hero-subtext">
-        Ghost Chat is a serverless peer-to-peer messaging &amp; HD voice/video calling network. Zero cloud servers, zero central databases, and instant end-to-end encrypted multi-device companion pairing for Windows, macOS, and Linux via optical QR code.
+        Ghost Chat is a serverless peer-to-peer messaging &amp; HD voice/video calling network. Zero cloud servers, zero
+        central databases, and instant end-to-end encrypted multi-device companion pairing for Windows, macOS, and Linux
+        via optical QR code.
       </p>
 
       <!-- Deep Link Invite Card (Dynamically displayed when ?id= parameter is in URL) -->
@@ -1537,7 +1688,8 @@
           <a id="openAppBtn" href="#" class="btn-primary" style="display:inline-flex;">
             <i class="fa-solid fa-arrow-up-right-from-square"></i> Add Contact in Ghost Chat
           </a>
-          <button id="copyInviteIdBtn" type="button" class="btn-discord-hero" style="cursor:pointer; display:inline-flex; padding:0.9rem 1.4rem;">
+          <button id="copyInviteIdBtn" type="button" class="btn-discord-hero"
+            style="cursor:pointer; display:inline-flex; padding:0.9rem 1.4rem;">
             <i class="fa-regular fa-copy"></i> Copy Ghost ID
           </button>
         </div>
@@ -1546,7 +1698,7 @@
       <!-- Action Buttons -->
       <div id="download" class="cta-group">
         <div class="cta-row-stores">
-          <a href="#" class="btn-primary" onclick="openComingSoon(event, 'Google Play (Android)')">
+          <a href="https://play.google.com/store/apps/details?id=com.juvianstudio.ghostchat" target="_blank" rel="noopener noreferrer" class="btn-primary">
             <i class="fa-brands fa-google-play"></i> Google Play
           </a>
           <a href="#" class="btn-primary" onclick="openComingSoon(event, 'App Store (iOS)')">
@@ -1573,7 +1725,7 @@
     <!-- HERO STAGE PHONE DISPLAY (RIGHT COLUMN) -->
     <div class="hero-stage-right">
       <div class="phone-stage-glow"></div>
-      
+
       <div class="floating-feature-tag tag-top-left">
         <i class="fa-solid fa-shield-halved" style="color:var(--accent-cyan);"></i> X25519 + ChaCha20-Poly1305
       </div>
@@ -1586,8 +1738,11 @@
         <div class="phone-notch"></div>
         <div class="phone-screen-wrapper">
           <div id="phoneSliderTrack" class="phone-slider-track">
-            <img id="phoneSlideCurrent" src="https://i.imgur.com/HjZAvAd.jpeg" alt="Ghost Chat Display Current" class="phone-slide-img" onclick="openHeroPhoneLightbox(currentHeroIndex)" />
-            <img id="phoneSlideNext" src="https://i.imgur.com/uvHSZOy.png" alt="Ghost Chat Display Next" class="phone-slide-img" onclick="openHeroPhoneLightbox((currentHeroIndex + 1) % heroPhoneImages.length)" />
+            <img id="phoneSlideCurrent" src="https://i.imgur.com/HjZAvAd.jpeg" alt="Ghost Chat Display Current"
+              class="phone-slide-img" onclick="openHeroPhoneLightbox(currentHeroIndex)" />
+            <img id="phoneSlideNext" src="https://i.imgur.com/uvHSZOy.png" alt="Ghost Chat Display Next"
+              class="phone-slide-img"
+              onclick="openHeroPhoneLightbox((currentHeroIndex + 1) % heroPhoneImages.length)" />
           </div>
         </div>
       </div>
@@ -1641,67 +1796,83 @@
         <div class="bento-card bento-span-2">
           <div class="bento-icon"><i class="fa-solid fa-network-wired"></i></div>
           <h3>Decentralized Relay Mesh &amp; Signed Failover</h3>
-          <p>Messages and call signaling route across decentralized WebSocket relays with automatic multi-relay failover and Ed25519-signed relay discovery. No central user accounts, no cloud message databases, and no single point of failure.</p>
+          <p>Messages and call signaling route across decentralized WebSocket relays with automatic multi-relay failover
+            and Ed25519-signed relay discovery. No central user accounts, no cloud message databases, and no single
+            point of failure.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-laptop"></i></div>
           <h3>Multi-Device QR Companion &amp; Simultaneous Ringing</h3>
-          <p>Link Windows, macOS, and Linux companion apps via a 256-bit optical QR handshake (ephemeral X25519 + ChaCha20-Poly1305). Syncs chats, contacts, reactions, and simultaneous voice/video call ringing with zero cloud storage.</p>
+          <p>Link Windows, macOS, and Linux companion apps via a 256-bit optical QR handshake (ephemeral X25519 +
+            ChaCha20-Poly1305). Syncs chats, contacts, reactions, and simultaneous voice/video call ringing with zero
+            cloud storage.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-shield-halved"></i></div>
           <h3>v3 Forward Secrecy &amp; Sealed Sender</h3>
-          <p>Every message uses a fresh ephemeral X25519 keypair, HKDF-SHA256, and ChaCha20-Poly1305 AEAD, wrapped inside an anonymous Sealed Sender wire envelope so relays cannot see who is messaging whom.</p>
+          <p>Every message uses a fresh ephemeral X25519 keypair, HKDF-SHA256, and ChaCha20-Poly1305 AEAD, wrapped
+            inside an anonymous Sealed Sender wire envelope so relays cannot see who is messaging whom.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-phone-volume"></i></div>
           <h3>HD Encrypted Video Calls &amp; Smart Audio</h3>
-          <p>End-to-end encrypted DTLS-SRTP 720p video and voice calls with edge-to-edge full-screen video mode, smart Bluetooth/Headset/AirPlay/Speaker routing, native iOS CallKit/PushKit &amp; Android lock-screen ringing with instant hangup sync, 45s ICE recovery, and Strict Direct P2P Only mode.</p>
+          <p>End-to-end encrypted DTLS-SRTP 720p video and voice calls with edge-to-edge full-screen video mode, smart
+            Bluetooth/Headset/AirPlay/Speaker routing, native iOS CallKit/PushKit &amp; Android lock-screen ringing with
+            instant hangup sync, 45s ICE recovery, and Strict Direct P2P Only mode.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-fingerprint"></i></div>
           <h3>60-Digit Safety Numbers</h3>
-          <p>Verify active contact cryptographic identity with 60-digit numerical fingerprints and optical verification QR codes to mathematically guarantee zero man-in-the-middle attacks.</p>
+          <p>Verify active contact cryptographic identity with 60-digit numerical fingerprints and optical verification
+            QR codes to mathematically guarantee zero man-in-the-middle attacks.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-user-shield"></i></div>
           <h3>Zero Metadata &amp; 18 Auto-Detected Languages</h3>
-          <p>No phone numbers, emails, passwords, or usernames required. Automatically adapts to your device language across 18 languages with instant cross-platform QR and invite links.</p>
+          <p>No phone numbers, emails, passwords, or usernames required. Automatically adapts to your device language
+            across 18 languages with instant cross-platform QR and invite links.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-lock"></i></div>
           <h3>Duress PIN &amp; Anti-Tamper Auto-Wipe</h3>
-          <p>Configure a secret Duress PIN to silently shred local message vaults while appearing to unlock the app normally. An anti-tamper lockout shreds local encrypted vaults automatically after 10 failed PIN attempts.</p>
+          <p>Configure a secret Duress PIN to silently shred local message vaults while appearing to unlock the app
+            normally. An anti-tamper lockout shreds local encrypted vaults automatically after 10 failed PIN attempts.
+          </p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-key"></i></div>
           <h3>Encrypted .ghostkey Backups</h3>
-          <p>Export portable cryptographic backups protected by PBKDF2 (100,000 iterations) key derivation and ChaCha20-Poly1305 authenticated encryption. Store your offline keys with total confidence.</p>
+          <p>Export portable cryptographic backups protected by PBKDF2 (100,000 iterations) key derivation and
+            ChaCha20-Poly1305 authenticated encryption. Store your offline keys with total confidence.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
           <h3>View-Once Media &amp; Ephemeral Timers</h3>
-          <p>Send view-once photos that shred upon closing, and configure automatic self-destruct timers that permanently wipe chat messages from both devices after reading.</p>
+          <p>Send view-once photos that shred upon closing, and configure automatic self-destruct timers that
+            permanently wipe chat messages from both devices after reading.</p>
         </div>
 
         <div class="bento-card bento-span-2">
           <div class="bento-icon"><i class="fa-solid fa-ban"></i></div>
           <h3>In-App User Protection &amp; Instant Blocking</h3>
-          <p>Compliant with Apple App Store Guideline 1.2 and Google Play User-Generated Content standards. Instantly block abusive contacts with a single tap to silence inbound traffic, or submit abuse reports directly through the built-in report dialog.</p>
+          <p>Compliant with Apple App Store Guideline 1.2 and Google Play User-Generated Content standards. Instantly
+            block abusive contacts with a single tap to silence inbound traffic, or submit abuse reports directly
+            through the built-in report dialog.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-trash-arrow-up"></i></div>
           <h3>1-Tap Complete Local Device Purge</h3>
-          <p>Purge all local AES-256 encrypted chat vaults, keypairs, media files, and linked companion tokens permanently in 1 tap from Settings. Nothing remains recoverable.</p>
+          <p>Purge all local AES-256 encrypted chat vaults, keypairs, media files, and linked companion tokens
+            permanently in 1 tap from Settings. Nothing remains recoverable.</p>
         </div>
       </div>
     </div>
@@ -1743,52 +1914,107 @@
             <h2>Privacy Policy</h2>
             <div class="effective-date">Effective Date: November 28, 2026 | Published by Juvian Studio</div>
 
-            <p>Ghost Chat ("we", "our", or "us") is committed to absolute user privacy and sovereign security. This Privacy Policy details our decentralized, zero-knowledge architecture and strict zero-data collection practices in compliance with Google Play Store, Apple App Store, Microsoft Store, and international privacy standards.</p>
+            <p>Ghost Chat ("we", "our", or "us") is committed to absolute user privacy and sovereign security. This
+              Privacy Policy details our decentralized, zero-knowledge architecture and strict zero-data collection
+              practices in compliance with Google Play Store, Apple App Store, Microsoft Store, and international
+              privacy standards.</p>
 
             <h3>1. Zero Central Data Collection</h3>
-            <p>Ghost Chat operates as a decentralized peer-to-peer (P2P) client. We <strong>do not collect, store, track, sell, or monetize any personal data</strong>, contact lists, phone numbers, email addresses, message contents, location data, or analytical telemetry. There are no user accounts, no registration forms, no tracking cookies, and no advertising or analytics SDKs in the application.</p>
+            <p>Ghost Chat operates as a decentralized peer-to-peer (P2P) client. We <strong>do not collect, store,
+                track, sell, or monetize any personal data</strong>, contact lists, phone numbers, email addresses,
+              message contents, location data, or analytical telemetry. There are no user accounts, no registration
+              forms, no tracking cookies, and no advertising or analytics SDKs in the application.</p>
 
             <h3>2. On-Device Local Encrypted Storage</h3>
-            <p>All message histories, contact lists, cryptographic keypairs (X25519), and application preferences are stored strictly on your local device's isolated storage using local AES-256 encrypted Hive vaults and ChaCha20-Poly1305 encryption. Hardware-backed secure storage (iOS Keychain, Android EncryptedSharedPreferences, and ChaCha20-Poly1305 encrypted desktop vaults) is utilized to safeguard your private cryptographic keys. Your private keys never leave your physical device.</p>
+            <p>All message histories, contact lists, cryptographic keypairs (X25519), and application preferences are
+              stored strictly on your local device's isolated storage using local AES-256 encrypted Hive vaults and
+              ChaCha20-Poly1305 encryption. Hardware-backed secure storage (iOS Keychain, Android
+              EncryptedSharedPreferences, and ChaCha20-Poly1305 encrypted desktop vaults) is utilized to safeguard your
+              private cryptographic keys. Your private keys never leave your physical device.</p>
 
             <h3>3. Stateless Network Relays &amp; Push Notifications (Zero-Knowledge)</h3>
-            <p>To deliver encrypted messages and calls reliably across restrictive mobile networks and locked screens without operating any central user database, Ghost Chat connects only to minimal, stateless transport helpers:</p>
+            <p>To deliver encrypted messages and calls reliably across restrictive mobile networks and locked screens
+              without operating any central user database, Ghost Chat connects only to minimal, stateless transport
+              helpers:</p>
             <ul>
-              <li><strong>Decentralized Encrypted Message Relays:</strong> Messages are encrypted client-side with per-message ephemeral X25519 Forward Secrecy (<code>v3:</code>) and wrapped in an anonymous Sealed Sender envelope before crossing public decentralized WebSocket relays. Relay endpoints are discovered via an Ed25519-signed read-only manifest.</li>
-              <li><strong>Optional WebRTC STUN / TURN NAT Traversal:</strong> Voice and video calls connect peer-to-peer using DTLS-SRTP encryption. When direct P2P is blocked by strict cellular NATs or firewalls, the app may request temporary TURN relay credentials from a stateless, rate-limited edge worker. Users can disable TURN completely at any time via <strong>Settings &gt; Privacy &gt; Strict Direct P2P Only</strong>.</li>
-              <li><strong>Apple APNs &amp; PushKit Wake Delivery (iOS):</strong> On iOS, locked-screen call wakes and message alerts use Apple Push Notification service (APNs / PushKit) forwarded via a stateless, log-free edge relay. Push payloads contain only a generic wake alert or an end-to-end encrypted call offer—never plaintext message content, sender names, or user accounts.</li>
+              <li><strong>Decentralized Encrypted Message Relays:</strong> Messages are encrypted client-side with
+                per-message ephemeral X25519 Forward Secrecy (<code>v3:</code>) and wrapped in an anonymous Sealed
+                Sender envelope before crossing public decentralized WebSocket relays. Relay endpoints are discovered
+                via an Ed25519-signed read-only manifest.</li>
+              <li><strong>Optional WebRTC STUN / TURN NAT Traversal:</strong> Voice and video calls connect peer-to-peer
+                using DTLS-SRTP encryption. When direct P2P is blocked by strict cellular NATs or firewalls, the app may
+                request temporary TURN relay credentials from a stateless, rate-limited edge worker. Users can disable
+                TURN completely at any time via <strong>Settings &gt; Privacy &gt; Strict Direct P2P Only</strong>.</li>
+              <li><strong>Apple APNs &amp; PushKit Wake Delivery (iOS):</strong> On iOS, locked-screen call wakes and
+                message alerts use Apple Push Notification service (APNs / PushKit) forwarded via a stateless, log-free
+                edge relay. Push payloads contain only a generic wake alert or an end-to-end encrypted call offer—never
+                plaintext message content, sender names, or user accounts.</li>
             </ul>
 
             <h3>4. Device Permissions Explained</h3>
             <ul>
-              <li><strong>Camera:</strong> Used strictly for scanning contact invite QR codes, scanning desktop companion pairing QR codes, and user-initiated peer-to-peer HD video calls. Camera frames are never stored or transmitted to any server.</li>
-              <li><strong>Microphone:</strong> Used strictly for encrypted peer-to-peer voice/video calls and voice message recordings initiated by the user.</li>
-              <li><strong>Bluetooth &amp; Audio Routing:</strong> Used strictly during voice and video calls to detect and switch audio output between connected Bluetooth headphones/earbuds, wired/USB headsets, AirPlay/Wi-Fi speakers, loudspeaker, and phone receiver. Never used for background scanning or location tracking.</li>
-              <li><strong>Storage / Media:</strong> Used solely to allow selecting file and media attachments to send over encrypted P2P connections, and for saving or importing encrypted <code>.ghostkey</code> password-protected key vault backups.</li>
-              <li><strong>Screen Security &amp; Capture Detection:</strong> Used optionally when enabled by the user to block OS screen capture (<code>FLAG_SECURE</code> / window capture exclusion) and notify chat participants when a screenshot is taken inside a private conversation.</li>
-              <li><strong>Notifications:</strong> Used solely to deliver local, desktop (macOS Notification Center / Windows Toast), or wake alerts for incoming encrypted messages or call invitations. On Windows and macOS, closing the main window minimizes Ghost Chat to the System Tray / Dock so real-time messages and calls continue working until you explicitly Quit.</li>
+              <li><strong>Camera:</strong> Used strictly for scanning contact invite QR codes, scanning desktop
+                companion pairing QR codes, and user-initiated peer-to-peer HD video calls. Camera frames are never
+                stored or transmitted to any server.</li>
+              <li><strong>Microphone:</strong> Used strictly for encrypted peer-to-peer voice/video calls and voice
+                message recordings initiated by the user.</li>
+              <li><strong>Bluetooth &amp; Audio Routing:</strong> Used strictly during voice and video calls to detect
+                and switch audio output between connected Bluetooth headphones/earbuds, wired/USB headsets,
+                AirPlay/Wi-Fi speakers, loudspeaker, and phone receiver. Never used for background scanning or location
+                tracking.</li>
+              <li><strong>Storage / Media:</strong> Used solely to allow selecting file and media attachments to send
+                over encrypted P2P connections, and for saving or importing encrypted <code>.ghostkey</code>
+                password-protected key vault backups.</li>
+              <li><strong>Screen Security &amp; Capture Detection:</strong> Used optionally when enabled by the user to
+                block OS screen capture (<code>FLAG_SECURE</code> / window capture exclusion) and notify chat
+                participants when a screenshot is taken inside a private conversation.</li>
+              <li><strong>Notifications:</strong> Used solely to deliver local, desktop (macOS Notification Center /
+                Windows Toast), or wake alerts for incoming encrypted messages or call invitations. On Windows and
+                macOS, closing the main window minimizes Ghost Chat to the System Tray / Dock so real-time messages and
+                calls continue working until you explicitly Quit.</li>
             </ul>
 
             <h3>5. Multi-Device Companion Linking &amp; Zero-Cloud Sync</h3>
-            <p>Ghost Chat offers companion desktop applications for Windows, macOS, and Linux. Linking a desktop companion is performed via an ephemeral optical QR code handshake using X25519 key exchange and ChaCha20-Poly1305 authenticated encryption over the peer mesh. <strong>No messages, private keys, or account data are ever uploaded to cloud servers.</strong> Users maintain absolute control and can revoke any linked desktop companion at any time from mobile <code>Settings &gt; Linked Devices</code>, which immediately issues an authenticated remote wipe payload to purge the companion's local vault.</p>
+            <p>Ghost Chat offers companion desktop applications for Windows, macOS, and Linux. Linking a desktop
+              companion is performed via an ephemeral optical QR code handshake using X25519 key exchange and
+              ChaCha20-Poly1305 authenticated encryption over the peer mesh. <strong>No messages, private keys, or
+                account data are ever uploaded to cloud servers.</strong> Users maintain absolute control and can revoke
+              any linked desktop companion at any time from mobile <code>Settings &gt; Linked Devices</code>, which
+              immediately issues an authenticated remote wipe payload to purge the companion's local vault.</p>
 
             <h3>6. Children's Privacy Protection (COPPA / GDPR-K)</h3>
-            <p>Ghost Chat is not directed to children under the age of 13. We do not knowingly collect, request, or solicit personal data from anyone under the age of 13. Because our application is decentralized and operates strictly via local on-device encryption, no personal data is stored on external servers.</p>
+            <p>Ghost Chat is not directed to children under the age of 13. We do not knowingly collect, request, or
+              solicit personal data from anyone under the age of 13. Because our application is decentralized and
+              operates strictly via local on-device encryption, no personal data is stored on external servers.</p>
 
             <h3>7. Account &amp; Complete Data Deletion</h3>
-            <p>Because Ghost Chat maintains no central user accounts or cloud databases, user data deletion is fully under your control. To delete all application data, select <strong>Settings &gt; Delete Identity &amp; All Data</strong> in the app, or uninstall the app. This permanently purges all local keys, linked device authorizations, and encrypted local Hive chat vaults immediately. For complete step-by-step instructions, see our <a href="#delete-data" onclick="switchTab(event, 'delete-data')" style="color:var(--accent-cyan);">Data Deletion Policy</a>.</p>
+            <p>Because Ghost Chat maintains no central user accounts or cloud databases, user data deletion is fully
+              under your control. To delete all application data, select <strong>Settings &gt; Delete Identity &amp; All
+                Data</strong> in the app, or uninstall the app. This permanently purges all local keys, linked device
+              authorizations, and encrypted local Hive chat vaults immediately. For complete step-by-step instructions,
+              see our <a href="#delete-data" onclick="switchTab(event, 'delete-data')"
+                style="color:var(--accent-cyan);">Data Deletion Policy</a>.</p>
 
             <h3>8. EU Privacy &amp; ePrivacy Cookie Exemption Notice</h3>
-            <p>This official website (juvianstudio.github.io/ghostchat) is a static informational website. It uses <strong>ZERO cookies, ZERO tracking pixels, ZERO web analytics, and ZERO third-party trackers</strong>. Under the EU ePrivacy Directive and GDPR guidelines, static sites with zero cookies do not require cookie consent banners.</p>
+            <p>This official website (juvianstudio.github.io/ghostchat) is a static informational website. It uses
+              <strong>ZERO cookies, ZERO tracking pixels, ZERO web analytics, and ZERO third-party trackers</strong>.
+              Under the EU ePrivacy Directive and GDPR guidelines, static sites with zero cookies do not require cookie
+              consent banners.
+            </p>
 
             <h3>9. US State Privacy Rights (CCPA / CPRA / CalOPPA / Virginia CDPA)</h3>
-            <p>Under the California Consumer Privacy Act (CCPA), CPRA, and related state privacy laws, residents have the right to opt out of the sale or sharing of personal data. Ghost Chat collects, processes, sells, or shares <strong>ZERO personal information</strong>. We do not sell, rent, or monetize user data under any circumstances.</p>
+            <p>Under the California Consumer Privacy Act (CCPA), CPRA, and related state privacy laws, residents have
+              the right to opt out of the sale or sharing of personal data. Ghost Chat collects, processes, sells, or
+              shares <strong>ZERO personal information</strong>. We do not sell, rent, or monetize user data under any
+              circumstances.</p>
 
             <h3>10. Publisher Imprint &amp; Legal Contact (EU DSA Compliance)</h3>
             <p>
               App &amp; Website Publisher: <strong>Juvian Studio</strong><br>
-              Official Legal &amp; Compliance Email: <a href="mailto:juvianstudio@gmail.com" style="color:var(--accent-cyan);">juvianstudio@gmail.com</a><br>
-              Community Support &amp; Enquiries: <a href="https://discord.gg/sCf68qus9z" target="_blank" style="color:var(--accent-cyan);">Join Discord Support Server</a>
+              Official Legal &amp; Compliance Email: <a href="mailto:juvianstudio@gmail.com"
+                style="color:var(--accent-cyan);">juvianstudio@gmail.com</a><br>
+              Community Support &amp; Enquiries: <a href="https://discord.gg/sCf68qus9z" target="_blank"
+                style="color:var(--accent-cyan);">Join Discord Support Server</a>
             </p>
           </div>
 
@@ -1798,66 +2024,112 @@
             <h2>Terms of Service</h2>
             <div class="effective-date">Effective Date: November 24, 2026 | Published by Juvian Studio</div>
 
-            <p>By installing or using Ghost Chat, you agree to these Terms of Service and our <a href="#disclaimer" onclick="switchTab(event, 'disclaimer')" style="color:var(--accent-cyan);">Legal Disclaimer &amp; Developer Liability Exemption</a>.</p>
+            <p>By installing or using Ghost Chat, you agree to these Terms of Service and our <a href="#disclaimer"
+                onclick="switchTab(event, 'disclaimer')" style="color:var(--accent-cyan);">Legal Disclaimer &amp;
+                Developer Liability Exemption</a>.</p>
 
             <h3>1. Decentralized Peer-to-Peer Protocol</h3>
-            <p>Ghost Chat functions as a decentralized peer-to-peer client utilizing open Waku relay protocols. Messages and call signaling are routed directly between network peers without centralized intermediary servers, central authentication databases, or cloud logging.</p>
+            <p>Ghost Chat functions as a decentralized peer-to-peer client utilizing open Waku relay protocols. Messages
+              and call signaling are routed directly between network peers without centralized intermediary servers,
+              central authentication databases, or cloud logging.</p>
 
-            <h3>2. User-Generated Content (UGC) &amp; Zero-Tolerance Policy (Apple Guideline 1.2 &amp; Google Play UGC)</h3>
-            <p>Ghost Chat enforces a strict zero-tolerance policy against objectionable, abusive, or unlawful content. Users are strictly prohibited from transmitting:</p>
+            <h3>2. User-Generated Content (UGC) &amp; Zero-Tolerance Policy (Apple Guideline 1.2 &amp; Google Play UGC)
+            </h3>
+            <p>Ghost Chat enforces a strict zero-tolerance policy against objectionable, abusive, or unlawful content.
+              Users are strictly prohibited from transmitting:</p>
             <ul>
               <li>Defamatory, obscene, offensive, hateful, or sexually explicit material.</li>
-              <li>Harassment, threats, bullying, stalking, or incitement of violence against any individual or group.</li>
+              <li>Harassment, threats, bullying, stalking, or incitement of violence against any individual or group.
+              </li>
               <li>Child sexual abuse material (CSAM) or any exploitation of minors.</li>
               <li>Fraudulent, deceptive, illegal, or malicious activities.</li>
             </ul>
 
             <h3>3. Built-In User Safety, Blocking &amp; Reporting Mechanisms</h3>
-            <p>In accordance with Apple App Store Guideline 1.2 and Google Play Store policies, Ghost Chat provides comprehensive on-device safety tools:</p>
+            <p>In accordance with Apple App Store Guideline 1.2 and Google Play Store policies, Ghost Chat provides
+              comprehensive on-device safety tools:</p>
             <ul>
-              <li><strong>Instant Local Blocking:</strong> Users can block any contact at any time from the chat menu (<code>Chat Options &gt; Block Contact</code>) or profile view. Blocking immediately suppresses all incoming messages, media, and call invitations from that cryptographic identity.</li>
-              <li><strong>In-App Abuse Reporting:</strong> Users can submit abuse reports directly within the application by selecting <code>Chat Options &gt; Report &amp; Block User</code> or by emailing <a href="mailto:juvianstudio@gmail.com" style="color:var(--accent-cyan);">juvianstudio@gmail.com</a>.</li>
-              <li><strong>Timely Developer Action:</strong> Juvian Studio actively investigates all submitted reports within 24 hours. While Ghost Chat does not inspect end-to-end encrypted messages, validated reports of abuse, spamming, or fraudulent network relay activity result in immediate protocol-level node filtering and client blacklist updates.</li>
+              <li><strong>Instant Local Blocking:</strong> Users can block any contact at any time from the chat menu
+                (<code>Chat Options &gt; Block Contact</code>) or profile view. Blocking immediately suppresses all
+                incoming messages, media, and call invitations from that cryptographic identity.</li>
+              <li><strong>In-App Abuse Reporting:</strong> Users can submit abuse reports directly within the
+                application by selecting <code>Chat Options &gt; Report &amp; Block User</code> or by emailing <a
+                  href="mailto:juvianstudio@gmail.com" style="color:var(--accent-cyan);">juvianstudio@gmail.com</a>.
+              </li>
+              <li><strong>Timely Developer Action:</strong> Juvian Studio actively investigates all submitted reports
+                within 24 hours. While Ghost Chat does not inspect end-to-end encrypted messages, validated reports of
+                abuse, spamming, or fraudulent network relay activity result in immediate protocol-level node filtering
+                and client blacklist updates.</li>
             </ul>
 
             <h3>4. Disclaimer of Warranties &amp; Developer Exemption</h3>
-            <p>Ghost Chat is provided "AS IS" without warranties of any kind. The developer and publisher (Juvian Studio) hold zero liability for user conduct, transmitted content, or data loss. For complete details, see our <a href="#disclaimer" onclick="switchTab(event, 'disclaimer')" style="color:var(--accent-cyan);">Legal Disclaimer &amp; Liability Protection</a>.</p>
+            <p>Ghost Chat is provided "AS IS" without warranties of any kind. The developer and publisher (Juvian
+              Studio) hold zero liability for user conduct, transmitted content, or data loss. For complete details, see
+              our <a href="#disclaimer" onclick="switchTab(event, 'disclaimer')" style="color:var(--accent-cyan);">Legal
+                Disclaimer &amp; Liability Protection</a>.</p>
           </div>
 
           <!-- 3. LEGAL DISCLAIMER & LIABILITY PROTECTION -->
           <div id="disclaimer-tab" class="tab-content">
             <div id="disclaimer"></div>
             <h2>Legal Disclaimer &amp; Liability Protection</h2>
-            <div class="effective-date">Developer &amp; Publisher Legal Exemption Notice | Effective November 24, 2026</div>
+            <div class="effective-date">Developer &amp; Publisher Legal Exemption Notice | Effective November 24, 2026
+            </div>
 
-            <div style="background: rgba(255, 0, 128, 0.08); border: 1px solid rgba(255, 0, 128, 0.3); border-radius: 14px; padding: 1.25rem 1.5rem; margin-bottom: 1.75rem;">
-              <p style="color: #FFF; font-weight: 700; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem;">
-                <i class="fa-solid fa-triangle-exclamation" style="color: var(--accent-pink);"></i> IMPORTANT NOTICE TO ALL USERS:
+            <div
+              style="background: rgba(255, 0, 128, 0.08); border: 1px solid rgba(255, 0, 128, 0.3); border-radius: 14px; padding: 1.25rem 1.5rem; margin-bottom: 1.75rem;">
+              <p
+                style="color: #FFF; font-weight: 700; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--accent-pink);"></i> IMPORTANT NOTICE TO
+                ALL USERS:
               </p>
               <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0; line-height: 1.6;">
-                Ghost Chat is a serverless, open-protocol peer-to-peer software tool provided strictly for private communication. The software creator, developer, and publisher (Juvian Studio) maintain ZERO central servers, ZERO access to user communications, and ZERO control over user actions. By installing or using this application, you agree that you are 100% solely responsible for your usage and agree to hold the creator completely harmless from any and all legal liabilities.
+                Ghost Chat is a serverless, open-protocol peer-to-peer software tool provided strictly for private
+                communication. The software creator, developer, and publisher (Juvian Studio) maintain ZERO central
+                servers, ZERO access to user communications, and ZERO control over user actions. By installing or using
+                this application, you agree that you are 100% solely responsible for your usage and agree to hold the
+                creator completely harmless from any and all legal liabilities.
               </p>
             </div>
 
             <h3>1. Complete Disclaimer of Responsibility for User Conduct</h3>
-            <p>Ghost Chat operates entirely as a client-side tool. The developer does not host, monitor, filter, intercept, store, or inspect any communications, messages, media files, calls, or data transmitted over the peer-to-peer network. Consequently:</p>
+            <p>Ghost Chat operates entirely as a client-side tool. The developer does not host, monitor, filter,
+              intercept, store, or inspect any communications, messages, media files, calls, or data transmitted over
+              the peer-to-peer network. Consequently:</p>
             <ul>
-              <li>The developer has no technical or physical ability to censor, block, track, or review user transmissions.</li>
-              <li>The developer explicitly disclaims any and all responsibility or legal liability for any illegal, unauthorized, fraudulent, defamatory, harassing, infringive, or dangerous actions committed by any user using the application.</li>
-              <li>Users assume 100% of all legal liability, criminal liability, and risk associated with their use of the application.</li>
+              <li>The developer has no technical or physical ability to censor, block, track, or review user
+                transmissions.</li>
+              <li>The developer explicitly disclaims any and all responsibility or legal liability for any illegal,
+                unauthorized, fraudulent, defamatory, harassing, infringive, or dangerous actions committed by any user
+                using the application.</li>
+              <li>Users assume 100% of all legal liability, criminal liability, and risk associated with their use of
+                the application.</li>
             </ul>
 
             <h3>2. Neutral Software Utility ("Envelope Analogy")</h3>
-            <p>Ghost Chat is a neutral, general-purpose software application—analogous to a physical paper envelope, a web browser, or a telephone handset. The developer provides the utility tool only and does not control how end users choose to utilize it. The inclusion of cryptography and privacy features does not imply developer endorsement or involvement in any user activity.</p>
+            <p>Ghost Chat is a neutral, general-purpose software application—analogous to a physical paper envelope, a
+              web browser, or a telephone handset. The developer provides the utility tool only and does not control how
+              end users choose to utilize it. The inclusion of cryptography and privacy features does not imply
+              developer endorsement or involvement in any user activity.</p>
 
             <h3>3. Absolute "AS IS" Warranty Disclaimer</h3>
-            <p>Ghost Chat is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express, implied, statutory, or otherwise. The developer explicitly disclaims all warranties, including but not limited to warranties of merchantability, fitness for a particular purpose, non-infringement, security, data integrity, uptime, or error-free operation.</p>
+            <p>Ghost Chat is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without
+              warranties of any kind, whether express, implied, statutory, or otherwise. The developer explicitly
+              disclaims all warranties, including but not limited to warranties of merchantability, fitness for a
+              particular purpose, non-infringement, security, data integrity, uptime, or error-free operation.</p>
 
             <h3>4. Limitation of Liability &amp; Damages Waiver</h3>
-            <p>To the maximum extent permitted by applicable law, in no event shall the developer, publisher (Juvian Studio), affiliates, or contributors be liable for any direct, indirect, incidental, special, consequential, punitive, or exemplary damages whatsoever (including, without limitation, loss of profits, loss of data, hardware damage, privacy breaches resulting from compromised user devices, business interruption, or personal injury) arising out of or in connection with the use or inability to use Ghost Chat, even if advised of the possibility of such damages.</p>
+            <p>To the maximum extent permitted by applicable law, in no event shall the developer, publisher (Juvian
+              Studio), affiliates, or contributors be liable for any direct, indirect, incidental, special,
+              consequential, punitive, or exemplary damages whatsoever (including, without limitation, loss of profits,
+              loss of data, hardware damage, privacy breaches resulting from compromised user devices, business
+              interruption, or personal injury) arising out of or in connection with the use or inability to use Ghost
+              Chat, even if advised of the possibility of such damages.</p>
 
             <h3>5. Mandatory User Indemnification</h3>
-            <p>You agree to defend, indemnify, and hold harmless the developer, publisher (Juvian Studio), and its team from and against any claims, demands, liabilities, damages, losses, costs, or expenses (including legal fees) arising from or related to:</p>
+            <p>You agree to defend, indemnify, and hold harmless the developer, publisher (Juvian Studio), and its team
+              from and against any claims, demands, liabilities, damages, losses, costs, or expenses (including legal
+              fees) arising from or related to:</p>
             <ul>
               <li>Your violation of any applicable local, national, or international law or regulation.</li>
               <li>Your misuse or unlawful use of Ghost Chat.</li>
@@ -1866,45 +2138,75 @@
             </ul>
 
             <h3>6. Key Security &amp; Unrecoverable Data Disclaimer</h3>
-            <p>Ghost Chat utilizes client-side end-to-end encryption. Cryptographic keys and database records exist ONLY on your physical device. If you delete local app data, lose your device, or lose your cryptographic keypair, <strong>data cannot be recovered by anyone, including the developer</strong>. The developer bears no responsibility or liability for lost messages, inaccessible keys, or unrecoverable databases.</p>
+            <p>Ghost Chat utilizes client-side end-to-end encryption. Cryptographic keys and database records exist ONLY
+              on your physical device. If you delete local app data, lose your device, or lose your cryptographic
+              keypair, <strong>data cannot be recovered by anyone, including the developer</strong>. The developer bears
+              no responsibility or liability for lost messages, inaccessible keys, or unrecoverable databases.</p>
 
             <h3>7. Compliance with Local Laws &amp; Jurisdiction</h3>
-            <p>It is the sole responsibility of the user to ensure that installing and using peer-to-peer encrypted messaging software complies with all laws and regulations in their local country or legal jurisdiction.</p>
+            <p>It is the sole responsibility of the user to ensure that installing and using peer-to-peer encrypted
+              messaging software complies with all laws and regulations in their local country or legal jurisdiction.
+            </p>
 
             <h3>8. US Cryptography Export Compliance (EAR / EAR99)</h3>
-            <p>Ghost Chat incorporates standard open-source cryptographic algorithms (Curve25519/X25519, ChaCha20-Poly1305 AEAD, HKDF-SHA256, PBKDF2). Under United States Export Administration Regulations (EAR), publicly available open-source encryption software distributed without commercial restriction falls under classification EAR99 / TSU (Technology and Software Unrestricted). Users downloading or deploying this software in foreign jurisdictions are responsible for complying with international import/export control laws.</p>
+            <p>Ghost Chat incorporates standard open-source cryptographic algorithms (Curve25519/X25519,
+              ChaCha20-Poly1305 AEAD, HKDF-SHA256, PBKDF2). Under United States Export Administration Regulations (EAR),
+              publicly available open-source encryption software distributed without commercial restriction falls under
+              classification EAR99 / TSU (Technology and Software Unrestricted). Users downloading or deploying this
+              software in foreign jurisdictions are responsible for complying with international import/export control
+              laws.</p>
           </div>
 
           <!-- 3. DATA DELETION TAB -->
           <div id="delete-data-tab" class="tab-content">
             <div id="delete-data"></div>
             <h2>Data Deletion &amp; Account Purge Policy</h2>
-            <div class="effective-date">Google Play Store, Apple App Store &amp; Microsoft Store Compliance | Effective November 27, 2026</div>
+            <div class="effective-date">Google Play Store, Apple App Store &amp; Microsoft Store Compliance | Effective
+              November 27, 2026</div>
 
-            <p>Google Play Store, Apple App Store, and Microsoft Store policies require developers to provide clear, accessible instructions on how users can request or execute complete deletion of their account and associated personal data.</p>
+            <p>Google Play Store, Apple App Store, and Microsoft Store policies require developers to provide clear,
+              accessible instructions on how users can request or execute complete deletion of their account and
+              associated personal data.</p>
 
             <h3>1. Serverless Architecture &amp; Zero Central Data</h3>
-            <p>Ghost Chat operates entirely as a decentralized peer-to-peer (P2P) application. <strong>We do not maintain user accounts, central cloud databases, email lists, contact books, or remote telemetry servers.</strong> Therefore, there is no personal user data stored on any central server to delete or request deletion for.</p>
+            <p>Ghost Chat operates entirely as a decentralized peer-to-peer (P2P) application. <strong>We do not
+                maintain user accounts, central cloud databases, email lists, contact books, or remote telemetry
+                servers.</strong> Therefore, there is no personal user data stored on any central server to delete or
+              request deletion for.</p>
 
             <h3>2. How to Completely Purge Your Local Data</h3>
-            <p>Because all message histories, cryptographic keypairs, contacts, and media files reside strictly on your personal device's local encrypted storage, you have total authority over your data:</p>
+            <p>Because all message histories, cryptographic keypairs, contacts, and media files reside strictly on your
+              personal device's local encrypted storage, you have total authority over your data:</p>
 
             <ul>
               <li><strong>Option A: 1-Tap Total Account &amp; Vault Destruction (In-App)</strong><br>
-              Open Ghost Chat &gt; Go to <strong>Settings</strong> &gt; Tap <strong>Delete Identity &amp; All Data</strong>. This permanently destroys your local X25519 cryptographic keypair, contacts, linked desktop authorizations, and encrypted local Hive chat vaults. Once confirmed, this data cannot be recovered by anyone.</li>
+                Open Ghost Chat &gt; Go to <strong>Settings</strong> &gt; Tap <strong>Delete Identity &amp; All
+                  Data</strong>. This permanently destroys your local X25519 cryptographic keypair, contacts, linked
+                desktop authorizations, and encrypted local Hive chat vaults. Once confirmed, this data cannot be
+                recovered by anyone.</li>
               <li><strong>Option B: Clear Conversation History Only</strong><br>
-              Open Ghost Chat &gt; Go to <strong>Settings</strong> &gt; Tap <strong>Clear Chat Data</strong>. This wipes all conversation messages and cached media while retaining your public identity and contact list.</li>
+                Open Ghost Chat &gt; Go to <strong>Settings</strong> &gt; Tap <strong>Clear Chat Data</strong>. This
+                wipes all conversation messages and cached media while retaining your public identity and contact list.
+              </li>
               <li><strong>Option C: Remote Desktop Companion Unlinking</strong><br>
-              Open Ghost Chat on mobile &gt; Go to <strong>Settings &gt; Linked Devices</strong> &gt; Tap <strong>Unlink</strong> next to any computer. Your phone immediately transmits an authenticated cryptographic revocation command that wipes the companion's local data vault remotely.</li>
+                Open Ghost Chat on mobile &gt; Go to <strong>Settings &gt; Linked Devices</strong> &gt; Tap
+                <strong>Unlink</strong> next to any computer. Your phone immediately transmits an authenticated
+                cryptographic revocation command that wipes the companion's local data vault remotely.
+              </li>
               <li><strong>Option D: Operating System App Uninstall</strong><br>
-              Uninstalling Ghost Chat from your device (Android, iOS, macOS, Windows, Linux) causes the operating system to permanently purge all local application data, sandboxed encrypted vault files, and cached media.</li>
+                Uninstalling Ghost Chat from your device (Android, iOS, macOS, Windows, Linux) causes the operating
+                system to permanently purge all local application data, sandboxed encrypted vault files, and cached
+                media.</li>
             </ul>
 
             <h3>3. Store Reviewer &amp; User Support Contact</h3>
-            <p>If you have any questions regarding data management, account deletion, or store compliance, contact us directly:</p>
+            <p>If you have any questions regarding data management, account deletion, or store compliance, contact us
+              directly:</p>
             <p>
-              <strong>Email:</strong> <a href="mailto:juvianstudio@gmail.com" style="color:var(--accent-cyan);">juvianstudio@gmail.com</a><br>
-              <strong>Community Support:</strong> <a href="https://discord.gg/sCf68qus9z" target="_blank" style="color:var(--accent-cyan);">Join Ghost Chat Discord</a>
+              <strong>Email:</strong> <a href="mailto:juvianstudio@gmail.com"
+                style="color:var(--accent-cyan);">juvianstudio@gmail.com</a><br>
+              <strong>Community Support:</strong> <a href="https://discord.gg/sCf68qus9z" target="_blank"
+                style="color:var(--accent-cyan);">Join Ghost Chat Discord</a>
             </p>
           </div>
 
@@ -1912,40 +2214,65 @@
           <div id="support-tab" class="tab-content">
             <div id="support"></div>
             <h2>Store Support &amp; Reviewer FAQ</h2>
-            <div class="effective-date">Guidance for Apple App Store, Mac App Store, Google Play Store &amp; Microsoft Store Review Teams</div>
+            <div class="effective-date">Guidance for Apple App Store, Mac App Store, Google Play Store &amp; Microsoft
+              Store Review Teams</div>
 
             <h3>Q: Are demo login credentials required for review?</h3>
-            <p>No. Ghost Chat does not require usernames, passwords, phone numbers, or email registration. When the app launches for the first time, it automatically generates a local X25519 cryptographic keypair on device and presents the chat interface immediately. Reviewers can test all features without credentials.</p>
+            <p>No. Ghost Chat does not require usernames, passwords, phone numbers, or email registration. When the app
+              launches for the first time, it automatically generates a local X25519 cryptographic keypair on device and
+              presents the chat interface immediately. Reviewers can test all features without credentials.</p>
 
             <h3>Q: How do review teams test messaging between two devices?</h3>
             <p>Reviewers can test between two test devices or emulators:</p>
             <ol style="margin-left: 1.5rem; color: var(--text-muted); line-height: 1.8;">
-              <li>On Device A, tap <strong>"Add Contact"</strong> to display your personal QR code and public Ghost ID.</li>
-              <li>On Device B, tap <strong>"Add Contact"</strong> and point the camera at Device A's QR code (or paste Device A's Ghost ID string).</li>
-              <li>The peer-to-peer session opens immediately and encrypted messages, photos, and calls can be exchanged.</li>
+              <li>On Device A, tap <strong>"Add Contact"</strong> to display your personal QR code and public Ghost ID.
+              </li>
+              <li>On Device B, tap <strong>"Add Contact"</strong> and point the camera at Device A's QR code (or paste
+                Device A's Ghost ID string).</li>
+              <li>The peer-to-peer session opens immediately and encrypted messages, photos, and calls can be exchanged.
+              </li>
             </ol>
 
             <h3>Q: How do review teams test Desktop Companion Linking (Windows, macOS, Linux)?</h3>
-            <p>Launch the companion app on Windows, macOS, or Linux. The desktop client displays a 256-bit optical pairing QR code. On your phone, go to <strong>Settings &gt; Linked Devices &gt; Link a Device</strong> and scan the desktop screen. The companion pairs securely within seconds via ephemeral X25519 ECDH + ChaCha20-Poly1305. Closing the window hides Ghost Chat to the Windows System Tray or macOS Dock so notifications and calls stay active; right-click the Windows tray icon &gt; <strong>Quit Ghost Chat</strong> (or press <strong>Cmd+Q</strong> on macOS) to exit completely.</p>
+            <p>Launch the companion app on Windows, macOS, or Linux. The desktop client displays a 256-bit optical
+              pairing QR code. On your phone, go to <strong>Settings &gt; Linked Devices &gt; Link a Device</strong> and
+              scan the desktop screen. The companion pairs securely within seconds via ephemeral X25519 ECDH +
+              ChaCha20-Poly1305. Closing the window hides Ghost Chat to the Windows System Tray or macOS Dock so
+              notifications and calls stay active; right-click the Windows tray icon &gt; <strong>Quit Ghost
+                Chat</strong> (or press <strong>Cmd+Q</strong> on macOS) to exit completely.</p>
 
             <h3>Q: How do review teams verify Apple Guideline 1.2 (User-Generated Content)?</h3>
             <p>Ghost Chat incorporates two distinct in-app mechanisms:</p>
             <ul style="margin-left: 1.5rem; color: var(--text-muted); line-height: 1.8;">
-              <li><strong>Block User:</strong> Inside any chat, tap the top menu or contact header and tap <strong>"Block Contact"</strong>. The contact is instantly silenced and blocked from further messaging or calling.</li>
-              <li><strong>Report User:</strong> Inside any chat, tap the top menu and select <strong>"Report &amp; Block User"</strong>. This launches an abuse reporting modal allowing the user to submit an abuse report directly to the developer team at <code>juvianstudio@gmail.com</code>.</li>
+              <li><strong>Block User:</strong> Inside any chat, tap the top menu or contact header and tap
+                <strong>"Block Contact"</strong>. The contact is instantly silenced and blocked from further messaging
+                or calling.
+              </li>
+              <li><strong>Report User:</strong> Inside any chat, tap the top menu and select <strong>"Report &amp; Block
+                  User"</strong>. This launches an abuse reporting modal allowing the user to submit an abuse report
+                directly to the developer team at <code>juvianstudio@gmail.com</code>.</li>
             </ul>
 
             <h3>Q: How do review teams test Data Deletion compliance?</h3>
-            <p>Go to <strong>Settings &gt; Delete Identity &amp; All Data</strong>. The application confirms the purge and wipes all local AES-256 encrypted Hive vaults and cryptographic keys from hardware storage, returning the app to its fresh installation state.</p>
+            <p>Go to <strong>Settings &gt; Delete Identity &amp; All Data</strong>. The application confirms the purge
+              and wipes all local AES-256 encrypted Hive vaults and cryptographic keys from hardware storage, returning
+              the app to its fresh installation state.</p>
 
             <h3>Q: How do encrypted voice and video calls operate?</h3>
-            <p>Calls are established between devices using DTLS-SRTP encrypted WebRTC (720p HD video &amp; 48 kHz Opus voice) with end-to-end encrypted signaling (<code>v3:</code> Forward Secrecy) routed over decentralized relays, smart in-call audio routing (Bluetooth, wired headsets, AirPlay, speaker, receiver), immersive full-screen video mode, optional stateless TURN NAT traversal (which can be disabled via Strict Direct P2P Only), and native iOS CallKit/PushKit + Android lock-screen incoming call UI. Camera and microphone permissions are requested only when a call is initiated or answered.</p>
+            <p>Calls are established between devices using DTLS-SRTP encrypted WebRTC (720p HD video &amp; 48 kHz Opus
+              voice) with end-to-end encrypted signaling (<code>v3:</code> Forward Secrecy) routed over decentralized
+              relays, smart in-call audio routing (Bluetooth, wired headsets, AirPlay, speaker, receiver), immersive
+              full-screen video mode, optional stateless TURN NAT traversal (which can be disabled via Strict Direct P2P
+              Only), and native iOS CallKit/PushKit + Android lock-screen incoming call UI. Camera and microphone
+              permissions are requested only when a call is initiated or answered.</p>
 
             <h3>Q: How do reviewers contact developer support?</h3>
             <p>Reach out directly to the developer team for expedited responses during store review:</p>
             <p style="margin-top: 1rem;">
-              <strong>Email:</strong> <a href="mailto:juvianstudio@gmail.com" style="color:var(--accent-cyan);">juvianstudio@gmail.com</a><br>
-              <a href="https://discord.gg/sCf68qus9z" target="_blank" class="btn-discord-hero" style="display:inline-flex; margin-top:0.75rem;">
+              <strong>Email:</strong> <a href="mailto:juvianstudio@gmail.com"
+                style="color:var(--accent-cyan);">juvianstudio@gmail.com</a><br>
+              <a href="https://discord.gg/sCf68qus9z" target="_blank" class="btn-discord-hero"
+                style="display:inline-flex; margin-top:0.75rem;">
                 <i class="fa-brands fa-discord"></i> Join Discord Support Server
               </a>
             </p>
@@ -1975,16 +2302,16 @@
     <button class="lightbox-nav-btn prev-btn" onclick="prevLightboxImage(event)" title="Previous Image">
       <i class="fa-solid fa-chevron-left"></i>
     </button>
-    
+
     <div class="lightbox-content-wrapper" onclick="event.stopPropagation()">
       <img id="lightbox-img" src="" alt="Enlarged Screenshot" />
       <div id="lightbox-counter" class="lightbox-counter-badge">1 / 7</div>
     </div>
-    
+
     <button class="lightbox-nav-btn next-btn" onclick="nextLightboxImage(event)" title="Next Image">
       <i class="fa-solid fa-chevron-right"></i>
     </button>
-    
+
     <span id="lightbox-close" onclick="closeLightbox(event)">&times;</span>
   </div>
 
@@ -1995,10 +2322,12 @@
       <div class="modal-icon"><i class="fa-solid fa-rocket"></i></div>
       <h3 id="modalStoreTitle" class="modal-title">Launching Soon!</h3>
       <p class="modal-desc">
-        Ghost Chat is preparing for official public launch. Join our Discord Community to get early access builds, test flight invites, and instant release notifications!
+        Ghost Chat is preparing for official public launch. Join our Discord Community to get early access builds, test
+        flight invites, and instant release notifications!
       </p>
       <div>
-        <a href="https://discord.gg/sCf68qus9z" target="_blank" class="btn-discord-hero" style="width:100%; justify-content:center;">
+        <a href="https://discord.gg/sCf68qus9z" target="_blank" class="btn-discord-hero"
+          style="width:100%; justify-content:center;">
           <i class="fa-brands fa-discord"></i> Join Discord Community
         </a>
       </div>
@@ -2235,14 +2564,14 @@
             (rawInviteName ? '&name=' + encodeURIComponent(rawInviteName) : '');
           const isAndroidUa = /Android/i.test(navigator.userAgent || '');
           openBtn.href = isAndroidUa
-            ? ('intent://add?' + queryPart + '#Intent;scheme=ghostchat;package=com.juvianstudio.ghostchat;S.browser_fallback_url=' + encodeURIComponent('https://juvianstudio.github.io/ghostchat/#download') + ';end')
+            ? ('intent://add?' + queryPart + '#Intent;scheme=ghostchat;package=com.juvianstudio.ghostchat;S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=com.juvianstudio.ghostchat') + ';end')
             : ('ghostchat://add?' + queryPart);
           if (copyBtn) {
             copyBtn.addEventListener('click', async () => {
               try {
                 await navigator.clipboard.writeText(rawInviteId);
                 copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-              } catch (_) {}
+              } catch (_) { }
             });
           }
           card.style.display = 'block';
@@ -2273,4 +2602,5 @@
     });
   </script>
 </body>
+
 </html>
