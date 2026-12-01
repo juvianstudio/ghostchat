@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070614" />
+  <meta name="color-scheme" content="dark" />
+  <title>Terms of Service — Ghost Chat</title>
+  <link rel="icon" href="../assets/logo1.png" type="image/png" />
+  <style>
+    :root {
+      --bg-dark: #070614;
+      --bg-card: rgba(18, 15, 42, 0.78);
+      --accent-violet: #7928CA;
+      --accent-cyan: #00F0FF;
+      --text-primary: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .topbar a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .topbar nav {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    h2 { font-size: 1.85rem; margin-bottom: 0.5rem; }
+    h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; color: #FFF; }
+    .effective-date {
+      color: var(--accent-cyan);
+      font-size: 0.88rem;
+      margin-bottom: 1.5rem;
+    }
+    p, li { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 0.75rem; }
+    ul { margin-left: 1.4rem; margin-bottom: 1rem; }
+    strong { color: #FFF; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.12rem 0.35rem;
+      border-radius: 5px;
+      color: var(--accent-cyan);
+      font-size: 0.88em;
+    }
+    footer {
+      max-width: 860px;
+      margin: 1.5rem auto 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a href="../">&larr; Ghost Chat Home</a>
+      <nav>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Service</a>
+        <a href="../delete-data/">Data Deletion</a>
+        <a href="../#support">Support &amp; FAQ</a>
+      </nav>
+    </div>
+    <h2>Terms of Service</h2>
+            <div class="effective-date">Effective Date: December 2, 2026 | Published by Juvian Studio</div>
+
+            <p>By installing or using Ghost Chat, you agree to these Terms of Service and our <a href="#disclaimer"
+                onclick="switchTab(event, 'disclaimer')" style="color:var(--accent-cyan);">Legal Disclaimer &amp;
+                Developer Liability Exemption</a>.</p>
+
+            <h3>1. Decentralized Peer-to-Peer Protocol</h3>
+            <p>Ghost Chat functions as a decentralized peer-to-peer client utilizing encrypted WebSocket relay protocols
+              (MQTT over TLS with Ed25519-signed failover) and direct WebRTC P2P connections. Messages, files, and call
+              signaling are end-to-end encrypted without centralized intermediary databases, user accounts, or cloud
+              logging.</p>
+
+            <h3>2. User-Generated Content (UGC) &amp; Zero-Tolerance Policy (Apple Guideline 1.2 &amp; Google Play UGC)
+            </h3>
+            <p>Ghost Chat enforces a strict zero-tolerance policy against objectionable, abusive, or unlawful content.
+              Users are strictly prohibited from transmitting:</p>
+            <ul>
+              <li>Defamatory, obscene, offensive, hateful, or sexually explicit material.</li>
+              <li>Harassment, threats, bullying, stalking, or incitement of violence against any individual or group.
+              </li>
+              <li>Child sexual abuse material (CSAM) or any exploitation of minors.</li>
+              <li>Fraudulent, deceptive, illegal, or malicious activities.</li>
+            </ul>
+
+            <h3>3. Built-In User Safety, Blocking &amp; Reporting Mechanisms</h3>
+            <p>In accordance with Apple App Store Guideline 1.2 and Google Play Store policies, Ghost Chat provides
+              comprehensive on-device safety tools:</p>
+            <ul>
+              <li><strong>Instant Persistent Blocking:</strong> Users can block any contact at any time from the chat
+                menu (<code>Chat Options &gt; Block Contact</code>), contact request popup, or profile view. Blocking
+                immediately suppresses all incoming messages, media, and call invitations from that cryptographic
+                identity and persists even if the contact or chat is deleted, until explicitly unblocked in
+                <code>Settings &gt; Blocked Contacts</code>.</li>
+              <li><strong>In-App Abuse Reporting:</strong> Users can submit abuse reports directly within the
+                application by selecting <code>Chat Options &gt; Report &amp; Block User</code> or by emailing <a
+                  href="mailto:juvianstudio@gmail.com" style="color:var(--accent-cyan);">juvianstudio@gmail.com</a>.
+              </li>
+              <li><strong>Timely Developer Action:</strong> Juvian Studio actively investigates all submitted reports
+                within 24 hours. While Ghost Chat does not inspect end-to-end encrypted messages, validated reports of
+                abuse, spamming, or fraudulent network relay activity result in immediate protocol-level node filtering
+                and client blacklist updates.</li>
+            </ul>
+
+            <h3>4. Disclaimer of Warranties &amp; Developer Exemption</h3>
+            <p>Ghost Chat is provided "AS IS" without warranties of any kind. The developer and publisher (Juvian
+              Studio) hold zero liability for user conduct, transmitted content, or data loss. For complete details, see
+              our <a href="../#disclaimer" style="color:var(--accent-cyan);">Legal
+                Disclaimer &amp; Liability Protection</a>.</p>
+  </main>
+  <footer>&copy; 2026 Ghost Chat. Published by Juvian Studio. All rights reserved.</footer>
+</body>
+</html>
