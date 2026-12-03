@@ -9,11 +9,11 @@
 
   <title>Ghost Chat — Decentralized P2P Encrypted Messenger &amp; Desktop Companion</title>
   <meta name="description"
-    content="Ghost Chat is a serverless peer-to-peer encrypted messaging platform for Android, iOS, Windows, macOS, and Linux. Zero central servers, zero cloud databases, zero metadata collection. Powered by decentralized encrypted relays, WebRTC P2P &amp; X25519 ChaCha20-Poly1305 encryption." />
+    content="Ghost Chat is a serverless peer-to-peer encrypted messaging platform for Android, iOS, Windows, macOS, and Linux. Zero central servers, zero cloud databases, zero metadata collection. Powered by decentralized encrypted relays, WebRTC P2P, Post-Quantum Hybrid X25519 + NIST ML-KEM-768, ChaCha20-Poly1305 &amp; optional SOCKS5 / Tor routing." />
 
   <meta property="og:title" content="Ghost Chat — Decentralized P2P Encrypted Messenger" />
   <meta property="og:description"
-    content="Zero central servers. Zero phone numbers. Multi-device companion linking for Windows, macOS, Linux, iOS &amp; Android. 100% peer-to-peer end-to-end encrypted." />
+    content="Zero central servers. Zero phone numbers. Post-Quantum Hybrid X25519 + ML-KEM-768 encryption, uniform bucket padding, optional Tor/SOCKS5 routing &amp; multi-device companion linking." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://juvianstudio.github.io/ghostchat/" />
 
@@ -1727,7 +1727,7 @@
       <div class="phone-stage-glow"></div>
 
       <div class="floating-feature-tag tag-top-left">
-        <i class="fa-solid fa-shield-halved" style="color:var(--accent-cyan);"></i> X25519 + ChaCha20-Poly1305
+        <i class="fa-solid fa-shield-halved" style="color:var(--accent-cyan);"></i> X25519 + ML-KEM-768 PQ
       </div>
 
       <div class="floating-feature-tag tag-bottom-right">
@@ -1811,9 +1811,10 @@
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-shield-halved"></i></div>
-          <h3>v3 Forward Secrecy &amp; Sealed Sender</h3>
-          <p>Every message uses a fresh ephemeral X25519 keypair, HKDF-SHA256, and ChaCha20-Poly1305 AEAD, wrapped
-            inside an anonymous Sealed Sender wire envelope so relays cannot see who is messaging whom.</p>
+          <h3>v4 Post-Quantum Hybrid &amp; Sealed Sender</h3>
+          <p>Every message combines ephemeral X25519 + NIST FIPS 203 ML-KEM-768 post-quantum key encapsulation,
+            HKDF-SHA256, ChaCha20-Poly1305 AEAD, and uniform bucket padding inside an anonymous Sealed Sender wire
+            envelope—plus optional SOCKS5 / Tor routing.</p>
         </div>
 
         <div class="bento-card">
@@ -1915,7 +1916,7 @@
           <div id="privacy-tab" class="tab-content active">
             <div id="privacy"></div>
             <h2>Privacy Policy</h2>
-            <div class="effective-date">Effective Date: December 2, 2026 | Published by Juvian Studio</div>
+            <div class="effective-date">Effective Date: December 3, 2026 | Published by Juvian Studio</div>
 
             <p>Ghost Chat ("we", "our", or "us") is committed to absolute user privacy and sovereign security. This
               Privacy Policy details our decentralized, zero-knowledge architecture and strict zero-data collection
@@ -1929,29 +1930,33 @@
               forms, no tracking cookies, and no advertising or analytics SDKs in the application.</p>
 
             <h3>2. On-Device Local Encrypted Storage</h3>
-            <p>All message histories, contact lists, cryptographic keypairs (X25519), and application preferences are
-              stored strictly on your local device's isolated storage using local AES-256 encrypted Hive vaults and
-              ChaCha20-Poly1305 encryption. Hardware-backed secure storage (iOS Keychain, Android
-              EncryptedSharedPreferences, and ChaCha20-Poly1305 encrypted desktop vaults) is utilized to safeguard your
-              private cryptographic keys. Your private keys never leave your physical device.</p>
+            <p>All message histories, contact lists, cryptographic keypairs (X25519 + NIST FIPS 203 ML-KEM-768), and
+              application preferences are stored strictly on your local device's isolated storage using local AES-256
+              encrypted Hive vaults and ChaCha20-Poly1305 encryption. Hardware-backed secure storage (iOS Keychain,
+              Android EncryptedSharedPreferences, and ChaCha20-Poly1305 encrypted desktop vaults) is utilized to
+              safeguard your private cryptographic keys. Your private keys never leave your physical device.</p>
 
             <h3>3. Stateless Network Relays &amp; Push Notifications (Zero-Knowledge)</h3>
             <p>To deliver encrypted messages and calls reliably across restrictive mobile networks and locked screens
               without operating any central user database, Ghost Chat connects only to minimal, stateless transport
               helpers:</p>
             <ul>
-              <li><strong>Decentralized Encrypted Message Relays:</strong> Messages are encrypted client-side with
-                per-message ephemeral X25519 Forward Secrecy (<code>v3:</code>) and wrapped in an anonymous Sealed
-                Sender envelope before crossing public decentralized WebSocket relays. Relay endpoints are discovered
+              <li><strong>Decentralized Encrypted Message Relays &amp; Optional SOCKS5 / Tor Routing:</strong> Messages
+                are encrypted client-side with per-message Post-Quantum Hybrid Forward Secrecy (<code>v4:</code>
+                X25519 + NIST ML-KEM-768, backward-compatible with <code>v3:</code> X25519), padded to uniform size
+                buckets, and wrapped in an anonymous Sealed Sender envelope before crossing public decentralized
+                WebSocket relays (with optional Orbot / Tor SOCKS5 remote-DNS routing). Relay endpoints are discovered
                 via an Ed25519-signed read-only manifest.</li>
               <li><strong>Optional WebRTC STUN / TURN NAT Traversal:</strong> Voice and video calls connect peer-to-peer
                 using DTLS-SRTP encryption. When direct P2P is blocked by strict cellular NATs or firewalls, the app may
                 request temporary TURN relay credentials from a stateless, rate-limited edge worker. Users can disable
                 TURN completely at any time via <strong>Settings &gt; Privacy &gt; Strict Direct P2P Only</strong>.</li>
-              <li><strong>Apple APNs &amp; PushKit Wake Delivery (iOS):</strong> On iOS, locked-screen call wakes and
-                message alerts use Apple Push Notification service (APNs / PushKit) forwarded via a stateless, log-free
-                edge relay. Push payloads contain only a generic wake alert or an end-to-end encrypted call offer—never
-                plaintext message content, sender names, or user accounts.</li>
+              <li><strong>Apple APNs, PushKit &amp; Google FCM Wake Delivery (iOS &amp; Android):</strong> On iOS and
+                Android, locked-screen call wakes and Deep Doze / Deep Sleep background wake signals use Apple Push
+                Notification service (APNs / PushKit) and Firebase Cloud Messaging (FCM high-priority data-only wake,
+                with Firebase Analytics strictly disabled) forwarded via a stateless, log-free edge relay. Push payloads
+                contain only an empty/generic wake signal or an end-to-end encrypted call offer—never plaintext message
+                content, sender names, or user accounts.</li>
               <li><strong>Optional Automatic Link Previews (Off by Default):</strong> Disabled by default for maximum
                 privacy. If you explicitly enable <strong>Settings &gt; Privacy &gt; Automatic Link Previews</strong>,
                 your device fetches title/preview metadata directly from the linked third-party website (without routing
@@ -2032,7 +2037,7 @@
           <div id="terms-tab" class="tab-content">
             <div id="terms"></div>
             <h2>Terms of Service</h2>
-            <div class="effective-date">Effective Date: December 2, 2026 | Published by Juvian Studio</div>
+            <div class="effective-date">Effective Date: December 3, 2026 | Published by Juvian Studio</div>
 
             <p>By installing or using Ghost Chat, you agree to these Terms of Service and our <a href="#disclaimer"
                 onclick="switchTab(event, 'disclaimer')" style="color:var(--accent-cyan);">Legal Disclaimer &amp;
@@ -2086,7 +2091,7 @@
           <div id="disclaimer-tab" class="tab-content">
             <div id="disclaimer"></div>
             <h2>Legal Disclaimer &amp; Liability Protection</h2>
-            <div class="effective-date">Developer &amp; Publisher Legal Exemption Notice | Effective December 2, 2026
+            <div class="effective-date">Developer &amp; Publisher Legal Exemption Notice | Effective December 3, 2026
             </div>
 
             <div
@@ -2162,12 +2167,12 @@
             </p>
 
             <h3>8. US Cryptography Export Compliance (EAR / EAR99)</h3>
-            <p>Ghost Chat incorporates standard open-source cryptographic algorithms (Curve25519/X25519,
-              ChaCha20-Poly1305 AEAD, HKDF-SHA256, PBKDF2). Under United States Export Administration Regulations (EAR),
-              publicly available open-source encryption software distributed without commercial restriction falls under
-              classification EAR99 / TSU (Technology and Software Unrestricted). Users downloading or deploying this
-              software in foreign jurisdictions are responsible for complying with international import/export control
-              laws.</p>
+            <p>Ghost Chat incorporates standard open-source cryptographic algorithms (Curve25519/X25519, NIST FIPS 203
+              ML-KEM-768, ChaCha20-Poly1305 AEAD, HKDF-SHA256, SHA-3/SHAKE, PBKDF2). Under United States Export
+              Administration Regulations (EAR), publicly available open-source encryption software distributed without
+              commercial restriction falls under classification EAR99 / TSU (Technology and Software Unrestricted).
+              Users downloading or deploying this software in foreign jurisdictions are responsible for complying with
+              international import/export control laws.</p>
           </div>
 
           <!-- 3. DATA DELETION TAB -->
@@ -2175,7 +2180,7 @@
             <div id="delete-data"></div>
             <h2>Data Deletion &amp; Account Purge Policy</h2>
             <div class="effective-date">Google Play Store, Apple App Store &amp; Microsoft Store Compliance | Effective
-              December 2, 2026</div>
+              December 3, 2026</div>
 
             <p>Google Play Store, Apple App Store, and Microsoft Store policies require developers to provide clear,
               accessible instructions on how users can request or execute complete deletion of their account and
@@ -2194,9 +2199,9 @@
             <ul>
               <li><strong>Option A: 1-Tap Total Account &amp; Vault Destruction (In-App)</strong><br>
                 Open Ghost Chat &gt; Go to <strong>Settings</strong> &gt; Tap <strong>Delete Identity &amp; All
-                  Data</strong>. This permanently destroys your local X25519 cryptographic keypair, contacts, linked
-                desktop authorizations, and encrypted local Hive chat vaults. Once confirmed, this data cannot be
-                recovered by anyone.</li>
+                  Data</strong>. This permanently destroys your local X25519 &amp; ML-KEM-768 cryptographic keypairs,
+                contacts, linked desktop authorizations, and encrypted local Hive chat vaults. Once confirmed, this data
+                cannot be recovered by anyone.</li>
               <li><strong>Option B: Clear Conversation History Only</strong><br>
                 Open Ghost Chat &gt; Go to <strong>Settings</strong> &gt; Tap <strong>Clear Chat Data</strong>. This
                 wipes all conversation messages and cached media while retaining your public identity and contact list.
@@ -2273,8 +2278,9 @@
 
             <h3>Q: How do encrypted voice and video calls operate?</h3>
             <p>Calls are established between devices using DTLS-SRTP encrypted WebRTC (720p HD video &amp; 48 kHz Opus
-              voice) with end-to-end encrypted signaling (<code>v3:</code> Forward Secrecy) routed over decentralized
-              relays, smart in-call audio routing (Bluetooth, wired headsets, AirPlay, speaker, receiver), immersive
+              voice) with end-to-end encrypted signaling (<code>v4:</code> Post-Quantum Hybrid X25519 + ML-KEM-768,
+              backward-compatible with <code>v3:</code>) routed over decentralized relays (with optional SOCKS5 / Tor
+              routing), smart in-call audio routing (Bluetooth, wired headsets, AirPlay, speaker, receiver), immersive
               full-screen video mode, optional stateless TURN NAT traversal (which can be disabled via Strict Direct P2P
               Only), and native iOS CallKit/PushKit + Android lock-screen incoming call UI. Camera and microphone
               permissions are requested only when a call is initiated or answered.</p>
