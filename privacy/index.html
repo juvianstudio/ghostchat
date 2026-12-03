@@ -91,7 +91,7 @@
       </nav>
     </div>
     <h2>Privacy Policy</h2>
-            <div class="effective-date">Effective Date: December 2, 2026 | Published by Juvian Studio</div>
+            <div class="effective-date">Effective Date: December 3, 2026 | Published by Juvian Studio</div>
 
             <p>Ghost Chat ("we", "our", or "us") is committed to absolute user privacy and sovereign security. This
               Privacy Policy details our decentralized, zero-knowledge architecture and strict zero-data collection
@@ -105,29 +105,33 @@
               forms, no tracking cookies, and no advertising or analytics SDKs in the application.</p>
 
             <h3>2. On-Device Local Encrypted Storage</h3>
-            <p>All message histories, contact lists, cryptographic keypairs (X25519), and application preferences are
-              stored strictly on your local device's isolated storage using local AES-256 encrypted Hive vaults and
-              ChaCha20-Poly1305 encryption. Hardware-backed secure storage (iOS Keychain, Android
-              EncryptedSharedPreferences, and ChaCha20-Poly1305 encrypted desktop vaults) is utilized to safeguard your
-              private cryptographic keys. Your private keys never leave your physical device.</p>
+            <p>All message histories, contact lists, cryptographic keypairs (X25519 + NIST FIPS 203 ML-KEM-768), and
+              application preferences are stored strictly on your local device's isolated storage using local AES-256
+              encrypted Hive vaults and ChaCha20-Poly1305 encryption. Hardware-backed secure storage (iOS Keychain,
+              Android EncryptedSharedPreferences, and ChaCha20-Poly1305 encrypted desktop vaults) is utilized to
+              safeguard your private cryptographic keys. Your private keys never leave your physical device.</p>
 
             <h3>3. Stateless Network Relays &amp; Push Notifications (Zero-Knowledge)</h3>
             <p>To deliver encrypted messages and calls reliably across restrictive mobile networks and locked screens
               without operating any central user database, Ghost Chat connects only to minimal, stateless transport
               helpers:</p>
             <ul>
-              <li><strong>Decentralized Encrypted Message Relays:</strong> Messages are encrypted client-side with
-                per-message ephemeral X25519 Forward Secrecy (<code>v3:</code>) and wrapped in an anonymous Sealed
-                Sender envelope before crossing public decentralized WebSocket relays. Relay endpoints are discovered
+              <li><strong>Decentralized Encrypted Message Relays &amp; Optional SOCKS5 / Tor Routing:</strong> Messages
+                are encrypted client-side with per-message Post-Quantum Hybrid Forward Secrecy (<code>v4:</code>
+                X25519 + NIST ML-KEM-768, backward-compatible with <code>v3:</code> X25519), padded to uniform size
+                buckets, and wrapped in an anonymous Sealed Sender envelope before crossing public decentralized
+                WebSocket relays (with optional Orbot / Tor SOCKS5 remote-DNS routing). Relay endpoints are discovered
                 via an Ed25519-signed read-only manifest.</li>
               <li><strong>Optional WebRTC STUN / TURN NAT Traversal:</strong> Voice and video calls connect peer-to-peer
                 using DTLS-SRTP encryption. When direct P2P is blocked by strict cellular NATs or firewalls, the app may
                 request temporary TURN relay credentials from a stateless, rate-limited edge worker. Users can disable
                 TURN completely at any time via <strong>Settings &gt; Privacy &gt; Strict Direct P2P Only</strong>.</li>
-              <li><strong>Apple APNs &amp; PushKit Wake Delivery (iOS):</strong> On iOS, locked-screen call wakes and
-                message alerts use Apple Push Notification service (APNs / PushKit) forwarded via a stateless, log-free
-                edge relay. Push payloads contain only a generic wake alert or an end-to-end encrypted call offer—never
-                plaintext message content, sender names, or user accounts.</li>
+              <li><strong>Apple APNs, PushKit &amp; Google FCM Wake Delivery (iOS &amp; Android):</strong> On iOS and
+                Android, locked-screen call wakes and Deep Doze / Deep Sleep background wake signals use Apple Push
+                Notification service (APNs / PushKit) and Firebase Cloud Messaging (FCM high-priority data-only wake,
+                with Firebase Analytics strictly disabled) forwarded via a stateless, log-free edge relay. Push payloads
+                contain only an empty/generic wake signal or an end-to-end encrypted call offer—never plaintext message
+                content, sender names, or user accounts.</li>
               <li><strong>Optional Automatic Link Previews (Off by Default):</strong> Disabled by default for maximum
                 privacy. If you explicitly enable <strong>Settings &gt; Privacy &gt; Automatic Link Previews</strong>,
                 your device fetches title/preview metadata directly from the linked third-party website (without routing
