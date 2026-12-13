@@ -91,7 +91,7 @@
       </nav>
     </div>
     <h2>Privacy Policy</h2>
-            <div class="effective-date">Effective Date: December 3, 2026 | Published by Juvian Studio</div>
+            <div class="effective-date">Effective Date: December 13, 2026 | Published by Juvian Studio</div>
 
             <p>Ghost Chat ("we", "our", or "us") is committed to absolute user privacy and sovereign security. This
               Privacy Policy details our decentralized, zero-knowledge architecture and strict zero-data collection
@@ -131,7 +131,17 @@
                 Notification service (APNs / PushKit) and Firebase Cloud Messaging (FCM high-priority data-only wake,
                 with Firebase Analytics strictly disabled) forwarded via a stateless, log-free edge relay. Push payloads
                 contain only an empty/generic wake signal or an end-to-end encrypted call offer—never plaintext message
-                content, sender names, or user accounts.</li>
+                content, sender names, or user accounts. Optional local notification preview styles (Private, Name-Only,
+                or Sender &amp; Message) are rendered strictly on-device after decryption.</li>
+              <li><strong>Zero-Knowledge Encrypted Edge Mailbox:</strong> When a recipient's phone is locked or offline,
+                Sealed-Sender ciphertexts (<code>v4:</code> / <code>v3:</code>) are temporarily queued under a blind
+                one-way SHA-256 hash key with automatic TTL expiry and deleted immediately upon authenticated 128-bit
+                receipt acknowledgment. The edge worker never sees sender IDs, recipient IDs, or plaintext content.</li>
+              <li><strong>Zero-Knowledge Proxied GIF/Sticker Search &amp; Signed Update Checks:</strong> Optional
+                in-chat GIF/Sticker searches route through our stateless edge proxy without forwarding your IP address
+                or identity to third-party media providers. Update availability checks read only the Ed25519-signed
+                <code>relays.json</code> manifest (and public App Store lookup by bundle ID on iOS) with zero user
+                identifiers.</li>
               <li><strong>Optional Automatic Link Previews (Off by Default):</strong> Disabled by default for maximum
                 privacy. If you explicitly enable <strong>Settings &gt; Privacy &gt; Automatic Link Previews</strong>,
                 your device fetches title/preview metadata directly from the linked third-party website (without routing
