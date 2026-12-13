@@ -1674,9 +1674,9 @@
       </h1>
 
       <p class="hero-subtext">
-        Ghost Chat is a serverless peer-to-peer messaging &amp; HD voice/video calling network. Zero cloud servers, zero
-        central databases, and instant end-to-end encrypted multi-device companion pairing for Windows, macOS, and Linux
-        via optical QR code.
+        Ghost Chat is a serverless peer-to-peer messaging, encrypted group chat, and HD 1-on-1 &amp; group voice/video
+        calling network. Zero cloud servers, zero central databases, Post-Quantum Hybrid encryption, and instant
+        multi-device companion pairing for Windows, macOS, and Linux via optical QR code.
       </p>
 
       <!-- Deep Link Invite Card (Dynamically displayed when ?id= parameter is in URL) -->
@@ -1819,11 +1819,28 @@
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-phone-volume"></i></div>
-          <h3>HD Encrypted Video Calls &amp; Smart Audio</h3>
-          <p>End-to-end encrypted DTLS-SRTP 720p video and voice calls with edge-to-edge full-screen video mode, smart
-            Bluetooth/Headset/AirPlay/Speaker routing, call wake-lock with ear-only proximity dimming, blurred minimize
-            preview, persistent call timer, native iOS CallKit/PushKit &amp; Android lock-screen ringing, 45s ICE
-            recovery, and Strict Direct P2P Only mode.</p>
+          <h3>HD Encrypted 1-on-1 &amp; Group Calls</h3>
+          <p>End-to-end encrypted DTLS-SRTP 720p video and voice calls with WebRTC P2P Mesh group calling (up to 8 audio
+            / 6 simultaneous cameras), seamless live upgrade from 1-on-1 to multi-participant group calls, independent
+            mid-call camera toggle, smart Bluetooth/Headset/AirPlay/Speaker routing, native iOS CallKit/PushKit &amp;
+            Android lock-screen ringing, and Strict Direct P2P Only mode.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon"><i class="fa-solid fa-users"></i></div>
+          <h3>Zero-Knowledge Encrypted Group Chats</h3>
+          <p>Create private groups of up to 30 members with invitations, custom group avatars, admin controls, and
+            shared ChaCha20-Poly1305 encryption with automatic forward-secret key rotation (<code>keyEpoch</code>)
+            whenever a member is removed.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Fluid Chat UX &amp; Built-In Update Alerts</h3>
+          <p>Fast Swipe-to-Reply with haptic feedback, full-width expandable 1&ndash;6 line message composer, docked
+            inline Emoji/GIF/Stickers panel (via zero-knowledge proxied search), tap/scroll keyboard dismissal,
+            customizable notification privacy previews (Private, Name-Only, or Sender &amp; Message), and signed in-app
+            update checks.</p>
         </div>
 
         <div class="bento-card">
@@ -1842,17 +1859,19 @@
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-lock"></i></div>
-          <h3>Duress PIN &amp; Anti-Tamper Auto-Wipe</h3>
-          <p>Configure a secret Duress PIN to silently shred local message vaults while appearing to unlock the app
-            normally. An anti-tamper lockout shreds local encrypted vaults automatically after 10 failed PIN attempts.
-          </p>
+          <h3>Cross-Platform Duress PIN, Camouflage &amp; Auto-Wipe</h3>
+          <p>Available on iOS, Android, macOS, Windows, and Linux. Entering your secret Duress PIN unlocks the app
+            normally while permanently erasing all local chats, contacts, groups, and media—and activates Camouflage
+            Mode (hiding Duress settings &amp; pausing biometrics) until your real primary PIN is entered. Optional
+            anti-tamper Auto-Wipe also shreds local chats after 10 consecutive failed PIN attempts.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-key"></i></div>
-          <h3>Encrypted .ghostkey Backups</h3>
-          <p>Export portable cryptographic backups protected by PBKDF2 (100,000 iterations) key derivation and
-            ChaCha20-Poly1305 authenticated encryption. Store your offline keys with total confidence.</p>
+          <h3>Post-Quantum .ghostkey Backups</h3>
+          <p>Export portable offline backups preserving both your X25519 Ghost ID and NIST ML-KEM-768 post-quantum
+            identity seed, protected by PBKDF2-HMAC-SHA256 (100,000 iterations) and 256-bit ChaCha20-Poly1305
+            authenticated encryption.</p>
         </div>
 
         <div class="bento-card">
@@ -1916,7 +1935,7 @@
           <div id="privacy-tab" class="tab-content active">
             <div id="privacy"></div>
             <h2>Privacy Policy</h2>
-            <div class="effective-date">Effective Date: December 3, 2026 | Published by Juvian Studio</div>
+            <div class="effective-date">Effective Date: December 13, 2026 | Published by Juvian Studio</div>
 
             <p>Ghost Chat ("we", "our", or "us") is committed to absolute user privacy and sovereign security. This
               Privacy Policy details our decentralized, zero-knowledge architecture and strict zero-data collection
@@ -1956,7 +1975,17 @@
                 Notification service (APNs / PushKit) and Firebase Cloud Messaging (FCM high-priority data-only wake,
                 with Firebase Analytics strictly disabled) forwarded via a stateless, log-free edge relay. Push payloads
                 contain only an empty/generic wake signal or an end-to-end encrypted call offer—never plaintext message
-                content, sender names, or user accounts.</li>
+                content, sender names, or user accounts. Optional local notification preview styles (Private, Name-Only,
+                or Sender &amp; Message) are rendered strictly on-device after decryption.</li>
+              <li><strong>Zero-Knowledge Encrypted Edge Mailbox:</strong> When a recipient's phone is locked or offline,
+                Sealed-Sender ciphertexts (<code>v4:</code> / <code>v3:</code>) are temporarily queued under a blind
+                one-way SHA-256 hash key with automatic TTL expiry and deleted immediately upon authenticated 128-bit
+                receipt acknowledgment. The edge worker never sees sender IDs, recipient IDs, or plaintext content.</li>
+              <li><strong>Zero-Knowledge Proxied GIF/Sticker Search &amp; Signed Update Checks:</strong> Optional
+                in-chat GIF/Sticker searches route through our stateless edge proxy without forwarding your IP address
+                or identity to third-party media providers. Update availability checks read only the Ed25519-signed
+                <code>relays.json</code> manifest (and public App Store lookup by bundle ID on iOS) with zero user
+                identifiers.</li>
               <li><strong>Optional Automatic Link Previews (Off by Default):</strong> Disabled by default for maximum
                 privacy. If you explicitly enable <strong>Settings &gt; Privacy &gt; Automatic Link Previews</strong>,
                 your device fetches title/preview metadata directly from the linked third-party website (without routing
@@ -2180,7 +2209,7 @@
             <div id="delete-data"></div>
             <h2>Data Deletion &amp; Account Purge Policy</h2>
             <div class="effective-date">Google Play Store, Apple App Store &amp; Microsoft Store Compliance | Effective
-              December 3, 2026</div>
+              December 13, 2026</div>
 
             <p>Google Play Store, Apple App Store, and Microsoft Store policies require developers to provide clear,
               accessible instructions on how users can request or execute complete deletion of their account and
@@ -2215,6 +2244,10 @@
                 Uninstalling Ghost Chat from your device (Android, iOS, macOS, Windows, Linux) causes the operating
                 system to permanently purge all local application data, sandboxed encrypted vault files, and cached
                 media.</li>
+              <li><strong>Option E: Instant Duress PIN Wipe (All Platforms)</strong><br>
+                When a secondary Duress PIN is configured in <strong>Settings &gt; Security</strong>, entering it on the
+                lock screen permanently erases all local chats, contacts, groups, avatars, and media files on iOS,
+                Android, macOS, Windows, and Linux.</li>
             </ul>
 
             <h3>3. Store Reviewer &amp; User Support Contact</h3>
@@ -2276,14 +2309,16 @@
               and wipes all local AES-256 encrypted Hive vaults and cryptographic keys from hardware storage, returning
               the app to its fresh installation state.</p>
 
-            <h3>Q: How do encrypted voice and video calls operate?</h3>
-            <p>Calls are established between devices using DTLS-SRTP encrypted WebRTC (720p HD video &amp; 48 kHz Opus
-              voice) with end-to-end encrypted signaling (<code>v4:</code> Post-Quantum Hybrid X25519 + ML-KEM-768,
+            <h3>Q: How do encrypted 1-on-1 &amp; group voice/video calls and group chats operate?</h3>
+            <p>1-on-1 and group calls (up to 8 audio / 6 simultaneous video participants, including live mid-call
+              upgrades from 1-on-1 to multi-participant group calls) use DTLS-SRTP encrypted WebRTC P2P Mesh with
+              end-to-end encrypted signaling (<code>v4:</code> Post-Quantum Hybrid X25519 + ML-KEM-768,
               backward-compatible with <code>v3:</code>) routed over decentralized relays (with optional SOCKS5 / Tor
-              routing), smart in-call audio routing (Bluetooth, wired headsets, AirPlay, speaker, receiver), immersive
-              full-screen video mode, optional stateless TURN NAT traversal (which can be disabled via Strict Direct P2P
-              Only), and native iOS CallKit/PushKit + Android lock-screen incoming call UI. Camera and microphone
-              permissions are requested only when a call is initiated or answered.</p>
+              routing), smart in-call audio routing, optional stateless TURN NAT traversal (disabled via Strict Direct
+              P2P Only), and native iOS CallKit/PushKit + Android lock-screen incoming call UI. Group chats (up to 30
+              members) use shared ChaCha20-Poly1305 encryption with automatic <code>keyEpoch</code> key rotation on
+              member removal. Camera and microphone permissions are requested only when a call, voice note, or QR scan
+              is initiated.</p>
 
             <h3>Q: How do Ghost Photos/Videos and Per-Chat Settings work?</h3>
             <p>Ghost Photos &amp; Videos enforce native screenshot and screen-recording protection and an unstoppable
