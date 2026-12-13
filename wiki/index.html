@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070614" />
+  <meta name="color-scheme" content="dark" />
+
+  <title>Ghost Chat Wiki — Complete Feature &amp; Security Documentation</title>
+  <meta name="description"
+    content="Official Ghost Chat Wiki & Feature Guide. Learn how Post-Quantum X25519 + ML-KEM-768 encryption, Sealed Sender, Group Chats, Group Calls, Duress PIN & Camouflage Mode, .ghostkey backups, SOCKS5/Tor routing, and Desktop Companion work." />
+  <meta property="og:title" content="Ghost Chat Wiki — Feature & Security Guide" />
+  <meta property="og:description"
+    content="Detailed documentation for every Ghost Chat feature across Android, iOS, macOS, Windows, and Linux." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://juvianstudio.github.io/ghostchat/wiki/" />
+
+  <link rel="icon" href="../assets/logo1.png" type="image/png" />
+  <link rel="apple-touch-icon" href="../assets/logo1.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-dark: #070614;
+      --bg-surface: #0E0C22;
+      --bg-card: rgba(18, 15, 42, 0.72);
+      --bg-card-hover: rgba(26, 21, 58, 0.85);
+      --accent-violet: #7928CA;
+      --accent-pink: #FF0080;
+      --accent-cyan: #00F0FF;
+      --accent-green: #10B981;
+      --accent-amber: #F59E0B;
+      --accent-red: #EF4444;
+      --border-light: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(0, 240, 255, 0.3);
+      --text-primary: #F8FAFC;
+      --text-muted: #94A3B8;
+      --radius-pill: 100px;
+      --radius-card: 20px;
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse at 12% 10%, rgba(121, 40, 202, 0.22) 0%, transparent 45%),
+        radial-gradient(ellipse at 88% 28%, rgba(0, 240, 255, 0.14) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 85%, rgba(255, 0, 128, 0.10) 0%, transparent 50%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    /* TOP FLOATING NAV */
+    header {
+      position: sticky;
+      top: 1rem;
+      z-index: 120;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 66px;
+      background: rgba(14, 12, 34, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-pill);
+      padding: 0 1.25rem;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .nav-brand-text {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, #FFF 0%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .wiki-pill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 999px;
+      padding: 0.15rem 0.55rem;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .nav-right a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-right a:hover {
+      color: #FFF;
+    }
+
+    .nav-btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 1rem;
+      border-radius: var(--radius-pill);
+      background: rgba(121, 40, 202, 0.22);
+      border: 1px solid rgba(121, 40, 202, 0.45);
+      color: #FFF !important;
+      font-size: 0.82rem !important;
+    }
+
+    .nav-btn-home:hover {
+      background: rgba(121, 40, 202, 0.42);
+    }
+
+    @media (max-width: 760px) {
+      .nav-right a:not(.nav-btn-home) {
+        display: none;
+      }
+    }
+
+    /* HERO BANNER & SEARCH */
+    .wiki-hero {
+      max-width: 1220px;
+      margin: 2.25rem auto 1.5rem;
+      padding: 0 1.25rem;
+      text-align: center;
+    }
+
+    .wiki-hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.07);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: var(--radius-pill);
+      padding: 0.35rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .wiki-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
+
+    .wiki-hero h1 span {
+      background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-violet) 55%, var(--accent-pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .wiki-hero p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 1.75rem;
+      font-size: 1rem;
+    }
+
+    .search-bar-wrap {
+      position: relative;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .search-bar-wrap i.search-icon {
+      position: absolute;
+      left: 1.15rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent-cyan);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    #wikiSearch {
+      width: 100%;
+      padding: 0.95rem 3rem 0.95rem 2.9rem;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      background: rgba(14, 12, 34, 0.88);
+      color: #FFF;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      outline: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    #wikiSearch:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.14), 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    #wikiSearch::placeholder {
+      color: #64748B;
+    }
+
+    #clearSearchBtn {
+      position: absolute;
+      right: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: var(--text-muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    #clearSearchBtn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFF;
+    }
+
+    .search-meta {
+      margin-top: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      min-height: 1.2rem;
+    }
+
+    /* MAIN 2-COLUMN WIKI LAYOUT */
+    .wiki-shell {
+      max-width: 1220px;
+      margin: 1.5rem auto 5rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .wiki-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* STICKY SIDEBAR */
+    .wiki-sidebar {
+      position: sticky;
+      top: 5.5rem;
+      max-height: calc(100vh - 6.5rem);
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 1.25rem 1rem;
+      backdrop-filter: blur(18px);
+    }
+
+    .wiki-sidebar::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .wiki-sidebar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+    }
+
+    .toc-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .toc-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .toc-group-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+      padding: 0.25rem 0.65rem 0.4rem;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.48rem 0.65rem;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .toc-link i {
+      width: 16px;
+      text-align: center;
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .toc-link:hover,
+    .toc-link.active {
+      background: rgba(121, 40, 202, 0.2);
+      color: #FFF;
+    }
+
+    .toc-link.active {
+      border-left: 2.5px solid var(--accent-cyan);
+    }
+
+    /* MOBILE JUMP BAR */
+    .mobile-toc-toggle {
+      display: none;
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: #FFF;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 920px) {
+      .mobile-toc-toggle {
+        display: flex;
+      }
+
+      .wiki-sidebar {
+        position: static;
+        max-height: none;
+        display: none;
+        margin-top: 0.75rem;
+      }
+
+      .wiki-sidebar.open {
+        display: block;
+      }
+    }
+
+    /* ARTICLES COLUMN */
+    .wiki-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .category-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #FFF;
+      padding-top: 0.75rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.6rem;
+    }
+
+    .category-heading i {
+      color: var(--accent-cyan);
+    }
+
+    .wiki-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 1.75rem;
+      scroll-margin-top: 5.5rem;
+      transition: border-color 0.25s;
+    }
+
+    .wiki-card:hover {
+      border-color: rgba(121, 40, 202, 0.4);
+    }
+
+    .wiki-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .wiki-card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .wiki-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(121, 40, 202, 0.18);
+      border: 1px solid rgba(121, 40, 202, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-cyan);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .wiki-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #FFF;
+    }
+
+    .copy-anchor-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 0.4rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .copy-anchor-btn:hover {
+      color: var(--accent-cyan);
+      border-color: var(--border-glow);
+    }
+
+    .platform-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .p-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #CBD5E1;
+    }
+
+    .p-badge.pq {
+      color: var(--accent-cyan);
+      border-color: rgba(0, 240, 255, 0.3);
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    .p-badge.warn {
+      color: #FCA5A5;
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .wiki-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .wiki-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .wiki-card ul,
+    .wiki-card ol {
+      margin: 0.5rem 0 0.95rem 1.35rem;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .wiki-card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .wiki-card strong {
+      color: #F8FAFC;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent-cyan);
+      padding: 0.12rem 0.38rem;
+      border-radius: 6px;
+    }
+
+    .callout {
+      margin-top: 0.85rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: 14px;
+      font-size: 0.89rem;
+      color: #CBD5E1;
+      border-left: 3px solid var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.06);
+    }
+
+    .callout.danger {
+      border-left-color: var(--accent-red);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .callout.tip {
+      border-left-color: var(--accent-green);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .callout strong {
+      display: inline-block;
+      margin-right: 0.25rem;
+    }
+
+    .no-results-box {
+      display: none;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-light);
+      border-radius: var(--radius-card);
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 2.25rem 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-cyan);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <a href="../" class="nav-brand">
+        <img src="../assets/logo1.png" alt="Ghost Chat Logo" />
+        <span class="nav-brand-text">GHOST CHAT</span>
+        <span class="wiki-pill-tag">WIKI</span>
+      </a>
+      <div class="nav-right">
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../delete-data/">Data Deletion</a>
+        <a href="https://discord.gg/sCf68qus9z" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="../" class="nav-btn-home"><i class="fa-solid fa-arrow-left"></i> Home</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="wiki-hero">
+    <div class="wiki-hero-tag"><i class="fa-solid fa-book-open"></i> Official Documentation &bull; v1.0.10</div>
+    <h1>Ghost Chat <span>Knowledge Base</span></h1>
+    <p>Everything you need to know about how Ghost Chat works under the hood—from Post-Quantum cryptography and Duress PIN Camouflage to Group Calls, .ghostkey backups, and Tor routing.</p>
+
+    <div class="search-bar-wrap">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input type="text" id="wikiSearch" placeholder="Search any feature (e.g. Duress PIN, ML-KEM, Group Calls, Tor, .ghostkey)..." autocomplete="off" />
+      <button type="button" id="clearSearchBtn" aria-label="Clear search">&times;</button>
+    </div>
+    <div id="searchMeta" class="search-meta"></div>
+  </section>
+
+  <main class="wiki-shell">
+    <div>
+      <button type="button" class="mobile-toc-toggle" id="mobileTocBtn">
+        <span><i class="fa-solid fa-list-ul" style="color:var(--accent-cyan); margin-right:0.5rem;"></i> Browse Wiki Topics</span>
+        <i class="fa-solid fa-chevron-down" id="mobileTocChevron"></i>
+      </button>
+
+      <aside class="wiki-sidebar" id="wikiSidebar">
+        <div class="toc-group">
+          <div class="toc-group-title">1. Getting Started</div>
+          <a class="toc-link" href="#ghost-id"><i class="fa-solid fa-fingerprint"></i> Ghost ID &amp; Zero Accounts</a>
+          <a class="toc-link" href="#adding-contacts"><i class="fa-solid fa-qrcode"></i> Adding Contacts &amp; Requests</a>
+          <a class="toc-link" href="#favorites"><i class="fa-solid fa-star"></i> Speed-Dial Favorites</a>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-group-title">2. Messaging &amp; Chat</div>
+          <a class="toc-link" href="#chat-composer"><i class="fa-solid fa-reply"></i> Swipe-to-Reply &amp; Composer</a>
+          <a class="toc-link" href="#ghost-media"><i class="fa-solid fa-fire-flame-curved"></i> Ghost Media (Self-Destruct)</a>
+          <a class="toc-link" href="#chat-retention"><i class="fa-solid fa-clock-rotate-left"></i> Retention &amp; Auto-Accept</a>
+          <a class="toc-link" href="#notifications"><i class="fa-solid fa-bell"></i> Notification Privacy</a>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-group-title">3. Groups &amp; Calling</div>
+          <a class="toc-link" href="#group-chats"><i class="fa-solid fa-users"></i> Encrypted Group Chats</a>
+          <a class="toc-link" href="#calls"><i class="fa-solid fa-video"></i> 1-on-1 &amp; Group Calls</a>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-group-title">4. Security &amp; Privacy</div>
+          <a class="toc-link" href="#post-quantum"><i class="fa-solid fa-shield-halved"></i> ML-KEM-768 &amp; Sealed Sender</a>
+          <a class="toc-link" href="#safety-numbers"><i class="fa-solid fa-key"></i> 60-Digit Safety Numbers</a>
+          <a class="toc-link" href="#pin-lock"><i class="fa-solid fa-lock"></i> PIN Lock &amp; 10-Try Auto-Wipe</a>
+          <a class="toc-link" href="#duress-pin"><i class="fa-solid fa-user-secret"></i> Duress PIN &amp; Camouflage</a>
+          <a class="toc-link" href="#screen-security"><i class="fa-solid fa-eye-slash"></i> Screen Security &amp; Alerts</a>
+          <a class="toc-link" href="#blocking-reporting"><i class="fa-solid fa-ban"></i> Blocking, Reports &amp; Purge</a>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-group-title">5. Backups &amp; Multi-Device</div>
+          <a class="toc-link" href="#ghostkey-backup"><i class="fa-solid fa-file-shield"></i> .ghostkey Backups</a>
+          <a class="toc-link" href="#linked-devices"><i class="fa-solid fa-laptop"></i> Desktop Companion Linking</a>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-group-title">6. Network &amp; Advanced</div>
+          <a class="toc-link" href="#edge-mailbox"><i class="fa-solid fa-inbox"></i> Zero-Knowledge Mailbox</a>
+          <a class="toc-link" href="#socks5-tor"><i class="fa-solid fa-mask"></i> SOCKS5 / Tor &amp; Strict P2P</a>
+          <a class="toc-link" href="#relays-updates"><i class="fa-solid fa-arrows-rotate"></i> Signed Relays &amp; Updates</a>
+          <a class="toc-link" href="#background-sync"><i class="fa-solid fa-bolt"></i> Android Background Sync</a>
+          <a class="toc-link" href="#permissions"><i class="fa-solid fa-sliders"></i> Permissions Explained</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="wiki-content" id="wikiContent">
+
+      <div id="noResults" class="no-results-box">
+        <i class="fa-solid fa-magnifying-glass" style="font-size:1.8rem; color:var(--accent-cyan); margin-bottom:0.75rem;"></i>
+        <p style="color:#FFF; font-weight:600; margin-bottom:0.35rem;">No matching wiki articles found</p>
+        <p style="font-size:0.88rem;">Try searching for <code>ML-KEM</code>, <code>Duress</code>, <code>Group</code>, <code>Tor</code>, or <code>.ghostkey</code>.</p>
+      </div>
+
+      <!-- CATEGORY 1 -->
+      <div class="category-heading" data-cat="getting-started"><i class="fa-solid fa-rocket"></i> 1. Getting Started</div>
+
+      <article class="wiki-card" id="ghost-id" data-keywords="ghost id account signup phone number email anonymous keypair x25519">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-fingerprint"></i></div>
+            <h2>Ghost ID &amp; Zero Accounts</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="ghost-id"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">All Platforms</span>
+          <span class="p-badge pq">Zero Registration</span>
+        </div>
+        <p>Ghost Chat never asks for a phone number, email address, username, or password. On your very first launch, your device locally generates a cryptographic identity consisting of a <strong>64-character hex X25519 public key (your Ghost ID)</strong> paired with an independent <strong>NIST FIPS 203 ML-KEM-768 post-quantum keypair</strong>.</p>
+        <ul>
+          <li>Your private keys are stored exclusively inside hardware-backed OS secure storage (iOS Keychain, Android EncryptedSharedPreferences, or ChaCha20-Poly1305 desktop vaults) and never leave your device.</li>
+          <li>Because there is no central account database, nobody—not even Juvian Studio—can look up who you are, who you talk to, or suspend your identity.</li>
+        </ul>
+      </article>
+
+      <article class="wiki-card" id="adding-contacts" data-keywords="add contact qr code scan invite link contact request intro message">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-qrcode"></i></div>
+            <h2>Adding Contacts, Invite Links &amp; Contact Requests</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="adding-contacts"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">Android</span>
+          <span class="p-badge">iOS</span>
+          <span class="p-badge">Desktop</span>
+        </div>
+        <p>You can connect with friends in three ways from the <strong>Add</strong> tab:</p>
+        <ul>
+          <li><strong>Scan QR:</strong> Point your camera at a friend's personal QR code (from their top-right QR icon) to add them instantly in person.</li>
+          <li><strong>Enter ID:</strong> Paste a 64-character Ghost ID, assign a local nickname, and optionally attach a short <strong>intro message</strong> so they know who you are.</li>
+          <li><strong>Share Invite Link:</strong> Send a clickable invite link (<code>juvianstudio.github.io/ghostchat/add/?id=...</code>) over any channel. Tapping it opens Ghost Chat directly to add you.</li>
+        </ul>
+        <p>When someone adds you first, their request appears under <strong>Add &gt; Requests</strong> (and as a live popup if you're in the app) where you can <strong>Add Back</strong>, <strong>Add Later</strong>, or <strong>Ignore / Block</strong>.</p>
+      </article>
+
+      <article class="wiki-card" id="favorites" data-keywords="favorites calls tab speed dial 5 contacts star">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-star"></i></div>
+            <h2>Speed-Dial Favorites</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="favorites"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">All Platforms</span>
+        </div>
+        <p>Open any contact's profile and tap <strong>Add to Favorites</strong> to pin them to the top of the <strong>Calls</strong> tab for 1-tap voice calling (or long-press a favorite tile for quick actions like Video Call, Message, or Remove).</p>
+        <ul>
+          <li>Up to <strong>5 favorite contacts</strong> automatically scale to fit side-by-side across any screen width with zero horizontal clipping or swiping.</li>
+          <li>If you add 6 or more favorites, horizontal scrolling enables automatically while keeping 5 full tiles visible at once.</li>
+        </ul>
+      </article>
+
+      <!-- CATEGORY 2 -->
+      <div class="category-heading" data-cat="messaging"><i class="fa-solid fa-comments"></i> 2. Messaging &amp; Chat Experience</div>
+
+      <article class="wiki-card" id="chat-composer" data-keywords="swipe reply fast reply composer emoji gif stickers keyboard dismiss backspace">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-reply"></i></div>
+            <h2>Fast Swipe-to-Reply, Expandable Composer &amp; Inline Emoji/GIF/Stickers</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="chat-composer"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">Android</span>
+          <span class="p-badge">iOS</span>
+          <span class="p-badge">Desktop</span>
+        </div>
+        <ul>
+          <li><strong>Fast Swipe-to-Reply:</strong> Swipe any message (text, photo, video, voice note, GIF, or sticker) to the right. A reply badge appears with subtle haptic feedback, quotes the message above the input bar, and opens your keyboard automatically.</li>
+          <li><strong>Full-Width Expandable Input Box:</strong> Starts as a compact single-line pill; as soon as your message grows longer or uses new lines, the text area expands across <strong>100% of the bar width</strong> (up to 6 visible lines with smooth scrolling) above a clean action bar.</li>
+          <li><strong>Docked Inline Emoji, GIF &amp; Stickers Panel:</strong> Opens directly beneath the message box (instead of covering it), so you always see your text update live and can delete compound emojis cleanly with the floating <code>&larr;</code> grapheme backspace button. GIF &amp; Sticker searches route through a <strong>zero-knowledge stateless proxy</strong> so GIPHY never sees your IP address.</li>
+          <li><strong>Instant Keyboard Dismissal:</strong> Tap anywhere on the chat history or scroll through messages to dismiss the keyboard or emoji panel without losing your draft.</li>
+          <li><strong>Large Standalone Emojis:</strong> Messages containing 1&ndash;3 emojis automatically render larger for visual clarity.</li>
+        </ul>
+      </article>
+
+      <article class="wiki-card" id="ghost-media" data-keywords="ghost photo video audio self destruct timer view once screenshot protection">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-fire-flame-curved"></i></div>
+            <h2>Ghost Media (Single-View Self-Destruct)</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="ghost-media"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">Android</span>
+          <span class="p-badge">iOS</span>
+          <span class="p-badge pq">Anti-Capture Shield</span>
+        </div>
+        <p>From the attachment (<code>📎</code>) or camera (<code>📷</code>) menu in any 1-on-1 chat, you can send a <strong>Ghost Photo</strong>, <strong>Ghost Video</strong>, or <strong>Ghost Audio</strong> with a sender-chosen countdown timer (5s, 10s, 15s, or 30s).</p>
+        <ul>
+          <li><strong>Unstoppable Countdown:</strong> Once the recipient opens a Ghost file, the timer starts immediately—even if they close the viewer early, the timer keeps running in the background and permanently deletes the file from disk when it hits zero.</li>
+          <li><strong>Forwarding Blocked:</strong> Received Ghost Media cannot be forwarded or saved to the system gallery.</li>
+          <li><strong>Capture Protection:</strong> Native screenshot/recording protection is enforced automatically while viewing Ghost Media.</li>
+        </ul>
+      </article>
+
+      <article class="wiki-card" id="chat-retention" data-keywords="retention delete on read delete on close auto accept file transfer mutual">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <h2>Per-Chat Retention &amp; Mutual Auto-Accept Transfers</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="chat-retention"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">All Platforms</span>
+        </div>
+        <ul>
+          <li><strong>Per-Chat Retention:</strong> Open the chat menu (<code>⋮</code>) to choose <strong>Keep Chat</strong>, <strong>Delete on Read</strong>, or <strong>Delete on Close</strong>. Changes synchronize with your contact and apply strictly to <em>new</em> messages going forward.</li>
+          <li><strong>Mutual Auto-Accept File Transfers:</strong> Large encrypted P2P files (up to 250 MB in 1-on-1 chats) normally ask for approval before downloading. You can request <strong>Mutual Auto-Accept</strong> for a trusted contact—both sides must approve it, and either person can revoke it unilaterally at any time.</li>
+        </ul>
+      </article>
+
+      <article class="wiki-card" id="notifications" data-keywords="notifications preview private name only sender message whatsapp style">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-bell"></i></div>
+            <h2>Customizable Notification Privacy Previews</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="notifications"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">Android</span>
+          <span class="p-badge">iOS</span>
+          <span class="p-badge">Desktop</span>
+        </div>
+        <p>In <strong>Settings &gt; Notifications &gt; Notification Preview</strong>, choose how much detail appears on your lock screen:</p>
+        <ul>
+          <li><strong>Private (Default):</strong> Shows only <em>&ldquo;New encrypted message&rdquo;</em>—hiding both sender and content.</li>
+          <li><strong>Name Only:</strong> Shows who messaged you without revealing the text.</li>
+          <li><strong>Name &amp; Message:</strong> Shows sender name and message snippet (rendered strictly locally on your device <em>after</em> decryption—push relays never see plaintext).</li>
+        </ul>
+      </article>
+
+      <!-- CATEGORY 3 -->
+      <div class="category-heading" data-cat="groups-calls"><i class="fa-solid fa-users"></i> 3. Group Chats &amp; Group Calls</div>
+
+      <article class="wiki-card" id="group-chats" data-keywords="group chat 30 members keyepoch rotation admin invite avatar">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-users"></i></div>
+            <h2>Zero-Knowledge Encrypted Group Chats</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="group-chats"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">All Platforms</span>
+          <span class="p-badge pq">ChaCha20-Poly1305 + keyEpoch</span>
+        </div>
+        <p>Tap <strong>New Group</strong> from the <strong>Chats</strong> tab to create an encrypted group with up to <strong>30 members</strong>.</p>
+        <ul>
+          <li><strong>Invitation Consent:</strong> Invited contacts receive an encrypted group invitation notification and can choose to <strong>Accept</strong> or <strong>Decline</strong> before joining.</li>
+          <li><strong>Admin Controls:</strong> Group admins can rename the group, set a custom group photo or emoji avatar, invite additional contacts, or remove members from <strong>Group Info</strong>.</li>
+          <li><strong>Forward-Secret Key Rotation (<code>keyEpoch</code>):</strong> Every group uses a shared 256-bit ChaCha20-Poly1305 group key distributed inside individual Post-Quantum Sealed-Sender envelopes. Whenever a member is removed, Ghost Chat automatically rotates the group key to a fresh <code>keyEpoch</code> so removed members can never decrypt future messages.</li>
+          <li><strong>Encrypted Group Media:</strong> Share photos, videos, voice notes, GIFs, stickers, and files (up to 15 MB per file in groups).</li>
+        </ul>
+      </article>
+
+      <article class="wiki-card" id="calls" data-keywords="voice call video call group call webrtc mesh 8 audio 6 video live upgrade camera bluetooth">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-video"></i></div>
+            <h2>HD 1-on-1 &amp; Group Audio/Video Calls</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="calls"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">Android</span>
+          <span class="p-badge">iOS</span>
+          <span class="p-badge">Desktop</span>
+          <span class="p-badge pq">DTLS-SRTP WebRTC Mesh</span>
+        </div>
+        <p>All voice and video calls are end-to-end encrypted with <strong>DTLS-SRTP</strong> and signaled over Post-Quantum Sealed-Sender envelopes—with zero central media servers.</p>
+        <ul>
+          <li><strong>Seamless 1-on-1 to Group Upgrade:</strong> During any active 1-on-1 call, tap the <strong><code>+</code> Add Participants</strong> button to select multiple contacts at once (checkbox multi-select) and upgrade live into a group call without interrupting your conversation.</li>
+          <li><strong>Mesh Capacity &amp; Adaptive Video:</strong> Supports up to <strong>8 simultaneous audio participants</strong> and up to <strong>6 simultaneous cameras</strong> with automatic resolution scaling (640&times;480 @ 24fps up to 4 cameras; 480&times;360 @ 15fps for 5&ndash;6 cameras). Any participant can toggle their camera on or off independently mid-call.</li>
+          <li><strong>Smart Audio Routing:</strong> Automatic switching between Bluetooth earbuds, wired/USB headsets, AirPlay, speakerphone, and earpiece—plus ear-only proximity dimming and native iOS CallKit / Android lock-screen ringing.</li>
+        </ul>
+      </article>
+
+      <!-- CATEGORY 4 -->
+      <div class="category-heading" data-cat="security"><i class="fa-solid fa-shield-halved"></i> 4. Security &amp; Cryptography</div>
+
+      <article class="wiki-card" id="post-quantum" data-keywords="post quantum ml-kem-768 x25519 hybrid v4 sealed sender padding chacha20">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+            <h2>v4 Post-Quantum Hybrid Encryption &amp; Sealed Sender</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="post-quantum"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge pq">NIST FIPS 203 ML-KEM-768</span>
+          <span class="p-badge pq">X25519 + ChaCha20-Poly1305</span>
+        </div>
+        <p>Ghost Chat protects against <em>&ldquo;Harvest Now, Decrypt Later&rdquo;</em> quantum adversaries by combining two independent key exchanges for every single message:</p>
+        <ul>
+          <li><strong>Hybrid Key Agreement:</strong> Ephemeral <strong>X25519 ECDH</strong> + <strong>NIST FIPS 203 ML-KEM-768</strong> encapsulation, mixed via <strong>HKDF-SHA256</strong> into a fresh per-message 256-bit <strong>ChaCha20-Poly1305 AEAD</strong> key (Forward Secrecy).</li>
+          <li><strong>Sealed Sender:</strong> The sender's identity is encrypted inside the payload so public relays and edge workers never see who sent a packet.</li>
+          <li><strong>Uniform Bucket Padding:</strong> Ciphertexts are padded into standardized size buckets to resist traffic-length analysis.</li>
+        </ul>
+      </article>
+
+      <article class="wiki-card" id="safety-numbers" data-keywords="safety numbers 60 digit mitm verify contact fingerprint qr">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-key"></i></div>
+            <h2>60-Digit Safety Numbers</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="safety-numbers"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">All Platforms</span>
+        </div>
+        <p>Open any contact's profile and tap <strong>Verify Safety Number</strong> to view a deterministic 60-digit numeric fingerprint (and scannable verification QR code) derived symmetrically from both your and your contact's cryptographic keys. Comparing Safety Numbers in person or over a call mathematically guarantees zero man-in-the-middle interception.</p>
+      </article>
+
+      <article class="wiki-card" id="pin-lock" data-keywords="pin lock biometric face id touch id fingerprint auto wipe 10 attempts cooldown">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-lock"></i></div>
+            <h2>PIN Lock, Biometrics &amp; 10-Attempt Auto-Wipe</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="pin-lock"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">Android</span>
+          <span class="p-badge">iOS</span>
+          <span class="p-badge">macOS / Windows / Linux</span>
+        </div>
+        <p>Protect local access in <strong>Settings &gt; Security</strong> with a 4&ndash;6 digit PIN (stored using PBKDF2-HMAC-SHA256 with 60,000 iterations and a random 128-bit salt—never in plaintext) and/or Face ID, Touch ID, or Fingerprint.</p>
+        <ul>
+          <li><strong>Brute-Force Cooldown:</strong> After 5 wrong attempts, the lock screen enforces a persistent 30-second cooldown that survives app restarts.</li>
+          <li><strong>Optional 10-Attempt Auto-Wipe:</strong> When enabled, 10 consecutive wrong PIN entries automatically wipe all local messages, voice notes, and media files (while keeping your Ghost ID and contacts intact). 1&ndash;2 accidental typos never wipe anything.</li>
+          <li><strong>Desktop Support:</strong> On macOS, Windows, and Linux, you can type your PIN directly using your physical keyboard (<code>0&ndash;9</code> and <code>Backspace</code>) and the app locks automatically when minimized/hidden.</li>
+        </ul>
+      </article>
+
+      <article class="wiki-card" id="duress-pin" data-keywords="duress pin panic pin camouflage mode wipe contacts chats hide">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-user-secret"></i></div>
+            <h2>Duress / Panic PIN &amp; Camouflage Mode</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="duress-pin"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">iOS</span>
+          <span class="p-badge">Android</span>
+          <span class="p-badge">Desktop</span>
+          <span class="p-badge warn">Irreversible Wipe</span>
+        </div>
+        <p>Once <strong>PIN Lock</strong> is enabled in <strong>Settings &gt; Security</strong>, the <strong>Duress / Panic PIN</strong> option appears directly underneath it. Set a second PIN of the same length as your real PIN (for example, real PIN <code>1234</code>, Duress PIN <code>4331</code>).</p>
+        <ul>
+          <li><strong>Silent Full Wipe:</strong> If you are ever forced to unlock Ghost Chat and enter your Duress PIN, the app opens completely normally with zero alerts—while permanently erasing <strong>all local chats, contacts, groups, avatars, custom stickers, and media files</strong>.</li>
+          <li><strong>Camouflage Mode:</strong> Immediately upon triggering, Ghost Chat enters Camouflage Mode: the Duress PIN, Auto-Wipe, and Biometric Lock rows are completely hidden in Settings, and Face ID / Touch ID / Fingerprint are paused so no one can unlock the real session by holding the phone to your face.</li>
+          <li><strong>Returning to Normal:</strong> When you are safe, lock/reopen the app and enter your <strong>real primary PIN</strong>. Camouflage Mode turns off automatically, restoring your Duress PIN &amp; Biometric settings (while all wiped data stays permanently deleted—you can restore your contacts anytime from a saved <code>.ghostkey</code> backup).</li>
+        </ul>
+        <div class="callout danger">
+          <strong>Warning:</strong> Do not test your Duress PIN on your primary device unless you have exported an encrypted <code>.ghostkey</code> backup first—the wipe is immediate and permanent.
+        </div>
+      </article>
+
+      <article class="wiki-card" id="screen-security" data-keywords="screen security flag_secure screenshot alert ios android recording">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-eye-slash"></i></div>
+            <h2>Screen Security &amp; Screenshot Alerts</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="screen-security"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">Android / Windows / macOS (Block)</span>
+          <span class="p-badge">iOS (Live Detection)</span>
+        </div>
+        <ul>
+          <li><strong>App-Wide Capture Blocking (Android, Windows, macOS):</strong> Enabling <strong>Settings &gt; Security &gt; Screen Security</strong> activates OS-level capture protection (<code>FLAG_SECURE</code> on Android, window capture exclusion on Windows/macOS), turning screenshots and screen recordings black and hiding chats in the App Switcher.</li>
+          <li><strong>Screenshot Detection Alerts (iOS &amp; Android):</strong> Because Apple iOS does not expose a public API to block OS screenshots app-wide, Ghost Chat detects screenshots in real time and posts an encrypted <em>&ldquo;took a screenshot 📸&rdquo;</em> alert (with push notification) directly inside the conversation.</li>
+        </ul>
+      </article>
+
+      <article class="wiki-card" id="blocking-reporting" data-keywords="block contact report user delete identity purge all data">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-ban"></i></div>
+            <h2>Persistent Blocking, Abuse Reports &amp; 1-Tap Data Purge</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="blocking-reporting"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">All Platforms</span>
+        </div>
+        <ul>
+          <li><strong>Persistent Blocking:</strong> Blocking a contact immediately silences all messages, media, and calls from their Ghost ID—even if you delete the contact or conversation—until you explicitly unblock them in <strong>Settings &gt; Blocked Contacts</strong>.</li>
+          <li><strong>In-App Abuse Reporting:</strong> Report abusive users directly from any chat menu (<code>Report &amp; Block User</code>).</li>
+          <li><strong>1-Tap Complete Purge:</strong> Use <strong>Settings &gt; Delete Identity &amp; All Data</strong> to permanently destroy your keys, vaults, contacts, media, and linked device tokens in one tap.</li>
+        </ul>
+      </article>
+
+      <!-- CATEGORY 5 -->
+      <div class="category-heading" data-cat="backups-devices"><i class="fa-solid fa-laptop"></i> 5. Backups &amp; Multi-Device</div>
+
+      <article class="wiki-card" id="ghostkey-backup" data-keywords="ghostkey backup export restore import password pbkdf2 chacha20 ml-kem">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-file-shield"></i></div>
+            <h2>Encrypted .ghostkey Offline Backups</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="ghostkey-backup"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">All Platforms</span>
+          <span class="p-badge pq">PBKDF2 + ChaCha20-Poly1305 256-bit</span>
+        </div>
+        <p>Since Ghost Chat has no cloud accounts, exporting an encrypted <code>.ghostkey</code> file (<strong>Settings &gt; Export Encrypted Key Backup</strong>) lets you move or recover your identity safely on a new phone.</p>
+        <ul>
+          <li><strong>What's Inside:</strong> Preserves your <strong>X25519 Ghost ID keypair</strong>, your <strong>Post-Quantum ML-KEM-768 seed</strong>, your nickname, and your contact list.</li>
+          <li><strong>Quantum-Safe File Encryption:</strong> Encrypted locally with a password you choose using <strong>PBKDF2-HMAC-SHA256 (100,000 iterations + 128-bit random salt)</strong> and <strong>256-bit ChaCha20-Poly1305 AEAD</strong>. Symmetric 256-bit encryption is already quantum-resistant (128-bit post-quantum security margin under Grover's algorithm).</li>
+        </ul>
+        <div class="callout tip">
+          <strong>Tip:</strong> Store your <code>.ghostkey</code> file offline (e.g. encrypted USB drive or password manager) and always choose a strong passphrase.
+        </div>
+      </article>
+
+      <article class="wiki-card" id="linked-devices" data-keywords="linked devices desktop companion macos windows linux qr pair unlink remote wipe">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-laptop"></i></div>
+            <h2>Multi-Device Desktop Companion Linking</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="linked-devices"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">macOS</span>
+          <span class="p-badge">Windows</span>
+          <span class="p-badge">Linux</span>
+        </div>
+        <p>Pair Ghost Chat on your computer with your phone in seconds via <strong>Settings &gt; Linked Devices &gt; Link a Device</strong>:</p>
+        <ul>
+          <li><strong>Zero-Cloud Optical Pairing:</strong> Your desktop displays a 256-bit ephemeral QR code. Scanning it establishes a direct ephemeral X25519 + ChaCha20-Poly1305 handshake to sync your identity, contacts, messages, reactions, and simultaneous call ringing without touching any cloud database.</li>
+          <li><strong>Remote Revocation &amp; Wipe:</strong> Tap <strong>Unlink</strong> next to any computer on your phone to send an authenticated cryptographic command that wipes the desktop vault remotely.</li>
+        </ul>
+      </article>
+
+      <!-- CATEGORY 6 -->
+      <div class="category-heading" data-cat="network-advanced"><i class="fa-solid fa-network-wired"></i> 6. Network, Privacy &amp; Advanced</div>
+
+      <article class="wiki-card" id="edge-mailbox" data-keywords="edge mailbox offline delivery apns fcm push locked screen blind sha256">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-inbox"></i></div>
+            <h2>Zero-Knowledge Encrypted Edge Mailbox</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="edge-mailbox"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">iOS</span>
+          <span class="p-badge">Android</span>
+          <span class="p-badge pq">Blind SHA-256 Queue</span>
+        </div>
+        <p>When a friend's phone is locked, offline, or suspended in iOS background / Android Deep Doze, Ghost Chat ensures messages, avatar updates, and group invitations still arrive reliably:</p>
+        <ul>
+          <li>Only the <strong>already-encrypted Sealed-Sender ciphertext</strong> is temporarily queued under a blind one-way <strong>SHA-256 hash</strong> of the recipient's key.</li>
+          <li>A log-free wake ping (Apple APNs/PushKit on iOS; Firebase FCM data-only wake on Android) wakes the phone to pull and decrypt locally.</li>
+          <li>Deleting a queued item requires a random <strong>128-bit <code>ackSecret</code></strong> hidden inside the E2E-encrypted payload, so third parties cannot tamper with or delete your pending messages.</li>
+        </ul>
+      </article>
+
+      <article class="wiki-card" id="socks5-tor" data-keywords="socks5 tor orbot proxy strict direct p2p turn ip address leak dns">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-mask"></i></div>
+            <h2>SOCKS5 / Tor Routing &amp; Strict Direct P2P Only</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="socks5-tor"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">All Platforms</span>
+          <span class="p-badge pq">Zero DNS Leak (ATYP 0x03)</span>
+        </div>
+        <ul>
+          <li><strong>SOCKS5 / Tor / Orbot Proxy:</strong> Configure a local SOCKS5 proxy (such as Orbot <code>127.0.0.1:9050</code> or Tor Browser <code>127.0.0.1:9150</code>) in <strong>Settings &gt; Privacy</strong>. Ghost Chat tunnels all WebSocket relay traffic and HTTPS requests using remote hostname resolution (<code>ATYP=0x03</code>) so DNS queries never leak to your ISP.</li>
+          <li><strong>Strict Direct P2P Only:</strong> Disable WebRTC TURN NAT-traversal relays completely if you require calls to connect strictly peer-to-peer (note: some restrictive corporate or mobile carrier NATs may require TURN to connect).</li>
+        </ul>
+      </article>
+
+      <article class="wiki-card" id="relays-updates" data-keywords="relays.json ed25519 signed update check settings badge store">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-arrows-rotate"></i></div>
+            <h2>Ed25519-Signed Relay Discovery &amp; Update Checker</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="relays-updates"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">All Platforms</span>
+          <span class="p-badge pq">Ed25519 Signed</span>
+        </div>
+        <p>Ghost Chat fetches a static, read-only <code>relays.json</code> manifest cryptographically signed with an <strong>Ed25519</strong> key (with anti-rollback timestamp verification) to discover healthy decentralized relays and check for new app releases without sending any user identifiers.</p>
+        <ul>
+          <li>If you have automatic store updates disabled and a newer release is available, a <strong>red indicator dot</strong> appears on the Settings gear icon (<code>⚙️</code>) and an update card appears in Settings.</li>
+          <li>Tap <strong>Settings &gt; About &gt; Check for Updates</strong> anytime to verify your version and jump straight to Ghost Chat's official Google Play or App Store listing.</li>
+        </ul>
+      </article>
+
+      <article class="wiki-card" id="background-sync" data-keywords="background sync android fcm non gms huawei grapheneos battery optimization">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-bolt"></i></div>
+            <h2>Android Background Sync (Non-GMS Fallback)</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="background-sync"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">Android Only</span>
+        </div>
+        <p>On standard Android phones with Google Play Services, Ghost Chat uses <strong>Instant Push (FCM + Edge Mailbox)</strong> automatically—zero persistent notification and zero manual setup required.</p>
+        <p>The <strong>Settings &gt; Background Sync</strong> option exists specifically for de-Googled privacy devices (such as GrapheneOS, LineageOS without microG, or Huawei devices without GMS) where FCM is unavailable, letting those users enable an optional direct background connection or battery-exemption rule.</p>
+      </article>
+
+      <article class="wiki-card" id="permissions" data-keywords="permissions camera microphone notifications storage bluetooth just in time">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-sliders"></i></div>
+            <h2>Just-In-Time Device Permissions</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="permissions"><i class="fa-solid fa-link"></i> Link</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">Android</span>
+          <span class="p-badge">iOS</span>
+        </div>
+        <p>Ghost Chat requests only <strong>Notifications</strong> on first launch so incoming messages and calls can alert you. All sensitive hardware permissions are requested strictly <strong>just-in-time</strong> when you tap the feature that needs them:</p>
+        <ul>
+          <li><strong>Camera:</strong> Requested only when scanning a QR code, taking a photo/video, or turning on video during a call.</li>
+          <li><strong>Microphone:</strong> Requested only when starting/answering a call or recording a voice note.</li>
+          <li><strong>Photos / Files:</strong> Requested only when choosing an avatar, attachment, or <code>.ghostkey</code> backup file.</li>
+          <li><strong>Bluetooth:</strong> Used strictly during active calls for headset/earbud audio routing—never for background scanning or location tracking.</li>
+        </ul>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="../">Home</a>
+      <a href="../wiki/">Wiki</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+      <a href="../delete-data/">Data Deletion</a>
+      <a href="https://discord.gg/sCf68qus9z" target="_blank" rel="noopener noreferrer">Discord Community</a>
+    </div>
+    <p>&copy; 2026 Ghost Chat. Published by Juvian Studio. Zero cookies, zero trackers.</p>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('wikiSearch');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    const searchMeta = document.getElementById('searchMeta');
+    const cards = Array.from(document.querySelectorAll('.wiki-card'));
+    const headings = Array.from(document.querySelectorAll('.category-heading'));
+    const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+    const noResults = document.getElementById('noResults');
+    const mobileTocBtn = document.getElementById('mobileTocBtn');
+    const mobileTocChevron = document.getElementById('mobileTocChevron');
+    const wikiSidebar = document.getElementById('wikiSidebar');
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearBtn.style.display = q ? 'flex' : 'none';
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const hay = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+        const match = !q || q.split(/\s+/).every(term => hay.includes(term));
+        card.style.display = match ? '' : 'none';
+        if (match) visibleCount++;
+      });
+
+      headings.forEach(h => {
+        let next = h.nextElementSibling;
+        let hasVisible = false;
+        while (next && !next.classList.contains('category-heading')) {
+          if (next.classList.contains('wiki-card') && next.style.display !== 'none') {
+            hasVisible = true;
+            break;
+          }
+          next = next.nextElementSibling;
+        }
+        h.style.display = hasVisible ? '' : 'none';
+      });
+
+      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      searchMeta.textContent = q
+        ? `Showing ${visibleCount} of ${cards.length} articles for "${searchInput.value.trim()}"`
+        : `${cards.length} articles across 6 categories — press / to search`;
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      applyFilter();
+      searchInput.focus();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.value = '';
+        applyFilter();
+        searchInput.blur();
+      }
+    });
+
+    mobileTocBtn.addEventListener('click', () => {
+      const open = wikiSidebar.classList.toggle('open');
+      mobileTocChevron.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+    });
+
+    tocLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 920) {
+          wikiSidebar.classList.remove('open');
+          mobileTocChevron.style.transform = 'rotate(0deg)';
+        }
+      });
+    });
+
+    document.querySelectorAll('.copy-anchor-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.anchor;
+        const url = window.location.origin + window.location.pathname + '#' + id;
+        try {
+          await navigator.clipboard.writeText(url);
+          const orig = btn.innerHTML;
+          btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+          setTimeout(() => { btn.innerHTML = orig; }, 1600);
+        } catch (_) {
+          window.location.hash = id;
+        }
+      });
+    });
+
+    // Active TOC highlight on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+        }
+      });
+    }, { rootMargin: '-18% 0px -70% 0px' });
+
+    cards.forEach(c => observer.observe(c));
+    applyFilter();
+  </script>
+</body>
+
+</html>
