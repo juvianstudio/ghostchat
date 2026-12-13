@@ -639,23 +639,24 @@
         <span class="wiki-pill-tag">WIKI</span>
       </a>
       <div class="nav-right">
-        <a href="../privacy/">Privacy</a>
-        <a href="../terms/">Terms</a>
-        <a href="../delete-data/">Data Deletion</a>
+        <a href="../privacy/" data-i18n="nav_privacy">Privacy</a>
+        <a href="../terms/" data-i18n="nav_terms">Terms</a>
+        <a href="../delete-data/" data-i18n="nav_delete_data">Data Deletion</a>
         <a href="https://discord.gg/sCf68qus9z" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a href="../" class="nav-btn-home"><i class="fa-solid fa-arrow-left"></i> Home</a>
+        <span data-lang-switcher="desktop"></span>
+        <a href="../" class="nav-btn-home"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="nav_home">Home</span></a>
       </div>
     </nav>
   </header>
 
   <section class="wiki-hero">
-    <div class="wiki-hero-tag"><i class="fa-solid fa-book-open"></i> Official Documentation &bull; v1.0.10</div>
-    <h1>Ghost Chat <span>Knowledge Base</span></h1>
-    <p>Everything you need to know about how Ghost Chat works under the hood—from Post-Quantum cryptography and Duress PIN Camouflage to Group Calls, .ghostkey backups, and Tor routing.</p>
+    <div class="wiki-hero-tag"><i class="fa-solid fa-book-open"></i> <span data-i18n="wiki_tag">Official Documentation • v1.0.10</span></div>
+    <h1 data-i18n-html="wiki_hero_title">Ghost Chat <span>Knowledge Base</span></h1>
+    <p data-i18n="wiki_hero_sub">Everything you need to know about how Ghost Chat works under the hood—from Post-Quantum cryptography and Duress PIN Camouflage to Group Calls, .ghostkey backups, and Tor routing.</p>
 
     <div class="search-bar-wrap">
       <i class="fa-solid fa-magnifying-glass search-icon"></i>
-      <input type="text" id="wikiSearch" placeholder="Search any feature (e.g. Duress PIN, ML-KEM, Group Calls, Tor, .ghostkey)..." autocomplete="off" />
+      <input type="text" id="wikiSearch" data-i18n-placeholder="wiki_search_ph" placeholder="Search any feature (e.g. Duress PIN, ML-KEM, Group Calls, Tor, .ghostkey)..." autocomplete="off" />
       <button type="button" id="clearSearchBtn" aria-label="Clear search">&times;</button>
     </div>
     <div id="searchMeta" class="search-meta"></div>
@@ -664,60 +665,61 @@
   <main class="wiki-shell">
     <div>
       <button type="button" class="mobile-toc-toggle" id="mobileTocBtn">
-        <span><i class="fa-solid fa-list-ul" style="color:var(--accent-cyan); margin-right:0.5rem;"></i> Browse Wiki Topics</span>
+        <span><i class="fa-solid fa-list-ul" style="color:var(--accent-cyan); margin-right:0.5rem;"></i> <span data-i18n="wiki_browse_topics">Browse Wiki Topics</span></span>
         <i class="fa-solid fa-chevron-down" id="mobileTocChevron"></i>
       </button>
 
       <aside class="wiki-sidebar" id="wikiSidebar">
         <div class="toc-group">
-          <div class="toc-group-title">1. Getting Started</div>
-          <a class="toc-link" href="#ghost-id"><i class="fa-solid fa-fingerprint"></i> Ghost ID &amp; Zero Accounts</a>
-          <a class="toc-link" href="#adding-contacts"><i class="fa-solid fa-qrcode"></i> Adding Contacts &amp; Requests</a>
-          <a class="toc-link" href="#favorites"><i class="fa-solid fa-star"></i> Speed-Dial Favorites</a>
+          <div class="toc-group-title" data-i18n="wiki_cat_1">1. Getting Started</div>
+          <a class="toc-link" href="#ghost-id"><i class="fa-solid fa-fingerprint"></i> <span data-i18n="wiki_t_ghost_id">Ghost ID &amp; Zero Accounts</span></a>
+          <a class="toc-link" href="#adding-contacts"><i class="fa-solid fa-qrcode"></i> <span data-i18n="wiki_t_contacts">Adding Contacts &amp; Requests</span></a>
+          <a class="toc-link" href="#favorites"><i class="fa-solid fa-star"></i> <span data-i18n="wiki_t_favorites">Speed-Dial Favorites</span></a>
         </div>
 
         <div class="toc-group">
-          <div class="toc-group-title">2. Messaging &amp; Chat</div>
-          <a class="toc-link" href="#chat-composer"><i class="fa-solid fa-reply"></i> Swipe-to-Reply &amp; Composer</a>
-          <a class="toc-link" href="#ghost-media"><i class="fa-solid fa-fire-flame-curved"></i> Ghost Media (Self-Destruct)</a>
-          <a class="toc-link" href="#chat-retention"><i class="fa-solid fa-clock-rotate-left"></i> Retention &amp; Auto-Accept</a>
-          <a class="toc-link" href="#notifications"><i class="fa-solid fa-bell"></i> Notification Privacy</a>
+          <div class="toc-group-title" data-i18n="wiki_cat_2">2. Messaging &amp; Chat</div>
+          <a class="toc-link" href="#chat-composer"><i class="fa-solid fa-reply"></i> <span data-i18n="wiki_t_composer">Swipe-to-Reply &amp; Composer</span></a>
+          <a class="toc-link" href="#ghost-media"><i class="fa-solid fa-fire-flame-curved"></i> <span data-i18n="wiki_t_ghost_media">Ghost Media (Self-Destruct)</span></a>
+          <a class="toc-link" href="#chat-retention"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="wiki_t_retention">Retention &amp; Auto-Accept</span></a>
+          <a class="toc-link" href="#notifications"><i class="fa-solid fa-bell"></i> <span data-i18n="wiki_t_notifs">Notification Privacy</span></a>
         </div>
 
         <div class="toc-group">
-          <div class="toc-group-title">3. Groups &amp; Calling</div>
-          <a class="toc-link" href="#group-chats"><i class="fa-solid fa-users"></i> Encrypted Group Chats</a>
-          <a class="toc-link" href="#calls"><i class="fa-solid fa-video"></i> 1-on-1 &amp; Group Calls</a>
+          <div class="toc-group-title" data-i18n="wiki_cat_3">3. Groups &amp; Calling</div>
+          <a class="toc-link" href="#group-chats"><i class="fa-solid fa-users"></i> <span data-i18n="wiki_t_groups">Encrypted Group Chats</span></a>
+          <a class="toc-link" href="#calls"><i class="fa-solid fa-video"></i> <span data-i18n="wiki_t_calls">1-on-1 &amp; Group Calls</span></a>
         </div>
 
         <div class="toc-group">
-          <div class="toc-group-title">4. Security &amp; Privacy</div>
-          <a class="toc-link" href="#post-quantum"><i class="fa-solid fa-shield-halved"></i> ML-KEM-768 &amp; Sealed Sender</a>
-          <a class="toc-link" href="#safety-numbers"><i class="fa-solid fa-key"></i> 60-Digit Safety Numbers</a>
-          <a class="toc-link" href="#pin-lock"><i class="fa-solid fa-lock"></i> PIN Lock &amp; 10-Try Auto-Wipe</a>
-          <a class="toc-link" href="#duress-pin"><i class="fa-solid fa-user-secret"></i> Duress PIN &amp; Camouflage</a>
-          <a class="toc-link" href="#screen-security"><i class="fa-solid fa-eye-slash"></i> Screen Security &amp; Alerts</a>
-          <a class="toc-link" href="#blocking-reporting"><i class="fa-solid fa-ban"></i> Blocking, Reports &amp; Purge</a>
+          <div class="toc-group-title" data-i18n="wiki_cat_4">4. Security &amp; Privacy</div>
+          <a class="toc-link" href="#post-quantum"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="wiki_t_pq">ML-KEM-768 &amp; Sealed Sender</span></a>
+          <a class="toc-link" href="#safety-numbers"><i class="fa-solid fa-key"></i> <span data-i18n="wiki_t_safety">60-Digit Safety Numbers</span></a>
+          <a class="toc-link" href="#pin-lock"><i class="fa-solid fa-lock"></i> <span data-i18n="wiki_t_pin">PIN Lock &amp; 10-Try Auto-Wipe</span></a>
+          <a class="toc-link" href="#duress-pin"><i class="fa-solid fa-user-secret"></i> <span data-i18n="wiki_t_duress">Duress PIN &amp; Camouflage</span></a>
+          <a class="toc-link" href="#screen-security"><i class="fa-solid fa-eye-slash"></i> <span data-i18n="wiki_t_screen">Screen Security &amp; Alerts</span></a>
+          <a class="toc-link" href="#blocking-reporting"><i class="fa-solid fa-ban"></i> <span data-i18n="wiki_t_block">Blocking, Reports &amp; Purge</span></a>
         </div>
 
         <div class="toc-group">
-          <div class="toc-group-title">5. Backups &amp; Multi-Device</div>
-          <a class="toc-link" href="#ghostkey-backup"><i class="fa-solid fa-file-shield"></i> .ghostkey Backups</a>
-          <a class="toc-link" href="#linked-devices"><i class="fa-solid fa-laptop"></i> Desktop Companion Linking</a>
+          <div class="toc-group-title" data-i18n="wiki_cat_5">5. Backups &amp; Multi-Device</div>
+          <a class="toc-link" href="#ghostkey-backup"><i class="fa-solid fa-file-shield"></i> <span data-i18n="wiki_t_backup">.ghostkey Backups</span></a>
+          <a class="toc-link" href="#linked-devices"><i class="fa-solid fa-laptop"></i> <span data-i18n="wiki_t_linked">Desktop Companion Linking</span></a>
         </div>
 
         <div class="toc-group">
-          <div class="toc-group-title">6. Network &amp; Advanced</div>
-          <a class="toc-link" href="#edge-mailbox"><i class="fa-solid fa-inbox"></i> Zero-Knowledge Mailbox</a>
-          <a class="toc-link" href="#socks5-tor"><i class="fa-solid fa-mask"></i> SOCKS5 / Tor &amp; Strict P2P</a>
-          <a class="toc-link" href="#relays-updates"><i class="fa-solid fa-arrows-rotate"></i> Signed Relays &amp; Updates</a>
-          <a class="toc-link" href="#background-sync"><i class="fa-solid fa-bolt"></i> Android Background Sync</a>
-          <a class="toc-link" href="#permissions"><i class="fa-solid fa-sliders"></i> Permissions Explained</a>
+          <div class="toc-group-title" data-i18n="wiki_cat_6">6. Network &amp; Advanced</div>
+          <a class="toc-link" href="#edge-mailbox"><i class="fa-solid fa-inbox"></i> <span data-i18n="wiki_t_mailbox">Zero-Knowledge Mailbox</span></a>
+          <a class="toc-link" href="#socks5-tor"><i class="fa-solid fa-mask"></i> <span data-i18n="wiki_t_tor">SOCKS5 / Tor &amp; Strict P2P</span></a>
+          <a class="toc-link" href="#relays-updates"><i class="fa-solid fa-arrows-rotate"></i> <span data-i18n="wiki_t_relays">Signed Relays &amp; Updates</span></a>
+          <a class="toc-link" href="#background-sync"><i class="fa-solid fa-bolt"></i> <span data-i18n="wiki_t_bgsync">Android Background Sync</span></a>
+          <a class="toc-link" href="#permissions"><i class="fa-solid fa-sliders"></i> <span data-i18n="wiki_t_perms">Permissions Explained</span></a>
         </div>
       </aside>
     </div>
 
     <div class="wiki-content" id="wikiContent">
+      <div class="gc-legal-en-note" data-i18n="wiki_en_detail_note">Section titles and navigation are localized; detailed technical specifications remain in English for precision.</div>
 
       <div id="noResults" class="no-results-box">
         <i class="fa-solid fa-magnifying-glass" style="font-size:1.8rem; color:var(--accent-cyan); margin-bottom:0.75rem;"></i>
@@ -1183,14 +1185,14 @@
 
   <footer>
     <div class="footer-links">
-      <a href="../">Home</a>
-      <a href="../wiki/">Wiki</a>
-      <a href="../privacy/">Privacy Policy</a>
-      <a href="../terms/">Terms of Service</a>
-      <a href="../delete-data/">Data Deletion</a>
-      <a href="https://discord.gg/sCf68qus9z" target="_blank" rel="noopener noreferrer">Discord Community</a>
+      <a href="../" data-i18n="nav_home">Home</a>
+      <a href="../wiki/" data-i18n="nav_wiki">Wiki</a>
+      <a href="../privacy/" data-i18n="nav_privacy">Privacy Policy</a>
+      <a href="../terms/" data-i18n="nav_terms">Terms of Service</a>
+      <a href="../delete-data/" data-i18n="nav_delete_data">Data Deletion</a>
+      <a href="https://discord.gg/sCf68qus9z" target="_blank" rel="noopener noreferrer" data-i18n="footer_discord">Discord Community</a>
     </div>
-    <p>&copy; 2026 Ghost Chat. Published by Juvian Studio. Zero cookies, zero trackers.</p>
+    <p data-i18n="footer_copy_wiki">&copy; 2026 Ghost Chat. Published by Juvian Studio. Zero cookies, zero trackers.</p>
   </footer>
 
   <script>
@@ -1299,6 +1301,7 @@
     cards.forEach(c => observer.observe(c));
     applyFilter();
   </script>
+  <script src="../i18n/i18n.js"></script>
 </body>
 
 </html>

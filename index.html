@@ -1553,34 +1553,30 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#screenshots">Screenshots</a></li>
-        <li><a href="wiki/">Wiki</a></li>
+        <li><a href="#features" data-i18n="nav_features">Features</a></li>
+        <li><a href="#screenshots" data-i18n="nav_screenshots">Screenshots</a></li>
+        <li><a href="wiki/" data-i18n="nav_wiki">Wiki</a></li>
         <li class="nav-dropdown-wrapper">
           <a href="#compliance" class="nav-dropdown-trigger" onclick="switchTab(event, 'privacy')">
-            Privacy &amp; Terms <i class="fa-solid fa-chevron-down nav-chevron"></i>
+            <span data-i18n="nav_privacy_terms">Privacy &amp; Terms</span> <i class="fa-solid fa-chevron-down nav-chevron"></i>
           </a>
           <div class="nav-dropdown-menu">
-            <a href="#privacy" onclick="switchTab(event, 'privacy')"><i class="fa-solid fa-shield-halved"></i> Privacy
-              Policy</a>
-            <a href="#terms" onclick="switchTab(event, 'terms')"><i class="fa-solid fa-file-contract"></i> Terms of
-              Service</a>
-            <a href="#disclaimer" onclick="switchTab(event, 'disclaimer')"><i class="fa-solid fa-gavel"></i> Legal
-              Disclaimer</a>
-            <a href="#delete-data" onclick="switchTab(event, 'delete-data')"><i class="fa-solid fa-trash-can"></i> Data
-              Deletion Policy</a>
-            <a href="#support" onclick="switchTab(event, 'support')"><i class="fa-solid fa-circle-question"></i> Support
-              &amp; Reviewer FAQ</a>
+            <a href="#privacy" onclick="switchTab(event, 'privacy')"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="nav_privacy">Privacy Policy</span></a>
+            <a href="#terms" onclick="switchTab(event, 'terms')"><i class="fa-solid fa-file-contract"></i> <span data-i18n="nav_terms">Terms of Service</span></a>
+            <a href="#disclaimer" onclick="switchTab(event, 'disclaimer')"><i class="fa-solid fa-gavel"></i> <span data-i18n="nav_disclaimer">Legal Disclaimer</span></a>
+            <a href="#delete-data" onclick="switchTab(event, 'delete-data')"><i class="fa-solid fa-trash-can"></i> <span data-i18n="nav_delete_data">Data Deletion Policy</span></a>
+            <a href="#support" onclick="switchTab(event, 'support')"><i class="fa-solid fa-circle-question"></i> <span data-i18n="nav_support">Support &amp; Reviewer FAQ</span></a>
           </div>
         </li>
+        <li data-lang-switcher="desktop"></li>
         <li>
           <a href="https://discord.gg/sCf68qus9z" target="_blank" class="btn-discord-nav">
-            <i class="fa-brands fa-discord"></i> Discord Support
+            <i class="fa-brands fa-discord"></i> <span data-i18n="nav_discord">Discord Support</span>
           </a>
         </li>
         <li class="nav-dropdown-wrapper">
           <a href="#download" class="btn-download-nav">
-            <i class="fa-solid fa-download"></i> Download <i class="fa-solid fa-chevron-down nav-chevron"
+            <i class="fa-solid fa-download"></i> <span data-i18n="nav_download">Download</span> <i class="fa-solid fa-chevron-down nav-chevron"
               style="font-size: 0.65rem; color: #FFF;"></i>
           </a>
           <div class="nav-dropdown-menu download-dropdown-menu">
@@ -1612,11 +1608,10 @@
       </div>
 
       <div class="mobile-nav-links">
-        <a href="#features" onclick="closeMobileMenu()"><i class="fa-solid fa-network-wired"></i> Architecture
-          Features</a>
-        <a href="#screenshots" onclick="closeMobileMenu()"><i class="fa-solid fa-mobile-screen"></i> Interface
-          Showcase</a>
-        <a href="wiki/" onclick="closeMobileMenu()"><i class="fa-solid fa-book-open"></i> Wiki &amp; Docs</a>
+        <div data-lang-switcher="mobile" style="margin-bottom:0.35rem;"></div>
+        <a href="#features" onclick="closeMobileMenu()"><i class="fa-solid fa-network-wired"></i> <span data-i18n="nav_features">Features</span></a>
+        <a href="#screenshots" onclick="closeMobileMenu()"><i class="fa-solid fa-mobile-screen"></i> <span data-i18n="nav_screenshots">Screenshots</span></a>
+        <a href="wiki/" onclick="closeMobileMenu()"><i class="fa-solid fa-book-open"></i> <span data-i18n="nav_wiki_docs">Wiki &amp; Docs</span></a>
 
         <div class="mobile-legal-group">
           <div class="mobile-group-title"><i class="fa-solid fa-shield-halved"></i> Compliance &amp; Legal</div>
@@ -1666,16 +1661,16 @@
   <section class="hero-split container">
     <div class="hero-content-left">
       <div class="pill-status-badge">
-        <span class="live-dot"></span> P2P ENCRYPTED RELAY MESH: ONLINE • ZERO CENTRAL SERVERS
+        <span class="live-dot"></span> <span data-i18n="hero_badge">P2P ENCRYPTED RELAY MESH: ONLINE • ZERO CENTRAL SERVERS</span>
       </div>
 
-      <h1 class="hero-heading">
+      <h1 class="hero-heading" data-i18n-html="hero_heading">
         Decentralized.<br>
         <span class="gradient-text">Private.</span><br>
         Yours.
       </h1>
 
-      <p class="hero-subtext">
+      <p class="hero-subtext" data-i18n="hero_subtext">
         Ghost Chat is a serverless peer-to-peer messaging, encrypted group chat, and HD 1-on-1 &amp; group voice/video
         calling network. Zero cloud servers, zero central databases, Post-Quantum Hybrid encryption, and instant
         multi-device companion pairing for Windows, macOS, and Linux via optical QR code.
@@ -1718,7 +1713,7 @@
         </div>
         <div class="cta-row-discord">
           <a href="https://discord.gg/sCf68qus9z" target="_blank" class="btn-discord-hero">
-            <i class="fa-brands fa-discord"></i> Join Discord Community
+            <i class="fa-brands fa-discord"></i> <span data-i18n="hero_discord">Join Discord Community</span>
           </a>
         </div>
       </div>
@@ -1755,8 +1750,8 @@
   <section id="screenshots" class="gallery-stage-section">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">// INTERFACE SHOWCASE</div>
-        <h2 class="section-title">Designed for Pure Speed &amp; Security</h2>
+        <div class="section-tag" data-i18n="gallery_tag">// INTERFACE SHOWCASE</div>
+        <h2 class="section-title" data-i18n="gallery_title">Designed for Pure Speed &amp; Security</h2>
       </div>
 
       <!-- CAROUSEL THUMBNAIL SELECTOR (SHOWCASE GALLERY) -->
@@ -1790,39 +1785,39 @@
   <section id="features" class="features-section">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">// ARCHITECTURE OVERVIEW</div>
-        <h2 class="section-title">Why Ghost Chat Stands Alone</h2>
+        <div class="section-tag" data-i18n="features_tag">// ARCHITECTURE OVERVIEW</div>
+        <h2 class="section-title" data-i18n="features_title">Why Ghost Chat Stands Alone</h2>
       </div>
 
       <div class="bento-grid">
         <div class="bento-card bento-span-2">
           <div class="bento-icon"><i class="fa-solid fa-network-wired"></i></div>
-          <h3>Decentralized Relay Mesh &amp; Signed Failover</h3>
-          <p>Messages and call signaling route across decentralized WebSocket relays with automatic multi-relay failover
+          <h3 data-i18n="feat_relay_title">Decentralized Relay Mesh &amp; Signed Failover</h3>
+          <p data-i18n="feat_relay_desc">Messages and call signaling route across decentralized WebSocket relays with automatic multi-relay failover
             and Ed25519-signed relay discovery. No central user accounts, no cloud message databases, and no single
             point of failure.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-laptop"></i></div>
-          <h3>Multi-Device QR Companion &amp; Simultaneous Ringing</h3>
-          <p>Link Windows, macOS, and Linux companion apps via a 256-bit optical QR handshake (ephemeral X25519 +
+          <h3 data-i18n="feat_companion_title">Multi-Device QR Companion &amp; Simultaneous Ringing</h3>
+          <p data-i18n="feat_companion_desc">Link Windows, macOS, and Linux companion apps via a 256-bit optical QR handshake (ephemeral X25519 +
             ChaCha20-Poly1305). Syncs chats, contacts, reactions, and simultaneous voice/video call ringing with zero
             cloud storage.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-shield-halved"></i></div>
-          <h3>v4 Post-Quantum Hybrid &amp; Sealed Sender</h3>
-          <p>Every message combines ephemeral X25519 + NIST FIPS 203 ML-KEM-768 post-quantum key encapsulation,
+          <h3 data-i18n="feat_pq_title">v4 Post-Quantum Hybrid &amp; Sealed Sender</h3>
+          <p data-i18n="feat_pq_desc">Every message combines ephemeral X25519 + NIST FIPS 203 ML-KEM-768 post-quantum key encapsulation,
             HKDF-SHA256, ChaCha20-Poly1305 AEAD, and uniform bucket padding inside an anonymous Sealed Sender wire
             envelope—plus optional SOCKS5 / Tor routing.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-phone-volume"></i></div>
-          <h3>HD Encrypted 1-on-1 &amp; Group Calls</h3>
-          <p>End-to-end encrypted DTLS-SRTP 720p video and voice calls with WebRTC P2P Mesh group calling (up to 8 audio
+          <h3 data-i18n="feat_calls_title">HD Encrypted 1-on-1 &amp; Group Calls</h3>
+          <p data-i18n="feat_calls_desc">End-to-end encrypted DTLS-SRTP 720p video and voice calls with WebRTC P2P Mesh group calling (up to 8 audio
             / 6 simultaneous cameras), seamless live upgrade from 1-on-1 to multi-participant group calls, independent
             mid-call camera toggle, smart Bluetooth/Headset/AirPlay/Speaker routing, native iOS CallKit/PushKit &amp;
             Android lock-screen ringing, and Strict Direct P2P Only mode.</p>
@@ -1830,16 +1825,16 @@
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-users"></i></div>
-          <h3>Zero-Knowledge Encrypted Group Chats</h3>
-          <p>Create private groups of up to 30 members with invitations, custom group avatars, admin controls, and
-            shared ChaCha20-Poly1305 encryption with automatic forward-secret key rotation (<code>keyEpoch</code>)
+          <h3 data-i18n="feat_groups_title">Zero-Knowledge Encrypted Group Chats</h3>
+          <p data-i18n="feat_groups_desc">Create private groups of up to 30 members with invitations, custom group avatars, admin controls, and
+            shared ChaCha20-Poly1305 encryption with automatic forward-secret key rotation (keyEpoch)
             whenever a member is removed.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-bolt"></i></div>
-          <h3>Fluid Chat UX &amp; Built-In Update Alerts</h3>
-          <p>Fast Swipe-to-Reply with haptic feedback, full-width expandable 1&ndash;6 line message composer, docked
+          <h3 data-i18n="feat_ux_title">Fluid Chat UX &amp; Built-In Update Alerts</h3>
+          <p data-i18n="feat_ux_desc">Fast Swipe-to-Reply with haptic feedback, full-width expandable 1–6 line message composer, docked
             inline Emoji/GIF/Stickers panel (via zero-knowledge proxied search), tap/scroll keyboard dismissal,
             customizable notification privacy previews (Private, Name-Only, or Sender &amp; Message), and signed in-app
             update checks.</p>
@@ -1847,22 +1842,22 @@
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-fingerprint"></i></div>
-          <h3>60-Digit Safety Numbers</h3>
-          <p>Verify active contact cryptographic identity with 60-digit numerical fingerprints and optical verification
+          <h3 data-i18n="feat_safety_title">60-Digit Safety Numbers</h3>
+          <p data-i18n="feat_safety_desc">Verify active contact cryptographic identity with 60-digit numerical fingerprints and optical verification
             QR codes to mathematically guarantee zero man-in-the-middle attacks.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-user-shield"></i></div>
-          <h3>Zero Metadata &amp; 18 Auto-Detected Languages</h3>
-          <p>No phone numbers, emails, passwords, or usernames required. Automatically adapts to your device language
+          <h3 data-i18n="feat_zero_meta_title">Zero Metadata &amp; 18 Auto-Detected Languages</h3>
+          <p data-i18n="feat_zero_meta_desc">No phone numbers, emails, passwords, or usernames required. Automatically adapts to your device language
             across 18 languages with instant cross-platform QR and invite links.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-lock"></i></div>
-          <h3>Cross-Platform Duress PIN, Camouflage &amp; Auto-Wipe</h3>
-          <p>Available on iOS, Android, macOS, Windows, and Linux. Entering your secret Duress PIN unlocks the app
+          <h3 data-i18n="feat_duress_title">Cross-Platform Duress PIN, Camouflage &amp; Auto-Wipe</h3>
+          <p data-i18n="feat_duress_desc">Available on iOS, Android, macOS, Windows, and Linux. Entering your secret Duress PIN unlocks the app
             normally while permanently erasing all local chats, contacts, groups, and media—and activates Camouflage
             Mode (hiding Duress settings &amp; pausing biometrics) until your real primary PIN is entered. Optional
             anti-tamper Auto-Wipe also shreds local chats after 10 consecutive failed PIN attempts.</p>
@@ -1870,24 +1865,24 @@
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-key"></i></div>
-          <h3>Post-Quantum .ghostkey Backups</h3>
-          <p>Export portable offline backups preserving both your X25519 Ghost ID and NIST ML-KEM-768 post-quantum
+          <h3 data-i18n="feat_backup_title">Post-Quantum .ghostkey Backups</h3>
+          <p data-i18n="feat_backup_desc">Export portable offline backups preserving both your X25519 Ghost ID and NIST ML-KEM-768 post-quantum
             identity seed, protected by PBKDF2-HMAC-SHA256 (100,000 iterations) and 256-bit ChaCha20-Poly1305
             authenticated encryption.</p>
         </div>
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
-          <h3>Ghost Media, Screenshot Shield &amp; Per-Chat Controls</h3>
-          <p>Send Ghost Photos &amp; Videos with native Android &amp; iOS screenshot/recording protection and an
+          <h3 data-i18n="feat_ghost_media_title">Ghost Media, Screenshot Shield &amp; Per-Chat Controls</h3>
+          <p data-i18n="feat_ghost_media_desc">Send Ghost Photos &amp; Videos with native Android &amp; iOS screenshot/recording protection and an
             unstoppable single-view self-destruct timer. Configure per-chat retention (for new messages),
             mutual-approval Auto-Accept file transfers, multi-contact forwarding, and instant screenshot push alerts.</p>
         </div>
 
         <div class="bento-card bento-span-2">
           <div class="bento-icon"><i class="fa-solid fa-ban"></i></div>
-          <h3>In-App User Protection, Persistent Blocking &amp; Contact Requests</h3>
-          <p>Compliant with Apple App Store Guideline 1.2 and Google Play User-Generated Content standards. Instantly
+          <h3 data-i18n="feat_ugc_title">In-App User Protection, Persistent Blocking &amp; Contact Requests</h3>
+          <p data-i18n="feat_ugc_desc">Compliant with Apple App Store Guideline 1.2 and Google Play User-Generated Content standards. Instantly
             block abusive contacts with a single tap—blocks persist even if the chat or contact is deleted—review
             incoming Contact Requests with optional intro messages, or submit abuse reports directly through the
             built-in report dialog.</p>
@@ -1895,8 +1890,8 @@
 
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-trash-arrow-up"></i></div>
-          <h3>1-Tap Complete Local Device Purge</h3>
-          <p>Purge all local AES-256 encrypted chat vaults, keypairs, media files, and linked companion tokens
+          <h3 data-i18n="feat_purge_title">1-Tap Complete Local Device Purge</h3>
+          <p data-i18n="feat_purge_desc">Purge all local AES-256 encrypted chat vaults, keypairs, media files, and linked companion tokens
             permanently in 1 tap from Settings. Nothing remains recoverable.</p>
         </div>
       </div>
@@ -1907,32 +1902,33 @@
   <section id="compliance" class="docs-section">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">// COMPLIANCE &amp; LEGAL PORTAL</div>
-        <h2 class="section-title">Store &amp; Privacy Compliance</h2>
+        <div class="section-tag" data-i18n="compliance_tag">// COMPLIANCE &amp; LEGAL PORTAL</div>
+        <h2 class="section-title" data-i18n="compliance_title">Store &amp; Privacy Compliance</h2>
       </div>
 
       <div class="docs-portal-container">
         <!-- Sidebar Navigation Tabs -->
         <div class="sidebar-tabs">
           <button class="side-tab-btn active" onclick="switchTab(event, 'privacy')">
-            <i class="fa-solid fa-shield-halved"></i> Privacy Policy
+            <i class="fa-solid fa-shield-halved"></i> <span data-i18n="nav_privacy">Privacy Policy</span>
           </button>
           <button class="side-tab-btn" onclick="switchTab(event, 'terms')">
-            <i class="fa-solid fa-file-contract"></i> Terms of Service
+            <i class="fa-solid fa-file-contract"></i> <span data-i18n="nav_terms">Terms of Service</span>
           </button>
           <button class="side-tab-btn" onclick="switchTab(event, 'disclaimer')">
-            <i class="fa-solid fa-gavel"></i> Legal Disclaimer
+            <i class="fa-solid fa-gavel"></i> <span data-i18n="nav_disclaimer">Legal Disclaimer</span>
           </button>
           <button class="side-tab-btn" onclick="switchTab(event, 'delete-data')">
-            <i class="fa-solid fa-trash-can"></i> Data Deletion
+            <i class="fa-solid fa-trash-can"></i> <span data-i18n="nav_delete_data">Data Deletion</span>
           </button>
           <button class="side-tab-btn" onclick="switchTab(event, 'support')">
-            <i class="fa-solid fa-circle-question"></i> Reviewer FAQ
+            <i class="fa-solid fa-circle-question"></i> <span data-i18n="nav_support">Reviewer FAQ</span>
           </button>
         </div>
 
         <!-- Tab Contents -->
         <div class="docs-content-wrapper">
+          <div class="gc-legal-en-note" data-i18n="legal_en_note">Official legal &amp; compliance documents are maintained in English for regulatory accuracy.</div>
           <!-- 1. PRIVACY POLICY -->
           <div id="privacy-tab" class="tab-content active">
             <div id="privacy"></div>
@@ -2349,15 +2345,15 @@
   <footer>
     <div class="container">
       <div class="footer-links">
-        <a href="wiki/">Wiki &amp; Docs</a>
-        <a href="#privacy" onclick="switchTab(event, 'privacy')">Privacy Policy</a>
-        <a href="#terms" onclick="switchTab(event, 'terms')">Terms of Service</a>
-        <a href="#disclaimer" onclick="switchTab(event, 'disclaimer')">Legal Disclaimer</a>
-        <a href="#delete-data" onclick="switchTab(event, 'delete-data')">Data Deletion</a>
-        <a href="#support" onclick="switchTab(event, 'support')">Store Support &amp; FAQ</a>
-        <a href="https://discord.gg/sCf68qus9z" target="_blank">Discord Community</a>
+        <a href="wiki/" data-i18n="nav_wiki_docs">Wiki &amp; Docs</a>
+        <a href="#privacy" onclick="switchTab(event, 'privacy')" data-i18n="nav_privacy">Privacy Policy</a>
+        <a href="#terms" onclick="switchTab(event, 'terms')" data-i18n="nav_terms">Terms of Service</a>
+        <a href="#disclaimer" onclick="switchTab(event, 'disclaimer')" data-i18n="nav_disclaimer">Legal Disclaimer</a>
+        <a href="#delete-data" onclick="switchTab(event, 'delete-data')" data-i18n="nav_delete_data">Data Deletion</a>
+        <a href="#support" onclick="switchTab(event, 'support')" data-i18n="nav_support">Store Support &amp; FAQ</a>
+        <a href="https://discord.gg/sCf68qus9z" target="_blank" data-i18n="footer_discord">Discord Community</a>
       </div>
-      <p>&copy; 2026 Ghost Chat. Published by Juvian Studio. All rights reserved.</p>
+      <p data-i18n="footer_copy">&copy; 2026 Ghost Chat. Published by Juvian Studio. All rights reserved.</p>
     </div>
   </footer>
 
@@ -2385,14 +2381,14 @@
       <button class="modal-close" onclick="closeComingSoon()">&times;</button>
       <div class="modal-icon"><i class="fa-solid fa-rocket"></i></div>
       <h3 id="modalStoreTitle" class="modal-title">Launching Soon!</h3>
-      <p class="modal-desc">
+      <p class="modal-desc" data-i18n="modal_coming_soon_desc">
         Ghost Chat is preparing for official public launch. Join our Discord Community to get early access builds, test
         flight invites, and instant release notifications!
       </p>
       <div>
         <a href="https://discord.gg/sCf68qus9z" target="_blank" class="btn-discord-hero"
           style="width:100%; justify-content:center;">
-          <i class="fa-brands fa-discord"></i> Join Discord Community
+          <i class="fa-brands fa-discord"></i> <span data-i18n="hero_discord">Join Discord Community</span>
         </a>
       </div>
     </div>
@@ -2665,6 +2661,7 @@
       }
     });
   </script>
+  <script src="i18n/i18n.js"></script>
 </body>
 
 </html>

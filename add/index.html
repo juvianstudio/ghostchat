@@ -35,6 +35,7 @@
       color: var(--text);
     }
     .card {
+      position: relative;
       width: 100%;
       max-width: 440px;
       background: var(--surface);
@@ -43,6 +44,15 @@
       padding: clamp(22px, 6vw, 32px) clamp(18px, 5vw, 26px);
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .lang-corner {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+    }
+    [dir="rtl"] .lang-corner {
+      right: auto;
+      left: 16px;
     }
     .logo {
       width: 72px;
@@ -172,32 +182,33 @@
 </head>
 <body>
   <main class="card">
+    <div class="lang-corner" data-lang-switcher="desktop"></div>
     <div class="logo">
       <img src="../assets/logo1.png" alt="Ghost Chat" onerror="this.remove(); this.parentElement.textContent='👻';" />
     </div>
     <div class="badge">DECENTRALIZED &amp; E2E ENCRYPTED</div>
-    <h1 id="headline">Join me on Ghost Chat</h1>
-    <p id="subtitle" class="subtitle">
+    <h1 id="headline" data-i18n="add_headline">Join me on Ghost Chat</h1>
+    <p id="subtitle" class="subtitle" data-i18n="add_subtitle">
       No phone numbers, no accounts, and no central servers. Tap below to add this contact securely.
     </p>
 
     <div id="validSection" style="display: none;">
       <div id="idBox" class="id-box"></div>
-      <a id="openAppBtn" class="btn btn-primary" href="#">Open in Ghost Chat</a>
-      <button id="copyBtn" class="btn btn-secondary" type="button">Copy Ghost ID</button>
+      <a id="openAppBtn" class="btn btn-primary" href="#" data-i18n="add_open_btn">Open in Ghost Chat</a>
+      <button id="copyBtn" class="btn btn-secondary" type="button" data-i18n="add_copy_btn">Copy Ghost ID</button>
 
-      <div class="divider">Don't have Ghost Chat yet?</div>
-      <a id="storeBtn" class="btn btn-store" href="https://juvianstudio.github.io/ghostchat/#download">
+      <div class="divider" data-i18n="add_divider">Don't have Ghost Chat yet?</div>
+      <a id="storeBtn" class="btn btn-store" href="https://juvianstudio.github.io/ghostchat/#download" data-i18n="add_download">
         Download Ghost Chat
       </a>
       <div id="statusMsg" class="status"></div>
     </div>
 
     <div id="invalidSection" style="display: none;">
-      <p class="error">
+      <p class="error" data-i18n="add_invalid">
         This invite link is missing a valid 64-character Ghost ID. Ask your friend to share a fresh link from Ghost Chat.
       </p>
-      <a class="btn btn-primary" href="https://juvianstudio.github.io/ghostchat/">Visit Ghost Chat Website</a>
+      <a class="btn btn-primary" href="https://juvianstudio.github.io/ghostchat/" data-i18n="add_visit_site">Visit Ghost Chat Website</a>
     </div>
 
     <div class="footer">
@@ -205,6 +216,7 @@
     </div>
   </main>
 
+  <script src="../i18n/i18n.js"></script>
   <script>
     // =========================================================================
     // STORE LINKS — Fill these in as soon as Ghost Chat is published!
@@ -230,83 +242,11 @@
       return typeof id === 'string' && /^[0-9a-fA-F]{64}$/.test(id.trim());
     }
 
-    function getLocalizedStrings() {
-      const lang = ((navigator.language || 'en').toLowerCase()).split('-')[0];
-      const dict = {
-        ro: {
-          headline: 'Alătură-te mie pe Ghost Chat',
-          invitedBy: ' te-a invitat pe Ghost Chat',
-          subtitle: 'Fără numere de telefon, fără conturi și fără servere centrale. Apasă mai jos pentru a adăuga contactul în siguranță.',
-          openBtn: 'Deschide în Ghost Chat',
-          copyBtn: 'Copiază Ghost ID',
-          divider: 'Nu ai încă Ghost Chat?',
-          download: 'Descarcă Ghost Chat',
-          copied: 'Ghost ID copiat! Lipește-l în Ghost Chat → Adaugă contact.',
-          invalid: 'Acest link de invitație nu conține un Ghost ID valid de 64 caractere.'
-        },
-        es: {
-          headline: 'Únete a mí en Ghost Chat',
-          invitedBy: ' te invitó a Ghost Chat',
-          subtitle: 'Sin números de teléfono, sin cuentas y sin servidores centrales. Toca abajo para añadir este contacto.',
-          openBtn: 'Abrir en Ghost Chat',
-          copyBtn: 'Copiar Ghost ID',
-          divider: '¿Aún no tienes Ghost Chat?',
-          download: 'Descargar Ghost Chat',
-          copied: '¡Ghost ID copiado! Pégalo en Ghost Chat → Añadir contacto.',
-          invalid: 'Este enlace no contiene un Ghost ID válido de 64 caracteres.'
-        },
-        fr: {
-          headline: 'Rejoins-moi sur Ghost Chat',
-          invitedBy: ' vous a invité sur Ghost Chat',
-          subtitle: 'Aucun numéro de téléphone, aucun compte et aucun serveur central. Appuyez ci-dessous pour ajouter ce contact.',
-          openBtn: 'Ouvrir dans Ghost Chat',
-          copyBtn: 'Copier le Ghost ID',
-          divider: 'Pas encore Ghost Chat ?',
-          download: 'Télécharger Ghost Chat',
-          copied: 'Ghost ID copié ! Collez-le dans Ghost Chat → Ajouter un contact.',
-          invalid: 'Ce lien ne contient pas un Ghost ID valide de 64 caractères.'
-        },
-        de: {
-          headline: 'Verbinde dich mit mir auf Ghost Chat',
-          invitedBy: ' hat dich zu Ghost Chat eingeladen',
-          subtitle: 'Keine Telefonnummern, keine Konten und keine zentralen Server. Tippe unten, um diesen Kontakt sicher hinzuzufügen.',
-          openBtn: 'In Ghost Chat öffnen',
-          copyBtn: 'Ghost-ID kopieren',
-          divider: 'Noch kein Ghost Chat?',
-          download: 'Ghost Chat herunterladen',
-          copied: 'Ghost-ID kopiert! In Ghost Chat → Kontakt hinzufügen einfügen.',
-          invalid: 'Dieser Einladungslink enthält keine gültige 64-stellige Ghost-ID.'
-        },
-        ar: {
-          rtl: true,
-          headline: 'انضم إليّ على Ghost Chat',
-          invitedBy: ' دعاك إلى Ghost Chat',
-          subtitle: 'بدون أرقام هواتف أو حسابات أو خوادم مركزية. اضغط أدناه لإضافة جهة الاتصال بأمان.',
-          openBtn: 'افتح في Ghost Chat',
-          copyBtn: 'نسخ معرف Ghost',
-          divider: 'ليس لديك Ghost Chat بعد؟',
-          download: 'تنزيل Ghost Chat',
-          copied: 'تم نسخ المعرف! الصقه داخل Ghost Chat.',
-          invalid: 'رابط الدعوة هذا لا يحتوي على معرف صالح مكون من 64 حرفًا.'
-        }
-      };
-      return dict[lang] || null;
+    function t(key, fallback) {
+      return window.GhostI18n ? window.GhostI18n.t(key, fallback) : fallback;
     }
 
     (function initInvitePage() {
-      const i18n = getLocalizedStrings();
-      if (i18n) {
-        if (i18n.rtl) document.documentElement.dir = 'rtl';
-        document.getElementById('headline').textContent = i18n.headline;
-        document.getElementById('subtitle').textContent = i18n.subtitle;
-        document.getElementById('openAppBtn').textContent = i18n.openBtn;
-        document.getElementById('copyBtn').textContent = i18n.copyBtn;
-        const divEl = document.querySelector('.divider');
-        if (divEl) divEl.textContent = i18n.divider;
-        const errEl = document.querySelector('.error');
-        if (errEl) errEl.textContent = i18n.invalid;
-      }
-
       const params = new URLSearchParams(window.location.search);
       const rawId = (params.get('id') || '').trim().toLowerCase();
       const rawName = (params.get('name') || '').trim().slice(0, 48);
@@ -325,37 +265,44 @@
         return;
       }
 
-      if (rawName) {
-        headline.textContent = rawName + (i18n ? i18n.invitedBy : ' invited you to Ghost Chat');
+      function applyDynamicHeadline() {
+        if (rawName) {
+          headline.removeAttribute('data-i18n');
+          headline.textContent = rawName + t('add_invited_by_suffix', ' invited you to Ghost Chat');
+        }
       }
+      applyDynamicHeadline();
+      window.addEventListener('gc:languagechange', applyDynamicHeadline);
 
       const shortId = rawId.slice(0, 10) + '...' + rawId.slice(-10);
       idBox.textContent = 'Ghost ID: ' + shortId;
 
+      const rawApns = (params.get('apns') || '').trim().toLowerCase();
+      const validApns = /^[0-9a-f]{32,200}$/.test(rawApns) ? rawApns : '';
+      const rawEnv = (params.get('env') || '').trim().toLowerCase();
+      const validEnv = (rawEnv === 's' || rawEnv === 'p' || rawEnv === 'sandbox' || rawEnv === 'production') ? rawEnv : '';
+
       let deepLink = 'ghostchat://add?id=' + encodeURIComponent(rawId);
       if (rawName) {
         deepLink += '&name=' + encodeURIComponent(rawName);
+      }
+      if (validApns) {
+        deepLink += '&apns=' + encodeURIComponent(validApns);
+        if (validEnv) deepLink += '&env=' + encodeURIComponent(validEnv);
       }
 
       const platform = detectPlatform();
       let storeUrl = WEBSITE_DOWNLOAD_URL;
       if (platform === 'ios' && APP_STORE_URL) {
         storeUrl = APP_STORE_URL;
-        storeBtn.textContent = 'Download on the App Store';
-      } else if (platform === 'ios') {
-        storeBtn.textContent = 'Get Ghost Chat for iPhone';
       } else if (platform === 'android' && PLAY_STORE_URL) {
         storeUrl = PLAY_STORE_URL;
-        storeBtn.textContent = 'Get it on Google Play';
-      } else if (platform === 'android') {
-        storeBtn.textContent = 'Get Ghost Chat for Android';
-      } else {
-        storeBtn.textContent = 'Download Ghost Chat';
       }
       storeBtn.href = storeUrl;
 
       const queryPart = 'id=' + encodeURIComponent(rawId) +
-        (rawName ? '&name=' + encodeURIComponent(rawName) : '');
+        (rawName ? '&name=' + encodeURIComponent(rawName) : '') +
+        (validApns ? '&apns=' + encodeURIComponent(validApns) + (validEnv ? '&env=' + encodeURIComponent(validEnv) : '') : '');
       const androidIntentLink =
         'intent://add?' + queryPart +
         '#Intent;scheme=ghostchat;package=com.juvianstudio.ghostchat;S.browser_fallback_url=' +
@@ -365,7 +312,7 @@
       copyBtn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(rawId);
-          statusMsg.textContent = i18n ? i18n.copied : 'Ghost ID copied! Paste it in Ghost Chat → Add Contact.';
+          statusMsg.textContent = t('add_copied', 'Ghost ID copied! Paste it in Ghost Chat → Add Contact.');
         } catch (_) {
           statusMsg.textContent = rawId;
         }
