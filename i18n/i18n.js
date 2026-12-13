@@ -41,6 +41,7 @@
   }
 
   const BASE_PATH = getBasePath();
+  const EXTRA_PACK = (document.documentElement.getAttribute('data-i18n-extra') || '').trim();
 
   function injectStyles() {
     if (document.getElementById('gc-i18n-styles')) return;
@@ -182,13 +183,19 @@
 
   async function loadDict(code) {
     if (code === 'en') return null;
-    if (dictCache[code]) return dictCache[code];
+    const cacheKey = EXTRA_PACK ? code + ':' + EXTRA_PACK : code;
+    if (dictCache[cacheKey]) return dictCache[cacheKey];
     try {
-      const res = await fetch(BASE_PATH + code + '.json', { cache: 'default' });
-      if (!res.ok) return null;
-      const json = await res.json();
-      dictCache[code] = json;
-      return json;
+      const urls = [BASE_PATH + code + '.json'];
+      if (EXTRA_PACK) urls.push(BASE_PATH + EXTRA_PACK + '/' + code + '.json');
+      const results = await Promise.all(
+        urls.map((u) => fetch(u, { cache: 'default' }).then((r) => (r.ok ? r.json() : null)).catch(() => null))
+      );
+      if (!results[0] && !results[1]) return null;
+      const merged = Object.assign({}, results[0] || {}, results[1] || {});
+      dictCache[cacheKey] = merged;
+      dictCache[code] = merged;
+      return merged;
     } catch (_) {
       return null;
     }

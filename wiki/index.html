@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-extra="wiki">
 
 <head>
   <meta charset="UTF-8" />
@@ -719,22 +719,21 @@
     </div>
 
     <div class="wiki-content" id="wikiContent">
-      <div class="gc-legal-en-note" data-i18n="wiki_en_detail_note">Section titles and navigation are localized; detailed technical specifications remain in English for precision.</div>
 
       <div id="noResults" class="no-results-box">
         <i class="fa-solid fa-magnifying-glass" style="font-size:1.8rem; color:var(--accent-cyan); margin-bottom:0.75rem;"></i>
-        <p style="color:#FFF; font-weight:600; margin-bottom:0.35rem;">No matching wiki articles found</p>
-        <p style="font-size:0.88rem;">Try searching for <code>ML-KEM</code>, <code>Duress</code>, <code>Group</code>, <code>Tor</code>, or <code>.ghostkey</code>.</p>
+        <p style="color:#FFF; font-weight:600; margin-bottom:0.35rem;" data-i18n="w_no_results_title">No matching wiki articles found</p>
+        <p style="font-size:0.88rem;" data-i18n-html="w_no_results_hint">Try searching for <code>ML-KEM</code>, <code>Duress</code>, <code>Group</code>, <code>Tor</code>, or <code>.ghostkey</code>.</p>
       </div>
 
       <!-- CATEGORY 1 -->
-      <div class="category-heading" data-cat="getting-started"><i class="fa-solid fa-rocket"></i> 1. Getting Started</div>
+      <div class="category-heading" data-cat="getting-started"><i class="fa-solid fa-rocket"></i> <span data-i18n="wiki_cat_1">1. Getting Started</span></div>
 
       <article class="wiki-card" id="ghost-id" data-keywords="ghost id account signup phone number email anonymous keypair x25519">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-fingerprint"></i></div>
-            <h2>Ghost ID &amp; Zero Accounts</h2>
+            <h2 data-i18n="wh_ghost_id">Ghost ID &amp; Zero Accounts</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="ghost-id"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -742,18 +741,20 @@
           <span class="p-badge">All Platforms</span>
           <span class="p-badge pq">Zero Registration</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_ghost_id">
         <p>Ghost Chat never asks for a phone number, email address, username, or password. On your very first launch, your device locally generates a cryptographic identity consisting of a <strong>64-character hex X25519 public key (your Ghost ID)</strong> paired with an independent <strong>NIST FIPS 203 ML-KEM-768 post-quantum keypair</strong>.</p>
         <ul>
           <li>Your private keys are stored exclusively inside hardware-backed OS secure storage (iOS Keychain, Android EncryptedSharedPreferences, or ChaCha20-Poly1305 desktop vaults) and never leave your device.</li>
           <li>Because there is no central account database, nobody—not even Juvian Studio—can look up who you are, who you talk to, or suspend your identity.</li>
         </ul>
+        </div>
       </article>
 
       <article class="wiki-card" id="adding-contacts" data-keywords="add contact qr code scan invite link contact request intro message">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-qrcode"></i></div>
-            <h2>Adding Contacts, Invite Links &amp; Contact Requests</h2>
+            <h2 data-i18n="wh_adding_contacts">Adding Contacts, Invite Links &amp; Contact Requests</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="adding-contacts"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -762,6 +763,7 @@
           <span class="p-badge">iOS</span>
           <span class="p-badge">Desktop</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_adding_contacts">
         <p>You can connect with friends in three ways from the <strong>Add</strong> tab:</p>
         <ul>
           <li><strong>Scan QR:</strong> Point your camera at a friend's personal QR code (from their top-right QR icon) to add them instantly in person.</li>
@@ -769,34 +771,37 @@
           <li><strong>Share Invite Link:</strong> Send a clickable invite link (<code>juvianstudio.github.io/ghostchat/add/?id=...</code>) over any channel. Tapping it opens Ghost Chat directly to add you.</li>
         </ul>
         <p>When someone adds you first, their request appears under <strong>Add &gt; Requests</strong> (and as a live popup if you're in the app) where you can <strong>Add Back</strong>, <strong>Add Later</strong>, or <strong>Ignore / Block</strong>.</p>
+        </div>
       </article>
 
       <article class="wiki-card" id="favorites" data-keywords="favorites calls tab speed dial 5 contacts star">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-star"></i></div>
-            <h2>Speed-Dial Favorites</h2>
+            <h2 data-i18n="wh_favorites">Speed-Dial Favorites</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="favorites"><i class="fa-solid fa-link"></i> Link</button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_favorites">
         <p>Open any contact's profile and tap <strong>Add to Favorites</strong> to pin them to the top of the <strong>Calls</strong> tab for 1-tap voice calling (or long-press a favorite tile for quick actions like Video Call, Message, or Remove).</p>
         <ul>
           <li>Up to <strong>5 favorite contacts</strong> automatically scale to fit side-by-side across any screen width with zero horizontal clipping or swiping.</li>
           <li>If you add 6 or more favorites, horizontal scrolling enables automatically while keeping 5 full tiles visible at once.</li>
         </ul>
+        </div>
       </article>
 
       <!-- CATEGORY 2 -->
-      <div class="category-heading" data-cat="messaging"><i class="fa-solid fa-comments"></i> 2. Messaging &amp; Chat Experience</div>
+      <div class="category-heading" data-cat="messaging"><i class="fa-solid fa-comments"></i> <span data-i18n="wiki_cat_2">2. Messaging &amp; Chat Experience</span></div>
 
       <article class="wiki-card" id="chat-composer" data-keywords="swipe reply fast reply composer emoji gif stickers keyboard dismiss backspace">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-reply"></i></div>
-            <h2>Fast Swipe-to-Reply, Expandable Composer &amp; Inline Emoji/GIF/Stickers</h2>
+            <h2 data-i18n="wh_chat_composer">Fast Swipe-to-Reply, Expandable Composer &amp; Inline Emoji/GIF/Stickers</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="chat-composer"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -805,6 +810,7 @@
           <span class="p-badge">iOS</span>
           <span class="p-badge">Desktop</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_chat_composer">
         <ul>
           <li><strong>Fast Swipe-to-Reply:</strong> Swipe any message (text, photo, video, voice note, GIF, or sticker) to the right. A reply badge appears with subtle haptic feedback, quotes the message above the input bar, and opens your keyboard automatically.</li>
           <li><strong>Full-Width Expandable Input Box:</strong> Starts as a compact single-line pill; as soon as your message grows longer or uses new lines, the text area expands across <strong>100% of the bar width</strong> (up to 6 visible lines with smooth scrolling) above a clean action bar.</li>
@@ -812,13 +818,14 @@
           <li><strong>Instant Keyboard Dismissal:</strong> Tap anywhere on the chat history or scroll through messages to dismiss the keyboard or emoji panel without losing your draft.</li>
           <li><strong>Large Standalone Emojis:</strong> Messages containing 1&ndash;3 emojis automatically render larger for visual clarity.</li>
         </ul>
+        </div>
       </article>
 
       <article class="wiki-card" id="ghost-media" data-keywords="ghost photo video audio self destruct timer view once screenshot protection">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-fire-flame-curved"></i></div>
-            <h2>Ghost Media (Single-View Self-Destruct)</h2>
+            <h2 data-i18n="wh_ghost_media">Ghost Media (Single-View Self-Destruct)</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="ghost-media"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -827,36 +834,40 @@
           <span class="p-badge">iOS</span>
           <span class="p-badge pq">Anti-Capture Shield</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_ghost_media">
         <p>From the attachment (<code>📎</code>) or camera (<code>📷</code>) menu in any 1-on-1 chat, you can send a <strong>Ghost Photo</strong>, <strong>Ghost Video</strong>, or <strong>Ghost Audio</strong> with a sender-chosen countdown timer (5s, 10s, 15s, or 30s).</p>
         <ul>
           <li><strong>Unstoppable Countdown:</strong> Once the recipient opens a Ghost file, the timer starts immediately—even if they close the viewer early, the timer keeps running in the background and permanently deletes the file from disk when it hits zero.</li>
           <li><strong>Forwarding Blocked:</strong> Received Ghost Media cannot be forwarded or saved to the system gallery.</li>
           <li><strong>Capture Protection:</strong> Native screenshot/recording protection is enforced automatically while viewing Ghost Media.</li>
         </ul>
+        </div>
       </article>
 
       <article class="wiki-card" id="chat-retention" data-keywords="retention delete on read delete on close auto accept file transfer mutual">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-clock-rotate-left"></i></div>
-            <h2>Per-Chat Retention &amp; Mutual Auto-Accept Transfers</h2>
+            <h2 data-i18n="wh_chat_retention">Per-Chat Retention &amp; Mutual Auto-Accept Transfers</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="chat-retention"><i class="fa-solid fa-link"></i> Link</button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_chat_retention">
         <ul>
           <li><strong>Per-Chat Retention:</strong> Open the chat menu (<code>⋮</code>) to choose <strong>Keep Chat</strong>, <strong>Delete on Read</strong>, or <strong>Delete on Close</strong>. Changes synchronize with your contact and apply strictly to <em>new</em> messages going forward.</li>
           <li><strong>Mutual Auto-Accept File Transfers:</strong> Large encrypted P2P files (up to 250 MB in 1-on-1 chats) normally ask for approval before downloading. You can request <strong>Mutual Auto-Accept</strong> for a trusted contact—both sides must approve it, and either person can revoke it unilaterally at any time.</li>
         </ul>
+        </div>
       </article>
 
       <article class="wiki-card" id="notifications" data-keywords="notifications preview private name only sender message whatsapp style">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-bell"></i></div>
-            <h2>Customizable Notification Privacy Previews</h2>
+            <h2 data-i18n="wh_notifications">Customizable Notification Privacy Previews</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="notifications"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -865,22 +876,24 @@
           <span class="p-badge">iOS</span>
           <span class="p-badge">Desktop</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_notifications">
         <p>In <strong>Settings &gt; Notifications &gt; Notification Preview</strong>, choose how much detail appears on your lock screen:</p>
         <ul>
           <li><strong>Private (Default):</strong> Shows only <em>&ldquo;New encrypted message&rdquo;</em>—hiding both sender and content.</li>
           <li><strong>Name Only:</strong> Shows who messaged you without revealing the text.</li>
           <li><strong>Name &amp; Message:</strong> Shows sender name and message snippet (rendered strictly locally on your device <em>after</em> decryption—push relays never see plaintext).</li>
         </ul>
+        </div>
       </article>
 
       <!-- CATEGORY 3 -->
-      <div class="category-heading" data-cat="groups-calls"><i class="fa-solid fa-users"></i> 3. Group Chats &amp; Group Calls</div>
+      <div class="category-heading" data-cat="groups-calls"><i class="fa-solid fa-users"></i> <span data-i18n="wiki_cat_3">3. Group Chats &amp; Group Calls</span></div>
 
       <article class="wiki-card" id="group-chats" data-keywords="group chat 30 members keyepoch rotation admin invite avatar">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-users"></i></div>
-            <h2>Zero-Knowledge Encrypted Group Chats</h2>
+            <h2 data-i18n="wh_group_chats">Zero-Knowledge Encrypted Group Chats</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="group-chats"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -888,6 +901,7 @@
           <span class="p-badge">All Platforms</span>
           <span class="p-badge pq">ChaCha20-Poly1305 + keyEpoch</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_group_chats">
         <p>Tap <strong>New Group</strong> from the <strong>Chats</strong> tab to create an encrypted group with up to <strong>30 members</strong>.</p>
         <ul>
           <li><strong>Invitation Consent:</strong> Invited contacts receive an encrypted group invitation notification and can choose to <strong>Accept</strong> or <strong>Decline</strong> before joining.</li>
@@ -895,13 +909,14 @@
           <li><strong>Forward-Secret Key Rotation (<code>keyEpoch</code>):</strong> Every group uses a shared 256-bit ChaCha20-Poly1305 group key distributed inside individual Post-Quantum Sealed-Sender envelopes. Whenever a member is removed, Ghost Chat automatically rotates the group key to a fresh <code>keyEpoch</code> so removed members can never decrypt future messages.</li>
           <li><strong>Encrypted Group Media:</strong> Share photos, videos, voice notes, GIFs, stickers, and files (up to 15 MB per file in groups).</li>
         </ul>
+        </div>
       </article>
 
       <article class="wiki-card" id="calls" data-keywords="voice call video call group call webrtc mesh 8 audio 6 video live upgrade camera bluetooth">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-video"></i></div>
-            <h2>HD 1-on-1 &amp; Group Audio/Video Calls</h2>
+            <h2 data-i18n="wh_calls">HD 1-on-1 &amp; Group Audio/Video Calls</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="calls"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -911,22 +926,24 @@
           <span class="p-badge">Desktop</span>
           <span class="p-badge pq">DTLS-SRTP WebRTC Mesh</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_calls">
         <p>All voice and video calls are end-to-end encrypted with <strong>DTLS-SRTP</strong> and signaled over Post-Quantum Sealed-Sender envelopes—with zero central media servers.</p>
         <ul>
           <li><strong>Seamless 1-on-1 to Group Upgrade:</strong> During any active 1-on-1 call, tap the <strong><code>+</code> Add Participants</strong> button to select multiple contacts at once (checkbox multi-select) and upgrade live into a group call without interrupting your conversation.</li>
           <li><strong>Mesh Capacity &amp; Adaptive Video:</strong> Supports up to <strong>8 simultaneous audio participants</strong> and up to <strong>6 simultaneous cameras</strong> with automatic resolution scaling (640&times;480 @ 24fps up to 4 cameras; 480&times;360 @ 15fps for 5&ndash;6 cameras). Any participant can toggle their camera on or off independently mid-call.</li>
           <li><strong>Smart Audio Routing:</strong> Automatic switching between Bluetooth earbuds, wired/USB headsets, AirPlay, speakerphone, and earpiece—plus ear-only proximity dimming and native iOS CallKit / Android lock-screen ringing.</li>
         </ul>
+        </div>
       </article>
 
       <!-- CATEGORY 4 -->
-      <div class="category-heading" data-cat="security"><i class="fa-solid fa-shield-halved"></i> 4. Security &amp; Cryptography</div>
+      <div class="category-heading" data-cat="security"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="wiki_cat_4">4. Security &amp; Cryptography</span></div>
 
       <article class="wiki-card" id="post-quantum" data-keywords="post quantum ml-kem-768 x25519 hybrid v4 sealed sender padding chacha20">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
-            <h2>v4 Post-Quantum Hybrid Encryption &amp; Sealed Sender</h2>
+            <h2 data-i18n="wh_post_quantum">v4 Post-Quantum Hybrid Encryption &amp; Sealed Sender</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="post-quantum"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -934,33 +951,37 @@
           <span class="p-badge pq">NIST FIPS 203 ML-KEM-768</span>
           <span class="p-badge pq">X25519 + ChaCha20-Poly1305</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_post_quantum">
         <p>Ghost Chat protects against <em>&ldquo;Harvest Now, Decrypt Later&rdquo;</em> quantum adversaries by combining two independent key exchanges for every single message:</p>
         <ul>
           <li><strong>Hybrid Key Agreement:</strong> Ephemeral <strong>X25519 ECDH</strong> + <strong>NIST FIPS 203 ML-KEM-768</strong> encapsulation, mixed via <strong>HKDF-SHA256</strong> into a fresh per-message 256-bit <strong>ChaCha20-Poly1305 AEAD</strong> key (Forward Secrecy).</li>
           <li><strong>Sealed Sender:</strong> The sender's identity is encrypted inside the payload so public relays and edge workers never see who sent a packet.</li>
           <li><strong>Uniform Bucket Padding:</strong> Ciphertexts are padded into standardized size buckets to resist traffic-length analysis.</li>
         </ul>
+        </div>
       </article>
 
       <article class="wiki-card" id="safety-numbers" data-keywords="safety numbers 60 digit mitm verify contact fingerprint qr">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-key"></i></div>
-            <h2>60-Digit Safety Numbers</h2>
+            <h2 data-i18n="wh_safety_numbers">60-Digit Safety Numbers</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="safety-numbers"><i class="fa-solid fa-link"></i> Link</button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_safety_numbers">
         <p>Open any contact's profile and tap <strong>Verify Safety Number</strong> to view a deterministic 60-digit numeric fingerprint (and scannable verification QR code) derived symmetrically from both your and your contact's cryptographic keys. Comparing Safety Numbers in person or over a call mathematically guarantees zero man-in-the-middle interception.</p>
+        </div>
       </article>
 
       <article class="wiki-card" id="pin-lock" data-keywords="pin lock biometric face id touch id fingerprint auto wipe 10 attempts cooldown">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-lock"></i></div>
-            <h2>PIN Lock, Biometrics &amp; 10-Attempt Auto-Wipe</h2>
+            <h2 data-i18n="wh_pin_lock">PIN Lock, Biometrics &amp; 10-Attempt Auto-Wipe</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="pin-lock"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -969,19 +990,21 @@
           <span class="p-badge">iOS</span>
           <span class="p-badge">macOS / Windows / Linux</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_pin_lock">
         <p>Protect local access in <strong>Settings &gt; Security</strong> with a 4&ndash;6 digit PIN (stored using PBKDF2-HMAC-SHA256 with 60,000 iterations and a random 128-bit salt—never in plaintext) and/or Face ID, Touch ID, or Fingerprint.</p>
         <ul>
           <li><strong>Brute-Force Cooldown:</strong> After 5 wrong attempts, the lock screen enforces a persistent 30-second cooldown that survives app restarts.</li>
           <li><strong>Optional 10-Attempt Auto-Wipe:</strong> When enabled, 10 consecutive wrong PIN entries automatically wipe all local messages, voice notes, and media files (while keeping your Ghost ID and contacts intact). 1&ndash;2 accidental typos never wipe anything.</li>
           <li><strong>Desktop Support:</strong> On macOS, Windows, and Linux, you can type your PIN directly using your physical keyboard (<code>0&ndash;9</code> and <code>Backspace</code>) and the app locks automatically when minimized/hidden.</li>
         </ul>
+        </div>
       </article>
 
       <article class="wiki-card" id="duress-pin" data-keywords="duress pin panic pin camouflage mode wipe contacts chats hide">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-user-secret"></i></div>
-            <h2>Duress / Panic PIN &amp; Camouflage Mode</h2>
+            <h2 data-i18n="wh_duress_pin">Duress / Panic PIN &amp; Camouflage Mode</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="duress-pin"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -991,6 +1014,7 @@
           <span class="p-badge">Desktop</span>
           <span class="p-badge warn">Irreversible Wipe</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_duress_pin">
         <p>Once <strong>PIN Lock</strong> is enabled in <strong>Settings &gt; Security</strong>, the <strong>Duress / Panic PIN</strong> option appears directly underneath it. Set a second PIN of the same length as your real PIN (for example, real PIN <code>1234</code>, Duress PIN <code>4331</code>).</p>
         <ul>
           <li><strong>Silent Full Wipe:</strong> If you are ever forced to unlock Ghost Chat and enter your Duress PIN, the app opens completely normally with zero alerts—while permanently erasing <strong>all local chats, contacts, groups, avatars, custom stickers, and media files</strong>.</li>
@@ -1000,13 +1024,14 @@
         <div class="callout danger">
           <strong>Warning:</strong> Do not test your Duress PIN on your primary device unless you have exported an encrypted <code>.ghostkey</code> backup first—the wipe is immediate and permanent.
         </div>
+        </div>
       </article>
 
       <article class="wiki-card" id="screen-security" data-keywords="screen security flag_secure screenshot alert ios android recording">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-eye-slash"></i></div>
-            <h2>Screen Security &amp; Screenshot Alerts</h2>
+            <h2 data-i18n="wh_screen_security">Screen Security &amp; Screenshot Alerts</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="screen-security"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -1014,38 +1039,42 @@
           <span class="p-badge">Android / Windows / macOS (Block)</span>
           <span class="p-badge">iOS (Live Detection)</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_screen_security">
         <ul>
           <li><strong>App-Wide Capture Blocking (Android, Windows, macOS):</strong> Enabling <strong>Settings &gt; Security &gt; Screen Security</strong> activates OS-level capture protection (<code>FLAG_SECURE</code> on Android, window capture exclusion on Windows/macOS), turning screenshots and screen recordings black and hiding chats in the App Switcher.</li>
           <li><strong>Screenshot Detection Alerts (iOS &amp; Android):</strong> Because Apple iOS does not expose a public API to block OS screenshots app-wide, Ghost Chat detects screenshots in real time and posts an encrypted <em>&ldquo;took a screenshot 📸&rdquo;</em> alert (with push notification) directly inside the conversation.</li>
         </ul>
+        </div>
       </article>
 
       <article class="wiki-card" id="blocking-reporting" data-keywords="block contact report user delete identity purge all data">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-ban"></i></div>
-            <h2>Persistent Blocking, Abuse Reports &amp; 1-Tap Data Purge</h2>
+            <h2 data-i18n="wh_blocking_reporting">Persistent Blocking, Abuse Reports &amp; 1-Tap Data Purge</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="blocking-reporting"><i class="fa-solid fa-link"></i> Link</button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_blocking_reporting">
         <ul>
           <li><strong>Persistent Blocking:</strong> Blocking a contact immediately silences all messages, media, and calls from their Ghost ID—even if you delete the contact or conversation—until you explicitly unblock them in <strong>Settings &gt; Blocked Contacts</strong>.</li>
           <li><strong>In-App Abuse Reporting:</strong> Report abusive users directly from any chat menu (<code>Report &amp; Block User</code>).</li>
           <li><strong>1-Tap Complete Purge:</strong> Use <strong>Settings &gt; Delete Identity &amp; All Data</strong> to permanently destroy your keys, vaults, contacts, media, and linked device tokens in one tap.</li>
         </ul>
+        </div>
       </article>
 
       <!-- CATEGORY 5 -->
-      <div class="category-heading" data-cat="backups-devices"><i class="fa-solid fa-laptop"></i> 5. Backups &amp; Multi-Device</div>
+      <div class="category-heading" data-cat="backups-devices"><i class="fa-solid fa-laptop"></i> <span data-i18n="wiki_cat_5">5. Backups &amp; Multi-Device</span></div>
 
       <article class="wiki-card" id="ghostkey-backup" data-keywords="ghostkey backup export restore import password pbkdf2 chacha20 ml-kem">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-file-shield"></i></div>
-            <h2>Encrypted .ghostkey Offline Backups</h2>
+            <h2 data-i18n="wh_ghostkey_backup">Encrypted .ghostkey Offline Backups</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="ghostkey-backup"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -1053,6 +1082,7 @@
           <span class="p-badge">All Platforms</span>
           <span class="p-badge pq">PBKDF2 + ChaCha20-Poly1305 256-bit</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_ghostkey_backup">
         <p>Since Ghost Chat has no cloud accounts, exporting an encrypted <code>.ghostkey</code> file (<strong>Settings &gt; Export Encrypted Key Backup</strong>) lets you move or recover your identity safely on a new phone.</p>
         <ul>
           <li><strong>What's Inside:</strong> Preserves your <strong>X25519 Ghost ID keypair</strong>, your <strong>Post-Quantum ML-KEM-768 seed</strong>, your nickname, and your contact list.</li>
@@ -1061,13 +1091,14 @@
         <div class="callout tip">
           <strong>Tip:</strong> Store your <code>.ghostkey</code> file offline (e.g. encrypted USB drive or password manager) and always choose a strong passphrase.
         </div>
+        </div>
       </article>
 
       <article class="wiki-card" id="linked-devices" data-keywords="linked devices desktop companion macos windows linux qr pair unlink remote wipe">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-laptop"></i></div>
-            <h2>Multi-Device Desktop Companion Linking</h2>
+            <h2 data-i18n="wh_linked_devices">Multi-Device Desktop Companion Linking</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="linked-devices"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -1076,21 +1107,23 @@
           <span class="p-badge">Windows</span>
           <span class="p-badge">Linux</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_linked_devices">
         <p>Pair Ghost Chat on your computer with your phone in seconds via <strong>Settings &gt; Linked Devices &gt; Link a Device</strong>:</p>
         <ul>
           <li><strong>Zero-Cloud Optical Pairing:</strong> Your desktop displays a 256-bit ephemeral QR code. Scanning it establishes a direct ephemeral X25519 + ChaCha20-Poly1305 handshake to sync your identity, contacts, messages, reactions, and simultaneous call ringing without touching any cloud database.</li>
           <li><strong>Remote Revocation &amp; Wipe:</strong> Tap <strong>Unlink</strong> next to any computer on your phone to send an authenticated cryptographic command that wipes the desktop vault remotely.</li>
         </ul>
+        </div>
       </article>
 
       <!-- CATEGORY 6 -->
-      <div class="category-heading" data-cat="network-advanced"><i class="fa-solid fa-network-wired"></i> 6. Network, Privacy &amp; Advanced</div>
+      <div class="category-heading" data-cat="network-advanced"><i class="fa-solid fa-network-wired"></i> <span data-i18n="wiki_cat_6">6. Network, Privacy &amp; Advanced</span></div>
 
       <article class="wiki-card" id="edge-mailbox" data-keywords="edge mailbox offline delivery apns fcm push locked screen blind sha256">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-inbox"></i></div>
-            <h2>Zero-Knowledge Encrypted Edge Mailbox</h2>
+            <h2 data-i18n="wh_edge_mailbox">Zero-Knowledge Encrypted Edge Mailbox</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="edge-mailbox"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -1099,19 +1132,21 @@
           <span class="p-badge">Android</span>
           <span class="p-badge pq">Blind SHA-256 Queue</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_edge_mailbox">
         <p>When a friend's phone is locked, offline, or suspended in iOS background / Android Deep Doze, Ghost Chat ensures messages, avatar updates, and group invitations still arrive reliably:</p>
         <ul>
           <li>Only the <strong>already-encrypted Sealed-Sender ciphertext</strong> is temporarily queued under a blind one-way <strong>SHA-256 hash</strong> of the recipient's key.</li>
           <li>A log-free wake ping (Apple APNs/PushKit on iOS; Firebase FCM data-only wake on Android) wakes the phone to pull and decrypt locally.</li>
           <li>Deleting a queued item requires a random <strong>128-bit <code>ackSecret</code></strong> hidden inside the E2E-encrypted payload, so third parties cannot tamper with or delete your pending messages.</li>
         </ul>
+        </div>
       </article>
 
       <article class="wiki-card" id="socks5-tor" data-keywords="socks5 tor orbot proxy strict direct p2p turn ip address leak dns">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-mask"></i></div>
-            <h2>SOCKS5 / Tor Routing &amp; Strict Direct P2P Only</h2>
+            <h2 data-i18n="wh_socks5_tor">SOCKS5 / Tor Routing &amp; Strict Direct P2P Only</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="socks5-tor"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -1119,17 +1154,19 @@
           <span class="p-badge">All Platforms</span>
           <span class="p-badge pq">Zero DNS Leak (ATYP 0x03)</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_socks5_tor">
         <ul>
           <li><strong>SOCKS5 / Tor / Orbot Proxy:</strong> Configure a local SOCKS5 proxy (such as Orbot <code>127.0.0.1:9050</code> or Tor Browser <code>127.0.0.1:9150</code>) in <strong>Settings &gt; Privacy</strong>. Ghost Chat tunnels all WebSocket relay traffic and HTTPS requests using remote hostname resolution (<code>ATYP=0x03</code>) so DNS queries never leak to your ISP.</li>
           <li><strong>Strict Direct P2P Only:</strong> Disable WebRTC TURN NAT-traversal relays completely if you require calls to connect strictly peer-to-peer (note: some restrictive corporate or mobile carrier NATs may require TURN to connect).</li>
         </ul>
+        </div>
       </article>
 
       <article class="wiki-card" id="relays-updates" data-keywords="relays.json ed25519 signed update check settings badge store">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-arrows-rotate"></i></div>
-            <h2>Ed25519-Signed Relay Discovery &amp; Update Checker</h2>
+            <h2 data-i18n="wh_relays_updates">Ed25519-Signed Relay Discovery &amp; Update Checker</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="relays-updates"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -1137,33 +1174,37 @@
           <span class="p-badge">All Platforms</span>
           <span class="p-badge pq">Ed25519 Signed</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_relays_updates">
         <p>Ghost Chat fetches a static, read-only <code>relays.json</code> manifest cryptographically signed with an <strong>Ed25519</strong> key (with anti-rollback timestamp verification) to discover healthy decentralized relays and check for new app releases without sending any user identifiers.</p>
         <ul>
           <li>If you have automatic store updates disabled and a newer release is available, a <strong>red indicator dot</strong> appears on the Settings gear icon (<code>⚙️</code>) and an update card appears in Settings.</li>
           <li>Tap <strong>Settings &gt; About &gt; Check for Updates</strong> anytime to verify your version and jump straight to Ghost Chat's official Google Play or App Store listing.</li>
         </ul>
+        </div>
       </article>
 
       <article class="wiki-card" id="background-sync" data-keywords="background sync android fcm non gms huawei grapheneos battery optimization">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-bolt"></i></div>
-            <h2>Android Background Sync (Non-GMS Fallback)</h2>
+            <h2 data-i18n="wh_background_sync">Android Background Sync (Non-GMS Fallback)</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="background-sync"><i class="fa-solid fa-link"></i> Link</button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">Android Only</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_background_sync">
         <p>On standard Android phones with Google Play Services, Ghost Chat uses <strong>Instant Push (FCM + Edge Mailbox)</strong> automatically—zero persistent notification and zero manual setup required.</p>
         <p>The <strong>Settings &gt; Background Sync</strong> option exists specifically for de-Googled privacy devices (such as GrapheneOS, LineageOS without microG, or Huawei devices without GMS) where FCM is unavailable, letting those users enable an optional direct background connection or battery-exemption rule.</p>
+        </div>
       </article>
 
       <article class="wiki-card" id="permissions" data-keywords="permissions camera microphone notifications storage bluetooth just in time">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-sliders"></i></div>
-            <h2>Just-In-Time Device Permissions</h2>
+            <h2 data-i18n="wh_permissions">Just-In-Time Device Permissions</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="permissions"><i class="fa-solid fa-link"></i> Link</button>
         </div>
@@ -1171,6 +1212,7 @@
           <span class="p-badge">Android</span>
           <span class="p-badge">iOS</span>
         </div>
+        <div class="wiki-body" data-i18n-html="wb_permissions">
         <p>Ghost Chat requests only <strong>Notifications</strong> on first launch so incoming messages and calls can alert you. All sensitive hardware permissions are requested strictly <strong>just-in-time</strong> when you tap the feature that needs them:</p>
         <ul>
           <li><strong>Camera:</strong> Requested only when scanning a QR code, taking a photo/video, or turning on video during a call.</li>
@@ -1178,6 +1220,7 @@
           <li><strong>Photos / Files:</strong> Requested only when choosing an avatar, attachment, or <code>.ghostkey</code> backup file.</li>
           <li><strong>Bluetooth:</strong> Used strictly during active calls for headset/earbud audio routing—never for background scanning or location tracking.</li>
         </ul>
+        </div>
       </article>
 
     </div>
