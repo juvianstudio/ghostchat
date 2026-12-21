@@ -261,6 +261,7 @@
     }
 
     updateControlsUI(code);
+    window.__ghostI18nDict = dict || {};
     window.dispatchEvent(
       new CustomEvent('gc:languagechange', { detail: { lang: code, dict: dict || {} } })
     );
