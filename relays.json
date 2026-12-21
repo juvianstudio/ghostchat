@@ -1,7 +1,7 @@
 {
   "version": 1,
   "publicKey": "ce30d3e1f0eb67c85643bbce9fff85c183052885950a65a60df608e2b2a94e16",
-  "payloadJson": "{\"mqttRelays\":[{\"url\":\"wss://broker.emqx.io/mqtt\",\"port\":8084},{\"url\":\"wss://broker.hivemq.com/mqtt\",\"port\":8884},{\"url\":\"wss://test.mosquitto.org\",\"port\":8081}],\"turnApiUrl\":\"https://ghostchat-relay-gate.juvianstudio.workers.dev\",\"updatedAt\":\"2026-12-13T15:38:34.843234Z\",\"latestVersion\":\"1.0.10\"}",
+  "payloadJson": "{\"mqttRelays\":[{\"url\":\"wss://broker.emqx.io/mqtt\",\"port\":8084},{\"url\":\"wss://broker.hivemq.com/mqtt\",\"port\":8884},{\"url\":\"wss://test.mosquitto.org\",\"port\":8081}],\"turnApiUrl\":\"https://ghostchat-relay-gate.juvianstudio.workers.dev\",\"updatedAt\":\"2026-12-21T10:34:29.788442Z\",\"latestVersion\":\"1.0.11\"}",
   "payload": {
     "mqttRelays": [
       {
@@ -18,8 +18,8 @@
       }
     ],
     "turnApiUrl": "https://ghostchat-relay-gate.juvianstudio.workers.dev",
-    "updatedAt": "2026-12-13T15:38:34.843234Z",
-    "latestVersion": "1.0.10"
+    "updatedAt": "2026-12-21T10:34:29.788442Z",
+    "latestVersion": "1.0.11"
   },
-  "signature": "d79f146a4e502b0ce40f3fa61f66f03e4b002917a98d5550bc6af32a91f7e7baae0c641faf4805d129d4ab9dcaccabb070bdc3d7ade08d832236e49cf9eca90b"
+  "signature": "55319db600ef3abd935f7600a2b060ea01ae8ab127d32be3dec54afd59626d0ba7b954ea152a60398aa8b84be787167c02e94a72d2ee1a850f8c0295cf4e4403"
 }
