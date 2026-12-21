@@ -139,11 +139,11 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 1.1rem;
       flex-shrink: 0;
     }
 
-    .nav-link {
+    .nav-right a {
       color: var(--text-muted);
       text-decoration: none;
       font-size: 0.86rem;
@@ -152,29 +152,31 @@
       transition: color 0.2s;
     }
 
-    .nav-link:hover {
+    .nav-right a:hover {
       color: #FFFFFF;
     }
 
-    .btn-discord-nav {
+    .nav-btn-home {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(88, 101, 242, 0.15);
-      border: 1px solid rgba(88, 101, 242, 0.4);
-      color: #FFF;
-      padding: 0.46rem 0.95rem;
+      padding: 0.48rem 1rem;
       border-radius: var(--radius-pill);
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: all 0.2s ease;
+      background: rgba(121, 40, 202, 0.22);
+      border: 1px solid rgba(121, 40, 202, 0.45);
+      color: #FFF !important;
+      font-size: 0.82rem !important;
+      transition: background 0.2s ease;
     }
 
-    .btn-discord-nav:hover {
-      background: var(--discord-color);
-      box-shadow: 0 0 18px rgba(88, 101, 242, 0.55);
+    .nav-btn-home:hover {
+      background: rgba(121, 40, 202, 0.42);
+    }
+
+    @media (max-width: 760px) {
+      .nav-right a:not(.nav-btn-home) {
+        display: none;
+      }
     }
 
     /* MAIN CONTAINER */
@@ -627,12 +629,12 @@
       </a>
 
       <div class="nav-right">
-        <a href="../" class="nav-link" data-i18n="nav_home">Home</a>
-        <a href="../wiki/" class="nav-link nav-hide-sm" data-i18n="nav_wiki">Wiki</a>
-        <div data-lang-switcher="desktop"></div>
-        <a href="https://discord.gg/sCf68qus9z" target="_blank" rel="noopener noreferrer" class="btn-discord-nav nav-hide-sm">
-          <i class="fa-brands fa-discord"></i> Discord
-        </a>
+        <a href="../wiki/" data-i18n="nav_wiki">Wiki</a>
+        <a href="../privacy/" data-i18n="nav_privacy">Privacy</a>
+        <a href="../terms/" data-i18n="nav_terms">Terms</a>
+        <a href="https://discord.gg/sCf68qus9z" target="_blank" rel="noopener noreferrer">Discord</a>
+        <span data-lang-switcher="desktop"></span>
+        <a href="../" class="nav-btn-home"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="nav_home">Home</span></a>
       </div>
     </nav>
   </header>
