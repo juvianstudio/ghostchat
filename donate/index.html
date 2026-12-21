@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070614" />
+  <meta name="color-scheme" content="dark" />
+
+  <title>Donate to Ghost Chat — Support Independent Private Messaging</title>
+  <meta name="description"
+    content="Support Ghost Chat with voluntary centralized (Ko-fi, Skrill, GitHub Sponsors, PayPal) or decentralized anonymous crypto donations (Monero XMR, Bitcoin BTC, Ethereum/USDT/USDC, Solana, Litecoin)." />
+  <meta property="og:title" content="Support Ghost Chat — Donations" />
+  <meta property="og:description"
+    content="100% free, ad-free, independent P2P encrypted messenger. Support relay & TURN infrastructure via Card/PayPal or anonymous Crypto." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://juvianstudio.github.io/ghostchat/donate/" />
+
+  <link rel="icon" href="../assets/logo1.png" type="image/png" />
+  <link rel="apple-touch-icon" href="../assets/logo1.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-dark: #070614;
+      --bg-surface: #0E0C22;
+      --bg-card: rgba(18, 15, 42, 0.72);
+      --accent-violet: #7928CA;
+      --accent-pink: #FF0080;
+      --accent-cyan: #00F0FF;
+      --accent-green: #00FF66;
+      --border-light: rgba(255, 255, 255, 0.08);
+      --text-primary: #F8FAFC;
+      --text-muted: #94A3B8;
+      --discord-color: #5865F2;
+      --radius-pill: 100px;
+      --radius-card: 24px;
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse at 12% 10%, rgba(121, 40, 202, 0.22) 0%, transparent 45%),
+        radial-gradient(ellipse at 88% 28%, rgba(0, 240, 255, 0.14) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 85%, rgba(255, 0, 128, 0.10) 0%, transparent 50%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    /* TOP FLOATING NAV (MATCHES WIKI) */
+    header {
+      position: sticky;
+      top: 1rem;
+      z-index: 120;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 66px;
+      background: rgba(14, 12, 34, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-pill);
+      padding: 0 1.25rem;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .nav-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .nav-brand-text {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      background: linear-gradient(135deg, #FFF 0%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-pill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #F472B6;
+      background: rgba(255, 0, 128, 0.12);
+      border: 1px solid rgba(255, 0, 128, 0.32);
+      border-radius: 999px;
+      padding: 0.15rem 0.55rem;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: #FFFFFF;
+    }
+
+    .btn-discord-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(88, 101, 242, 0.15);
+      border: 1px solid rgba(88, 101, 242, 0.4);
+      color: #FFF;
+      padding: 0.46rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-discord-nav:hover {
+      background: var(--discord-color);
+      box-shadow: 0 0 18px rgba(88, 101, 242, 0.55);
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 3.5rem clamp(1.1rem, 4vw, 2.2rem) 4rem;
+    }
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .donate-intro {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .donate-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .donate-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 1.85rem;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.25s ease;
+    }
+
+    .donate-panel.centralized:hover {
+      border-color: rgba(0, 240, 255, 0.32);
+    }
+
+    .donate-panel.decentralized:hover {
+      border-color: rgba(121, 40, 202, 0.45);
+    }
+
+    .donate-panel-head {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .donate-panel-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .donate-panel.centralized .donate-panel-icon {
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+    }
+
+    .donate-panel.decentralized .donate-panel-icon {
+      background: rgba(121, 40, 202, 0.18);
+      color: #C084FC;
+      border: 1px solid rgba(192, 132, 252, 0.32);
+    }
+
+    .donate-panel-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .donate-panel-sub {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.35rem;
+      line-height: 1.55;
+    }
+
+    .donate-method-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .donate-card {
+      background: rgba(10, 8, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .donate-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+      background: rgba(18, 15, 42, 0.86);
+    }
+
+    .donate-card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .donate-card-info {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      min-width: 0;
+      flex: 1 1 180px;
+    }
+
+    .donate-brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      font-family: var(--font-display);
+    }
+
+    .donate-brand-kofi { background: rgba(255, 94, 91, 0.16); color: #FF5E5B; border: 1px solid rgba(255, 94, 91, 0.35); }
+    .donate-brand-skrill { background: rgba(134, 33, 101, 0.28); color: #E879F9; border: 1px solid rgba(232, 121, 249, 0.35); }
+    .donate-brand-github { background: rgba(236, 72, 153, 0.16); color: #F472B6; border: 1px solid rgba(244, 114, 182, 0.35); }
+    .donate-brand-paypal { background: rgba(0, 156, 222, 0.16); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .donate-brand-xmr { background: rgba(255, 102, 0, 0.16); color: #FF7A1A; border: 1px solid rgba(255, 122, 26, 0.38); }
+    .donate-brand-btc { background: rgba(247, 147, 26, 0.16); color: #F7931A; border: 1px solid rgba(247, 147, 26, 0.35); }
+    .donate-brand-eth { background: rgba(98, 126, 234, 0.18); color: #818CF8; border: 1px solid rgba(129, 140, 248, 0.35); }
+    .donate-brand-sol { background: rgba(20, 241, 149, 0.14); color: #14F195; border: 1px solid rgba(20, 241, 149, 0.32); }
+    .donate-brand-ltc { background: rgba(148, 163, 184, 0.16); color: #CBD5E1; border: 1px solid rgba(203, 213, 225, 0.32); }
+
+    .donate-card-name-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .donate-card-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .donate-mini-pill {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.16rem 0.48rem;
+      border-radius: 999px;
+      background: rgba(0, 255, 102, 0.12);
+      color: var(--accent-green);
+      border: 1px solid rgba(0, 255, 102, 0.3);
+    }
+
+    .donate-mini-pill.privacy {
+      background: rgba(255, 122, 26, 0.15);
+      color: #FFA35C;
+      border-color: rgba(255, 122, 26, 0.35);
+    }
+
+    .donate-card-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 0.15rem;
+    }
+
+    .donate-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.56rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      background: linear-gradient(135deg, rgba(121, 40, 202, 0.35), rgba(0, 240, 255, 0.16));
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+      font-family: var(--font-body);
+    }
+
+    .donate-action-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+    }
+
+    .donate-action-btn.is-soon {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      cursor: default;
+      pointer-events: none;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .donate-action-btn.secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.15);
+      padding: 0.45rem 0.8rem;
+      font-size: 0.78rem;
+    }
+
+    .donate-action-btn.secondary:hover {
+      border-color: rgba(0, 240, 255, 0.45);
+      background: rgba(0, 240, 255, 0.12);
+    }
+
+    .donate-crypto-addr-row {
+      display: none;
+      margin-top: 0.8rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .donate-crypto-addr-row.is-active {
+      display: flex;
+    }
+
+    .donate-addr-code {
+      flex: 1 1 200px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-cyan);
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(0, 240, 255, 0.18);
+      border-radius: 10px;
+      padding: 0.5rem 0.7rem;
+      word-break: break-all;
+      user-select: all;
+      line-height: 1.4;
+    }
+
+    .donate-crypto-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .donate-footer-note {
+      margin-top: 1.75rem;
+      background: rgba(14, 12, 34, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 1rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    .donate-footer-note i {
+      color: var(--accent-cyan);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 2.2rem 1.25rem 2.8rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* QR MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 15, 0.82);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      position: relative;
+      width: min(420px, 94vw);
+      background: #120F2A;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 22px;
+      padding: 2rem 1.65rem;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.85rem;
+      right: 1rem;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.7rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      color: #FFF;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #FFF;
+    }
+
+    .donate-qr-box {
+      background: #FFFFFF;
+      padding: 14px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1rem auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .donate-qr-addr {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-cyan);
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      word-break: break-all;
+      margin-bottom: 1rem;
+      user-select: all;
+    }
+
+    @media (max-width: 960px) {
+      .donate-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-hide-sm {
+        display: none !important;
+      }
+      nav {
+        height: 58px;
+        padding: 0 0.9rem;
+      }
+      .donate-panel {
+        padding: 1.35rem;
+        border-radius: 18px;
+      }
+      .donate-card {
+        padding: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- FLOATING PILL NAV -->
+  <header>
+    <nav>
+      <a href="../" class="nav-brand">
+        <img src="../assets/logo1.png" alt="Ghost Chat" />
+        <span class="nav-brand-text">GHOST CHAT</span>
+        <span class="page-pill-tag" data-i18n="nav_donate">Donate</span>
+      </a>
+
+      <div class="nav-right">
+        <a href="../" class="nav-link" data-i18n="nav_home">Home</a>
+        <a href="../wiki/" class="nav-link nav-hide-sm" data-i18n="nav_wiki">Wiki</a>
+        <div data-lang-switcher="desktop"></div>
+        <a href="https://discord.gg/sCf68qus9z" target="_blank" rel="noopener noreferrer" class="btn-discord-nav nav-hide-sm">
+          <i class="fa-brands fa-discord"></i> Discord
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero-header">
+      <div class="section-tag" data-i18n="donate_tag">// SUPPORT GHOST CHAT</div>
+      <h1 class="section-title" data-i18n="donate_title">Keep Private Communication Free</h1>
+      <p class="donate-intro" data-i18n="donate_subtitle">
+        Ghost Chat is 100% free, ad-free, and built independently with zero venture capital or data harvesting.
+        Voluntary donations directly fund decentralized relay &amp; TURN infrastructure and ongoing security development.
+      </p>
+    </div>
+
+    <div class="donate-columns">
+      <!-- CENTRALIZED PANEL -->
+      <div class="donate-panel centralized">
+        <div class="donate-panel-head">
+          <div class="donate-panel-icon"><i class="fa-solid fa-credit-card"></i></div>
+          <div>
+            <h2 class="donate-panel-title" data-i18n="donate_centralized_title">Centralized Donations</h2>
+          </div>
+        </div>
+        <p class="donate-panel-sub" data-i18n="donate_centralized_sub">
+          Fast &amp; convenient support via Card, Apple Pay, Google Pay, or digital wallets.
+        </p>
+
+        <div class="donate-method-list">
+          <!-- Ko-fi -->
+          <div class="donate-card" data-donate-type="centralized" data-donate-key="kofi">
+            <div class="donate-card-row">
+              <div class="donate-card-info">
+                <div class="donate-brand-badge donate-brand-kofi"><i class="fa-solid fa-mug-hot"></i></div>
+                <div>
+                  <div class="donate-card-name-row">
+                    <span class="donate-card-name">Ko-fi</span>
+                    <span class="donate-mini-pill" data-i18n="donate_badge_zero_fee">0% Platform Fee</span>
+                  </div>
+                  <div class="donate-card-desc" data-i18n="donate_kofi_desc">Card, Apple Pay, Google Pay &amp; PayPal</div>
+                </div>
+              </div>
+              <a href="#" class="donate-action-btn is-soon" data-donate-action>
+                <i class="fa-solid fa-clock"></i> <span data-i18n="donate_coming_soon">Coming Soon</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Skrill -->
+          <div class="donate-card" data-donate-type="centralized" data-donate-key="skrill">
+            <div class="donate-card-row">
+              <div class="donate-card-info">
+                <div class="donate-brand-badge donate-brand-skrill"><i class="fa-solid fa-wallet"></i></div>
+                <div>
+                  <div class="donate-card-name-row">
+                    <span class="donate-card-name">Skrill</span>
+                  </div>
+                  <div class="donate-card-desc" data-i18n="donate_skrill_desc">Global digital wallet &amp; instant transfers</div>
+                </div>
+              </div>
+              <a href="#" class="donate-action-btn is-soon" data-donate-action>
+                <i class="fa-solid fa-clock"></i> <span data-i18n="donate_coming_soon">Coming Soon</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- GitHub Sponsors -->
+          <div class="donate-card" data-donate-type="centralized" data-donate-key="githubSponsors">
+            <div class="donate-card-row">
+              <div class="donate-card-info">
+                <div class="donate-brand-badge donate-brand-github"><i class="fa-brands fa-github"></i></div>
+                <div>
+                  <div class="donate-card-name-row">
+                    <span class="donate-card-name">GitHub Sponsors</span>
+                    <span class="donate-mini-pill" data-i18n="donate_badge_zero_fee">0% Platform Fee</span>
+                  </div>
+                  <div class="donate-card-desc" data-i18n="donate_github_desc">Direct one-time or monthly developer backing</div>
+                </div>
+              </div>
+              <a href="#" class="donate-action-btn is-soon" data-donate-action>
+                <i class="fa-solid fa-clock"></i> <span data-i18n="donate_coming_soon">Coming Soon</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- PayPal.me -->
+          <div class="donate-card" data-donate-type="centralized" data-donate-key="paypal">
+            <div class="donate-card-row">
+              <div class="donate-card-info">
+                <div class="donate-brand-badge donate-brand-paypal"><i class="fa-brands fa-paypal"></i></div>
+                <div>
+                  <div class="donate-card-name-row">
+                    <span class="donate-card-name">PayPal.me</span>
+                  </div>
+                  <div class="donate-card-desc" data-i18n="donate_paypal_desc">Instant worldwide PayPal &amp; card checkout</div>
+                </div>
+              </div>
+              <a href="#" class="donate-action-btn is-soon" data-donate-action>
+                <i class="fa-solid fa-clock"></i> <span data-i18n="donate_coming_soon">Coming Soon</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DECENTRALIZED / ANONYMOUS CRYPTO PANEL -->
+      <div class="donate-panel decentralized">
+        <div class="donate-panel-head">
+          <div class="donate-panel-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <h2 class="donate-panel-title" data-i18n="donate_decentralized_title">Decentralized &amp; Anonymous (Crypto)</h2>
+          </div>
+        </div>
+        <p class="donate-panel-sub" data-i18n="donate_decentralized_sub">
+          Zero intermediaries, no accounts required. Ideal for maximum financial privacy.
+        </p>
+
+        <div class="donate-method-list">
+          <!-- Monero (XMR) -->
+          <div class="donate-card" data-donate-type="crypto" data-donate-key="xmr" data-coin-label="Monero (XMR)">
+            <div class="donate-card-row">
+              <div class="donate-card-info">
+                <div class="donate-brand-badge donate-brand-xmr">XMR</div>
+                <div>
+                  <div class="donate-card-name-row">
+                    <span class="donate-card-name">Monero (XMR)</span>
+                    <span class="donate-mini-pill privacy" data-i18n="donate_badge_private">Most Private</span>
+                  </div>
+                  <div class="donate-card-desc" data-i18n="donate_xmr_desc">100% untraceable, confidential transactions</div>
+                </div>
+              </div>
+              <span class="donate-action-btn is-soon" data-donate-soon>
+                <i class="fa-solid fa-clock"></i> <span data-i18n="donate_coming_soon">Coming Soon</span>
+              </span>
+            </div>
+            <div class="donate-crypto-addr-row" data-donate-addr-row>
+              <code class="donate-addr-code" data-donate-addr></code>
+              <div class="donate-crypto-actions">
+                <button type="button" class="donate-action-btn secondary" data-donate-copy>
+                  <i class="fa-regular fa-copy"></i> <span data-i18n="donate_copy">Copy</span>
+                </button>
+                <button type="button" class="donate-action-btn secondary" data-donate-qr>
+                  <i class="fa-solid fa-qrcode"></i> <span data-i18n="donate_qr">QR</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bitcoin (BTC) -->
+          <div class="donate-card" data-donate-type="crypto" data-donate-key="btc" data-coin-label="Bitcoin (BTC)">
+            <div class="donate-card-row">
+              <div class="donate-card-info">
+                <div class="donate-brand-badge donate-brand-btc"><i class="fa-brands fa-bitcoin"></i></div>
+                <div>
+                  <div class="donate-card-name-row">
+                    <span class="donate-card-name">Bitcoin (BTC)</span>
+                  </div>
+                  <div class="donate-card-desc" data-i18n="donate_btc_desc">Native SegWit (bc1) decentralized network</div>
+                </div>
+              </div>
+              <span class="donate-action-btn is-soon" data-donate-soon>
+                <i class="fa-solid fa-clock"></i> <span data-i18n="donate_coming_soon">Coming Soon</span>
+              </span>
+            </div>
+            <div class="donate-crypto-addr-row" data-donate-addr-row>
+              <code class="donate-addr-code" data-donate-addr></code>
+              <div class="donate-crypto-actions">
+                <button type="button" class="donate-action-btn secondary" data-donate-copy>
+                  <i class="fa-regular fa-copy"></i> <span data-i18n="donate_copy">Copy</span>
+                </button>
+                <button type="button" class="donate-action-btn secondary" data-donate-qr>
+                  <i class="fa-solid fa-qrcode"></i> <span data-i18n="donate_qr">QR</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ethereum / USDT / USDC -->
+          <div class="donate-card" data-donate-type="crypto" data-donate-key="eth" data-coin-label="Ethereum / USDT / USDC">
+            <div class="donate-card-row">
+              <div class="donate-card-info">
+                <div class="donate-brand-badge donate-brand-eth"><i class="fa-brands fa-ethereum"></i></div>
+                <div>
+                  <div class="donate-card-name-row">
+                    <span class="donate-card-name">Ethereum / USDT / USDC</span>
+                  </div>
+                  <div class="donate-card-desc" data-i18n="donate_eth_desc">ETH &amp; stablecoins (ERC-20 / Base / Arbitrum)</div>
+                </div>
+              </div>
+              <span class="donate-action-btn is-soon" data-donate-soon>
+                <i class="fa-solid fa-clock"></i> <span data-i18n="donate_coming_soon">Coming Soon</span>
+              </span>
+            </div>
+            <div class="donate-crypto-addr-row" data-donate-addr-row>
+              <code class="donate-addr-code" data-donate-addr></code>
+              <div class="donate-crypto-actions">
+                <button type="button" class="donate-action-btn secondary" data-donate-copy>
+                  <i class="fa-regular fa-copy"></i> <span data-i18n="donate_copy">Copy</span>
+                </button>
+                <button type="button" class="donate-action-btn secondary" data-donate-qr>
+                  <i class="fa-solid fa-qrcode"></i> <span data-i18n="donate_qr">QR</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Solana (SOL) -->
+          <div class="donate-card" data-donate-type="crypto" data-donate-key="sol" data-coin-label="Solana (SOL)">
+            <div class="donate-card-row">
+              <div class="donate-card-info">
+                <div class="donate-brand-badge donate-brand-sol">SOL</div>
+                <div>
+                  <div class="donate-card-name-row">
+                    <span class="donate-card-name">Solana (SOL)</span>
+                  </div>
+                  <div class="donate-card-desc" data-i18n="donate_sol_desc">Sub-cent fees &amp; instant settlement</div>
+                </div>
+              </div>
+              <span class="donate-action-btn is-soon" data-donate-soon>
+                <i class="fa-solid fa-clock"></i> <span data-i18n="donate_coming_soon">Coming Soon</span>
+              </span>
+            </div>
+            <div class="donate-crypto-addr-row" data-donate-addr-row>
+              <code class="donate-addr-code" data-donate-addr></code>
+              <div class="donate-crypto-actions">
+                <button type="button" class="donate-action-btn secondary" data-donate-copy>
+                  <i class="fa-regular fa-copy"></i> <span data-i18n="donate_copy">Copy</span>
+                </button>
+                <button type="button" class="donate-action-btn secondary" data-donate-qr>
+                  <i class="fa-solid fa-qrcode"></i> <span data-i18n="donate_qr">QR</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Litecoin (LTC) -->
+          <div class="donate-card" data-donate-type="crypto" data-donate-key="ltc" data-coin-label="Litecoin (LTC)">
+            <div class="donate-card-row">
+              <div class="donate-card-info">
+                <div class="donate-brand-badge donate-brand-ltc">LTC</div>
+                <div>
+                  <div class="donate-card-name-row">
+                    <span class="donate-card-name">Litecoin (LTC)</span>
+                  </div>
+                  <div class="donate-card-desc" data-i18n="donate_ltc_desc">Fast &amp; low-fee peer-to-peer digital cash</div>
+                </div>
+              </div>
+              <span class="donate-action-btn is-soon" data-donate-soon>
+                <i class="fa-solid fa-clock"></i> <span data-i18n="donate_coming_soon">Coming Soon</span>
+              </span>
+            </div>
+            <div class="donate-crypto-addr-row" data-donate-addr-row>
+              <code class="donate-addr-code" data-donate-addr></code>
+              <div class="donate-crypto-actions">
+                <button type="button" class="donate-action-btn secondary" data-donate-copy>
+                  <i class="fa-regular fa-copy"></i> <span data-i18n="donate_copy">Copy</span>
+                </button>
+                <button type="button" class="donate-action-btn secondary" data-donate-qr>
+                  <i class="fa-solid fa-qrcode"></i> <span data-i18n="donate_qr">QR</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="donate-footer-note">
+      <i class="fa-solid fa-heart"></i>
+      <span data-i18n="donate_disclaimer">
+        All donations are 100% voluntary and never required to use Ghost Chat. Mobile users can also support directly in-app via the Tip Jar.
+      </span>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="../" data-i18n="nav_home">Home</a>
+      <a href="../wiki/" data-i18n="nav_wiki_docs">Wiki &amp; Docs</a>
+      <a href="../#privacy" data-i18n="nav_privacy">Privacy Policy</a>
+      <a href="../#terms" data-i18n="nav_terms">Terms of Service</a>
+      <a href="https://discord.gg/sCf68qus9z" target="_blank" rel="noopener noreferrer" data-i18n="footer_discord">Discord Community</a>
+    </div>
+    <p data-i18n="footer_copy_wiki">&copy; 2026 Ghost Chat. Published by Juvian Studio. Zero cookies, zero trackers.</p>
+  </footer>
+
+  <!-- CRYPTO QR CODE MODAL -->
+  <div id="donateQrModal" class="modal-overlay" onclick="closeDonateQr(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeDonateQr()">&times;</button>
+      <h3 id="donateQrTitle" class="modal-title" style="margin-bottom:0.25rem;">Crypto Wallet</h3>
+      <div class="donate-qr-box">
+        <div id="donateQrCanvas"></div>
+      </div>
+      <div id="donateQrAddr" class="donate-qr-addr"></div>
+      <button type="button" id="donateQrCopyBtn" class="donate-action-btn" style="width:100%; justify-content:center;">
+        <i class="fa-regular fa-copy"></i> <span data-i18n="donate_copy">Copy</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="../donate-config.js"></script>
+  <script>
+    function copyTextWithFeedback(text, btnEl) {
+      if (!text) return;
+      const done = () => {
+        if (!btnEl) return;
+        const origHtml = btnEl.innerHTML;
+        const copiedLabel = (window.__ghostI18nDict && window.__ghostI18nDict.donate_copied) || 'Copied!';
+        btnEl.innerHTML = '<i class="fa-solid fa-check"></i> <span>' + copiedLabel + '</span>';
+        setTimeout(() => { btnEl.innerHTML = origHtml; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
+          fallbackCopy(text);
+          done();
+        });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function openDonateQr(label, address) {
+      const modal = document.getElementById('donateQrModal');
+      const titleEl = document.getElementById('donateQrTitle');
+      const addrEl = document.getElementById('donateQrAddr');
+      const qrBox = document.getElementById('donateQrCanvas');
+      const copyBtn = document.getElementById('donateQrCopyBtn');
+      if (!modal || !qrBox) return;
+
+      titleEl.textContent = label;
+      addrEl.textContent = address;
+      qrBox.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrBox, {
+          text: address,
+          width: 210,
+          height: 210,
+          colorDark: '#070614',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+      copyBtn.onclick = () => copyTextWithFeedback(address, copyBtn);
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDonateQr(event) {
+      if (event && event.target && event.target !== event.currentTarget) return;
+      const modal = document.getElementById('donateQrModal');
+      if (modal) modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDonateQr();
+    });
+
+    function initDonations() {
+      const cfg = window.GHOST_DONATE_CONFIG || { centralized: {}, crypto: {} };
+
+      document.querySelectorAll('[data-donate-type="centralized"]').forEach((card) => {
+        const key = card.getAttribute('data-donate-key');
+        const val = (cfg.centralized && cfg.centralized[key] || '').trim();
+        const btn = card.querySelector('[data-donate-action]');
+        if (!btn || !val) return;
+
+        btn.classList.remove('is-soon');
+        if (/^https?:\/\//i.test(val)) {
+          btn.setAttribute('href', val);
+          btn.setAttribute('target', '_blank');
+          btn.setAttribute('rel', 'noopener noreferrer');
+          btn.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="donate_btn">Donate</span>';
+        } else {
+          btn.setAttribute('href', '#');
+          btn.innerHTML = '<i class="fa-regular fa-copy"></i> <span data-i18n="donate_copy">Copy</span>';
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            copyTextWithFeedback(val, btn);
+          });
+        }
+      });
+
+      document.querySelectorAll('[data-donate-type="crypto"]').forEach((card) => {
+        const key = card.getAttribute('data-donate-key');
+        const label = card.getAttribute('data-coin-label') || key.toUpperCase();
+        const addr = (cfg.crypto && cfg.crypto[key] || '').trim();
+        const soonBadge = card.querySelector('[data-donate-soon]');
+        const addrRow = card.querySelector('[data-donate-addr-row]');
+        const addrEl = card.querySelector('[data-donate-addr]');
+        const copyBtn = card.querySelector('[data-donate-copy]');
+        const qrBtn = card.querySelector('[data-donate-qr]');
+        if (!addr || !addrRow || !addrEl) return;
+
+        if (soonBadge) soonBadge.style.display = 'none';
+        addrEl.textContent = addr;
+        addrRow.classList.add('is-active');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => copyTextWithFeedback(addr, copyBtn));
+        }
+        if (qrBtn) {
+          qrBtn.addEventListener('click', () => openDonateQr(label, addr));
+        }
+      });
+    }
+
+    initDonations();
+  </script>
+  <script src="../i18n/i18n.js"></script>
+</body>
+
+</html>
