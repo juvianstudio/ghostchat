@@ -160,6 +160,33 @@
       color: #FFF;
     }
 
+    .nav-donate-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      color: #F1F5F9 !important;
+      font-weight: 600 !important;
+      transition: color 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    .nav-donate-link i {
+      color: #FB7185;
+      font-size: 0.78rem;
+      filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.45));
+      transition: transform 0.25s ease, color 0.25s ease, filter 0.25s ease;
+    }
+
+    .nav-donate-link:hover {
+      color: #FDA4AF !important;
+      text-shadow: 0 0 12px rgba(251, 113, 133, 0.35);
+    }
+
+    .nav-donate-link:hover i {
+      color: #FF0080;
+      transform: scale(1.18);
+      filter: drop-shadow(0 0 10px rgba(255, 0, 128, 0.65));
+    }
+
     /* DROPDOWN MENU STYLING */
     .nav-dropdown-wrapper {
       position: relative;
@@ -1579,7 +1606,7 @@
       <ul class="nav-links">
         <li><a href="#features" data-i18n="nav_features">Features</a></li>
         <li><a href="#screenshots" data-i18n="nav_screenshots">Screenshots</a></li>
-        <li><a href="donate/" data-i18n="nav_donate">Donate</a></li>
+        <li><a href="donate/" class="nav-donate-link"><i class="fa-solid fa-heart"></i> <span data-i18n="nav_donate">Donate</span></a></li>
         <li><a href="wiki/" data-i18n="nav_wiki">Wiki</a></li>
         <li class="nav-dropdown-wrapper">
           <a href="#compliance" class="nav-dropdown-trigger" onclick="switchTab(event, 'privacy')">

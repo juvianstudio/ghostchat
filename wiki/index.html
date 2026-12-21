@@ -154,6 +154,33 @@
       color: #FFF;
     }
 
+    .nav-donate-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      color: #F1F5F9 !important;
+      font-weight: 600 !important;
+      transition: color 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    .nav-donate-link i {
+      color: #FB7185;
+      font-size: 0.78rem;
+      filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.45));
+      transition: transform 0.25s ease, color 0.25s ease, filter 0.25s ease;
+    }
+
+    .nav-donate-link:hover {
+      color: #FDA4AF !important;
+      text-shadow: 0 0 12px rgba(251, 113, 133, 0.35);
+    }
+
+    .nav-donate-link:hover i {
+      color: #FF0080;
+      transform: scale(1.18);
+      filter: drop-shadow(0 0 10px rgba(255, 0, 128, 0.65));
+    }
+
     .nav-btn-home {
       display: inline-flex;
       align-items: center;
@@ -639,7 +666,7 @@
         <span class="wiki-pill-tag">WIKI</span>
       </a>
       <div class="nav-right">
-        <a href="../donate/" data-i18n="nav_donate">Donate</a>
+        <a href="../donate/" class="nav-donate-link"><i class="fa-solid fa-heart"></i> <span data-i18n="nav_donate">Donate</span></a>
         <a href="../privacy/" data-i18n="nav_privacy">Privacy</a>
         <a href="../terms/" data-i18n="nav_terms">Terms</a>
         <a href="../delete-data/" data-i18n="nav_delete_data">Data Deletion</a>
