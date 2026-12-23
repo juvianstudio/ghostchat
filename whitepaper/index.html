@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070614" />
+  <meta name="color-scheme" content="dark" />
+
+  <title>Ghost Chat Cryptographic Security Whitepaper — v5 Post-Quantum Ratchet &amp; Decentralized Architecture</title>
+  <meta name="description"
+    content="Technical cryptographic specification of Ghost Chat: v5 Post-Quantum Ephemeral Subkey Ratchet (X25519 + NIST FIPS 203 ML-KEM-768), Sealed Sender, Uniform Bucket Padding, Multi-Node Blind Dead-Drop Mailbox, and Physical Coercion Defense." />
+  <meta property="og:title" content="Ghost Chat Cryptographic Security Whitepaper" />
+  <meta property="og:description"
+    content="Verifiable wire specification for Ghost Chat's serverless Post-Quantum E2EE protocol (X25519 + ML-KEM-768 + ChaCha20-Poly1305)." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://juvianstudio.github.io/ghostchat/whitepaper/" />
+
+  <link rel="icon" href="../assets/logo1.png" type="image/png" />
+  <link rel="apple-touch-icon" href="../assets/logo1.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-dark: #070614;
+      --bg-surface: #0E0C22;
+      --bg-card: rgba(18, 15, 42, 0.76);
+      --accent-violet: #7928CA;
+      --accent-pink: #FF0080;
+      --accent-cyan: #00F0FF;
+      --accent-green: #00FF66;
+      --border-light: rgba(255, 255, 255, 0.08);
+      --text-primary: #F8FAFC;
+      --text-muted: #94A3B8;
+      --radius-pill: 100px;
+      --radius-card: 22px;
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+    }
+
+    body {
+      background: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse at 12% 10%, rgba(121, 40, 202, 0.22) 0%, transparent 45%),
+        radial-gradient(ellipse at 88% 28%, rgba(0, 240, 255, 0.14) 0%, transparent 48%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.72;
+    }
+
+    header {
+      position: sticky;
+      top: 1rem;
+      z-index: 120;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 64px;
+      background: rgba(14, 12, 34, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-pill);
+      padding: 0 1.25rem;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+    }
+
+    .nav-brand-text {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, #FFF 0%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-pill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      border-radius: 999px;
+      padding: 0.15rem 0.55rem;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .nav-right a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-right a:hover { color: #FFF; }
+
+    .nav-btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.46rem 1rem;
+      border-radius: var(--radius-pill);
+      background: rgba(121, 40, 202, 0.24);
+      border: 1px solid rgba(121, 40, 202, 0.5);
+      color: #FFF !important;
+      font-size: 0.82rem !important;
+    }
+
+    @media (max-width: 720px) {
+      .nav-right a:not(.nav-btn-home) { display: none; }
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3.2rem clamp(1.1rem, 4vw, 2.2rem) 4rem;
+    }
+
+    .wp-header {
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 2rem;
+    }
+
+    .wp-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-cyan);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.16;
+      margin-bottom: 0.9rem;
+    }
+
+    .wp-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .wp-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-light);
+      color: #CBD5E1;
+    }
+
+    .wp-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 1.75rem 1.85rem;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(16px);
+    }
+
+    .wp-section h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .wp-section h2 span.num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      padding: 0.12rem 0.5rem;
+      border-radius: 8px;
+    }
+
+    .wp-section p {
+      color: #CBD5E1;
+      font-size: 0.95rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .wp-section ul {
+      margin: 0.5rem 0 0.85rem 1.25rem;
+      color: #CBD5E1;
+      font-size: 0.93rem;
+    }
+
+    .wp-section li { margin-bottom: 0.45rem; }
+
+    pre {
+      background: rgba(4, 3, 12, 0.82);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #E2E8F0;
+      line-height: 1.55;
+      margin: 0.85rem 0;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.83em;
+      color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.08);
+      padding: 0.12rem 0.36rem;
+      border-radius: 6px;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 2.2rem 1.25rem 2.8rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { color: var(--accent-cyan); }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="../" class="nav-brand">
+        <img src="../assets/logo1.png" alt="Ghost Chat" />
+        <span class="nav-brand-text">GHOST CHAT</span>
+        <span class="page-pill-tag">WHITEPAPER</span>
+      </a>
+      <div class="nav-right">
+        <a href="../wiki/">Wiki</a>
+        <a href="../donate/">Donate</a>
+        <a href="https://discord.gg/sCf68qus9z" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="../" class="nav-btn-home"><i class="fa-solid fa-arrow-left"></i> Home</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="wp-header">
+      <div class="wp-tag">// TECHNICAL CRYPTOGRAPHIC SPECIFICATION • PROTOCOL v5</div>
+      <h1>Ghost Chat Security Architecture &amp; Wire Protocol</h1>
+      <p style="color: var(--text-muted); font-size: 1rem;">
+        A zero-account, decentralized peer-to-peer messaging and voice/video calling protocol combining classical
+        <strong>X25519</strong> and post-quantum <strong>NIST FIPS 203 ML-KEM-768</strong> continuous ephemeral subkey
+        ratcheting, Sealed-Sender metadata protection, multi-node blind Dead-Drop queues, and physical coercion defense.
+      </p>
+      <div class="wp-meta">
+        <span class="wp-badge">Protocol: v5 PQ-Ratchet</span>
+        <span class="wp-badge">KEM: NIST FIPS 203 ML-KEM-768</span>
+        <span class="wp-badge">AEAD: ChaCha20-Poly1305 (RFC 8439)</span>
+        <span class="wp-badge">KDF: HKDF-SHA256 (RFC 5869)</span>
+        <span class="wp-badge">App Release: v1.0.13+</span>
+      </div>
+    </div>
+
+    <section class="wp-section">
+      <h2><span class="num">01</span> Threat Model &amp; Zero-Account Identity</h2>
+      <p>
+        Unlike centralized encrypted messengers that bind cryptographic keys to a real-world SIM phone number or central
+        PreKey directory, Ghost Chat operates with <strong>zero user accounts, zero phone numbers, and zero central user
+        databases</strong>.
+      </p>
+      <ul>
+        <li><strong>Classical Identity Key:</strong> 32-byte Curve25519 (<code>X25519</code>) keypair generated strictly on-device; the 64-character hexadecimal public key serves as the user's Ghost ID.</li>
+        <li><strong>Post-Quantum Identity Key:</strong> Quantum-independent 64-byte seed (<code>d || z</code>) deriving a 1,184-byte <code>ML-KEM-768</code> encapsulation key and 2,400-byte decapsulation key per NIST FIPS 203.</li>
+        <li><strong>Hardware-Backed Local Vault:</strong> Identity seeds, PIN hashes, and the 256-bit local Hive database encryption key are sealed inside Android Keystore / iOS Keychain (<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>).</li>
+      </ul>
+    </section>
+
+    <section class="wp-section">
+      <h2><span class="num">02</span> Continuous Post-Quantum Ephemeral Subkey Ratchet (<code>v5:</code>)</h2>
+      <p>
+        To defend against both <em>Harvest-Now, Decrypt-Later (HNDL)</em> quantum adversaries and future physical
+        compromise of a device's static identity keys, Ghost Chat v1.0.13 introduces <strong><code>v5:</code> Continuous
+        Post-Quantum Ephemeral Subkey Ratcheting</strong> while remaining 100% backward-compatible with <code>v4:</code>
+        and <code>v3:</code> peers.
+      </p>
+      <ul>
+        <li>Each peer maintains a bounded ring buffer (<code>N = 8</code> epochs) of rotating ephemeral subkey pairs: an ephemeral <code>X25519</code> keypair <code>(rkPriv, rkPub)</code> and a fresh quantum-independent <code>ML-KEM-768</code> keypair <code>(rkPqSk, rkPqPub)</code> identified by a 64-bit random epoch tag <code>rkId</code> (16 hex chars).</li>
+        <li>Epochs rotate automatically every <strong>25 outgoing content messages</strong> or <strong>12 hours</strong>. Evicted epoch secret keys are overwritten with zeros in memory and permanently purged from storage.</li>
+        <li>Because decryption is indexed by <code>rkId</code> rather than a fragile sequential counter, out-of-order packets, 72-hour offline Dead-Drop messages, Android background isolates, linked multi-device companions, and the native iOS Swift <code>UNNotificationServiceExtension</code> all decrypt deterministically with zero counter desynchronization.</li>
+      </ul>
+      <pre><code>// Wire Format: "v5:&lt;16-hex-rkId&gt;:&lt;base64(ephPub32 || kemCt1088 || nonce12 || ct || tag16)&gt;"
+dhEphStatic  = X25519(msgEphPriv, recipientStaticPub)     // 32 B per-message ephemeral ECDH
+dhEphRatchet = X25519(msgEphPriv, recipientRkPub)         // 32 B rotating X25519 subkey ratchet
+dhStatic     = X25519(senderStaticPriv, recipientStaticPub) // 32 B mutual auth &amp; KCI resistance
+(kemCt, kemSs) = ML-KEM-768.Encaps(recipientRkPqPub)      // 1088 B ct, 32 B rotating PQ secret
+
+aad    = ASCII("v5:" || rkId || ":") || ephPub32 || kemCt1088
+salt   = SHA-256(aad)
+ikm    = dhEphStatic || dhEphRatchet || dhStatic || kemSs // 128 bytes combined entropy
+msgKey = HKDF-SHA256(ikm, salt, info = "ghostchat-v5-pqratchet-x25519-mlkem768-chacha20poly1305", L = 32)
+box    = ChaCha20-Poly1305.Seal(key = msgKey, nonce = random12, plaintext = PadToBucket(utf8), aad = aad)</code></pre>
+      <p>
+        <strong>Forward Secrecy Guarantee:</strong> Once epoch <code>rkId</code> rotates out of the recipient's 8-epoch
+        window, extracting the recipient's permanent <code>X25519</code> and permanent <code>ML-KEM-768</code> private
+        keys yields zero capability to recover either <code>dhEphRatchet</code> or <code>kemSs</code>.
+      </p>
+    </section>
+
+    <section class="wp-section">
+      <h2><span class="num">03</span> Sealed Sender &amp; Uniform Traffic-Analysis Padding</h2>
+      <p>
+        Every 1-on-1 packet traversing public MQTT brokers or Dead-Drop nodes is wrapped in an outer anonymous
+        <strong>Sealed Sender</strong> envelope (<code>{"v":3,"sealed":"..."}</code>) encrypted to the recipient's
+        public key using a second independent ephemeral <code>X25519</code> keypair:
+      </p>
+      <pre><code>sealDh  = X25519(sealEphPriv, recipientStaticPub)
+sealKey = HKDF-SHA256(sealDh, salt = sealEphPub32, info = "ghostchat-sealed-sender-v1", L = 32)
+sealed  = sealEphPub32 || nonce12 || ChaCha20-Poly1305.Seal(sealKey, innerJson, aad = sealEphPub32)</code></pre>
+      <p>
+        Both inner payloads (4-byte big-endian length header + zero fill) and outer JSON envelopes are padded to uniform
+        power-of-two size buckets (<code>512 B</code>, <code>1 KB</code>, <code>2 KB</code>, <code>4 KB</code>,
+        <code>8 KB</code>, <code>16 KB</code>, <code>32 KB</code>) so relays and ISPs cannot infer message length or
+        identify the sender.
+      </p>
+    </section>
+
+    <section class="wp-section">
+      <h2><span class="num">04</span> Multi-Node Decentralized Blind Dead-Drop Mailbox</h2>
+      <p>
+        To deliver messages reliably when both sender and recipient are offline at different times without introducing a
+        central account server, Ghost Chat replicates Sealed-Sender envelopes across up to <strong>4 independent
+        Dead-Drop nodes</strong> (federated manifest nodes + user-configured self-hosted HTTPS nodes):
+      </p>
+      <ul>
+        <li><strong>Blind Indexing:</strong> Envelopes are stored under <code>mailboxId = SHA-256("gc-mbx-v1:" || recipientPubHex)</code> (72-hour TTL). Nodes never see raw Ghost IDs or sender identities.</li>
+        <li><strong>Preimage-Authenticated Deletion:</strong> Each encrypted payload carries a random 128-bit <code>mbxAck</code> secret inside the E2EE layer, while the Dead-Drop node stores only <code>ackHash = SHA-256("gc-ack-v1:" || mbxAck)</code>. Only the true recipient who decrypts the envelope can compute and submit <code>mbxAck</code> to purge replicas across all nodes.</li>
+        <li><strong>SSRF &amp; Downgrade Hardening:</strong> Custom Dead-Drop and TURN endpoints strictly enforce TLS (<code>https://</code> / <code>turns:</code>) and block RFC 1918, loopback, link-local, CGNAT, and IPv6 ULA ranges.</li>
+      </ul>
+    </section>
+
+    <section class="wp-section">
+      <h2><span class="num">05</span> Call IP Privacy, View-Once Ephemerality &amp; Coercion Defense</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Cryptographic / Systems Mechanism</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Always Relay Calls (Hide IP)</strong></td>
+            <td>Forces WebRTC <code>iceTransportPolicy: "relay"</code> and strips STUN host/srflx gathering so peers never learn your local or public IP address.</td>
+          </tr>
+          <tr>
+            <td><strong>60-Digit Dual-Key Safety Numbers</strong></td>
+            <td>1,024-round iterated <code>SHA-256</code> domain-separated fingerprint binding both peers' sorted <code>X25519</code> and <code>ML-KEM-768</code> public keys (<code>ghostchat-safety-number-v2-pq</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>1&times; View-Once Media &amp; Voice</strong></td>
+            <td>Crash-safe disk sentinel (<code>ghost_viewonce_open_*</code>) + native <code>FLAG_SECURE</code> / iOS secure canvas layer; media and voice files self-destruct immediately on close, pause, or playback completion.</td>
+          </tr>
+          <tr>
+            <td><strong>Duress PIN &amp; App Switcher Shield</strong></td>
+            <td>Entering the secondary Duress PIN wipes real conversations, ratchets, and iOS NSE Keychain state while entering plausible Camouflage Mode; lifecycle transitions engage a 24px Gaussian blur shield before OS snapshots.</td>
+          </tr>
+          <tr>
+            <td><strong>Signed Relay Directory</strong></td>
+            <td><code>relays.json</code> is verified against pinned <code>Ed25519</code> public key <code>ce30d3e1f0eb67c85643bbce9fff85c183052885950a65a60df608e2b2a94e16</code> with monotonic rollback protection.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="../">Home</a>
+      <a href="../wiki/">Wiki &amp; Docs</a>
+      <a href="../donate/">Donate</a>
+      <a href="../#privacy">Privacy Policy</a>
+      <a href="../#terms">Terms of Service</a>
+      <a href="https://discord.gg/sCf68qus9z" target="_blank" rel="noopener noreferrer">Discord Community</a>
+    </div>
+    <p>&copy; 2026 Ghost Chat. Published by Juvian Studio. Zero cookies, zero trackers.</p>
+  </footer>
+</body>
+
+</html>
