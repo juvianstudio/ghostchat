@@ -949,7 +949,15 @@
       document.body.removeChild(ta);
     }
 
-    function openDonateQr(label, address) {
+    const CRYPTO_URI_PREFIX = {
+      xmr: 'monero:',
+      btc: 'bitcoin:',
+      eth: 'ethereum:',
+      sol: 'solana:',
+      ltc: 'litecoin:'
+    };
+
+    function openDonateQr(label, address, coinKey) {
       const modal = document.getElementById('donateQrModal');
       const titleEl = document.getElementById('donateQrTitle');
       const addrEl = document.getElementById('donateQrAddr');
@@ -957,12 +965,15 @@
       const copyBtn = document.getElementById('donateQrCopyBtn');
       if (!modal || !qrBox) return;
 
+      const prefix = CRYPTO_URI_PREFIX[coinKey] || '';
+      const qrPayload = prefix ? (prefix + address) : address;
+
       titleEl.textContent = label;
       addrEl.textContent = address;
       qrBox.innerHTML = '';
       if (typeof QRCode !== 'undefined') {
         new QRCode(qrBox, {
-          text: address,
+          text: qrPayload,
           width: 210,
           height: 210,
           colorDark: '#070614',
@@ -1029,7 +1040,7 @@
           copyBtn.addEventListener('click', () => copyTextWithFeedback(addr, copyBtn));
         }
         if (qrBtn) {
-          qrBtn.addEventListener('click', () => openDonateQr(label, addr));
+          qrBtn.addEventListener('click', () => openDonateQr(label, addr, key));
         }
       });
     }
