@@ -678,7 +678,7 @@
   </header>
 
   <section class="wiki-hero">
-    <div class="wiki-hero-tag"><i class="fa-solid fa-book-open"></i> <span data-i18n="wiki_tag">Official Documentation • v1.0.11</span></div>
+    <div class="wiki-hero-tag"><i class="fa-solid fa-book-open"></i> <span data-i18n="wiki_tag">Official Documentation • v1.0.14</span></div>
     <h1 data-i18n-html="wiki_hero_title">Ghost Chat <span>Knowledge Base</span></h1>
     <p data-i18n="wiki_hero_sub">Everything you need to know about how Ghost Chat works under the hood—from Post-Quantum cryptography and Duress PIN Camouflage to Group Calls, .ghostkey backups, and Tor routing.</p>
 
@@ -865,9 +865,9 @@
           <span class="p-badge pq">Anti-Capture Shield</span>
         </div>
         <div class="wiki-body" data-i18n-html="wb_ghost_media">
-        <p>From the attachment (<code>📎</code>) or camera (<code>📷</code>) menu in any 1-on-1 chat, you can send a <strong>Ghost Photo</strong>, <strong>Ghost Video</strong>, or <strong>Ghost Audio</strong> with a sender-chosen countdown timer (5s, 10s, 15s, or 30s).</p>
+        <p>From the attachment (<code>📎</code>), camera (<code>📷</code>), or voice recording bar in any 1-on-1 chat, you can send <strong>1&times; View-Once</strong> photos, videos, and voice notes (destroying immediately upon close or playback completion) or timed <strong>Ghost Media</strong> (5s, 10s, 15s, or 30s).</p>
         <ul>
-          <li><strong>Unstoppable Countdown:</strong> Once the recipient opens a Ghost file, the timer starts immediately—even if they close the viewer early, the timer keeps running in the background and permanently deletes the file from disk when it hits zero.</li>
+          <li><strong>1&times; View Once &amp; Unstoppable Countdown:</strong> View-Once media writes a crash-safe burn marker the moment it opens and self-destructs on close or backgrounding; timed Ghost files keep counting down even if closed early.</li>
           <li><strong>Forwarding Blocked:</strong> Received Ghost Media cannot be forwarded or saved to the system gallery.</li>
           <li><strong>Capture Protection:</strong> Native screenshot/recording protection is enforced automatically while viewing Ghost Media.</li>
         </ul>
@@ -936,7 +936,7 @@
         <ul>
           <li><strong>Invitation Consent:</strong> Invited contacts receive an encrypted group invitation notification and can choose to <strong>Accept</strong> or <strong>Decline</strong> before joining.</li>
           <li><strong>Admin Controls:</strong> Group admins can rename the group, set a custom group photo or emoji avatar, invite additional contacts, or remove members from <strong>Group Info</strong>.</li>
-          <li><strong>Forward-Secret Key Rotation (<code>keyEpoch</code>):</strong> Every group uses a shared 256-bit ChaCha20-Poly1305 group key distributed inside individual Post-Quantum Sealed-Sender envelopes. Whenever a member is removed, Ghost Chat automatically rotates the group key to a fresh <code>keyEpoch</code> so removed members can never decrypt future messages.</li>
+          <li><strong>Membership Key Rotation (<code>keyEpoch</code>):</strong> Every group uses a shared 256-bit ChaCha20-Poly1305 group key distributed inside individual 1-on-1 Post-Quantum Sealed-Sender envelopes. Whenever a member leaves or is removed, Ghost Chat rotates the group key to a fresh <code>keyEpoch</code> so former members cannot decrypt future group traffic (distinct from 1-on-1 continuous <code>v5:</code> subkey ratcheting).</li>
           <li><strong>Encrypted Group Media:</strong> Share photos, videos, voice notes, GIFs, stickers, and files (up to 15 MB per file in groups).</li>
         </ul>
         </div>
@@ -961,7 +961,7 @@
         <ul>
           <li><strong>Seamless 1-on-1 to Group Upgrade:</strong> During any active 1-on-1 call, tap the <strong><code>+</code> Add Participants</strong> button to select multiple contacts at once (checkbox multi-select) and upgrade live into a group call without interrupting your conversation.</li>
           <li><strong>Mesh Capacity &amp; Adaptive Video:</strong> Supports up to <strong>8 simultaneous audio participants</strong> and up to <strong>6 simultaneous cameras</strong> with automatic resolution scaling (640&times;480 @ 24fps up to 4 cameras; 480&times;360 @ 15fps for 5&ndash;6 cameras). Any participant can toggle their camera on or off independently mid-call.</li>
-          <li><strong>Smart Audio Routing:</strong> Automatic switching between Bluetooth earbuds, wired/USB headsets, AirPlay, speakerphone, and earpiece—plus ear-only proximity dimming and native iOS CallKit / Android lock-screen ringing.</li>
+          <li><strong>Smart Audio Routing &amp; IP Privacy:</strong> Automatic switching between Bluetooth earbuds, wired/USB headsets, AirPlay, speakerphone, and earpiece—plus optional <strong>Always Relay Calls (Hide IP)</strong> mode (<code>iceTransportPolicy: relay</code>) in Settings so peers never see your IP address.</li>
         </ul>
         </div>
       </article>
@@ -969,24 +969,24 @@
       <!-- CATEGORY 4 -->
       <div class="category-heading" data-cat="security"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="wiki_cat_4">4. Security &amp; Cryptography</span></div>
 
-      <article class="wiki-card" id="post-quantum" data-keywords="post quantum ml-kem-768 x25519 hybrid v4 sealed sender padding chacha20">
+      <article class="wiki-card" id="post-quantum" data-keywords="post quantum ml-kem-768 x25519 hybrid v5 ratchet sealed sender sealedpq anti-downgrade padding chacha20">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
-            <h2 data-i18n="wh_post_quantum">v4 Post-Quantum Hybrid Encryption &amp; Sealed Sender</h2>
+            <h2 data-i18n="wh_post_quantum">v5 Post-Quantum Ephemeral Ratchet &amp; PQ Sealed Sender</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="post-quantum"><i class="fa-solid fa-link"></i> Link</button>
         </div>
         <div class="platform-badges">
           <span class="p-badge pq">NIST FIPS 203 ML-KEM-768</span>
-          <span class="p-badge pq">X25519 + ChaCha20-Poly1305</span>
+          <span class="p-badge pq">v5 Ephemeral Subkey Ratchet</span>
         </div>
         <div class="wiki-body" data-i18n-html="wb_post_quantum">
-        <p>Ghost Chat protects against <em>&ldquo;Harvest Now, Decrypt Later&rdquo;</em> quantum adversaries by combining two independent key exchanges for every single message:</p>
+        <p>Ghost Chat protects 1-on-1 chats against both <em>&ldquo;Harvest Now, Decrypt Later&rdquo;</em> quantum adversaries and future static-key compromise:</p>
         <ul>
-          <li><strong>Hybrid Key Agreement:</strong> Ephemeral <strong>X25519 ECDH</strong> + <strong>NIST FIPS 203 ML-KEM-768</strong> encapsulation, mixed via <strong>HKDF-SHA256</strong> into a fresh per-message 256-bit <strong>ChaCha20-Poly1305 AEAD</strong> key (Forward Secrecy).</li>
-          <li><strong>Sealed Sender:</strong> The sender's identity is encrypted inside the payload so public relays and edge workers never see who sent a packet.</li>
-          <li><strong>Uniform Bucket Padding:</strong> Ciphertexts are padded into standardized size buckets to resist traffic-length analysis.</li>
+          <li><strong>v5 Continuous PQ Ephemeral Ratchet:</strong> Combines per-message ephemeral <strong>X25519</strong> and rotating <strong>X25519 + NIST FIPS 203 ML-KEM-768</strong> epoch subkeys (rotated every 15 messages or 6 hours, with hard 72-hour key eviction and zeroization) into a 256-bit <strong>ChaCha20-Poly1305 AEAD</strong> key, plus protocol anti-downgrade pinning and cryptographic anti-replay.</li>
+          <li><strong>Post-Quantum Sealed Sender (<code>sealedPq</code>):</strong> Even the outer sender-identity wrapper is encapsulated with hybrid <code>X25519 + ML-KEM-768</code> so public relays and future quantum adversaries cannot see who sent a packet.</li>
+          <li><strong>Uniform Bucket Padding:</strong> Ciphertexts are padded into standardized size tiers to resist packet-length correlation (combine with <strong>SOCKS5 / Tor Proxy</strong> to also hide your IP address from relays). See the <a href="../whitepaper/" style="color:var(--accent-cyan);">Cryptographic Security Whitepaper</a> for full wire equations and threat-model boundaries.</li>
         </ul>
         </div>
       </article>
