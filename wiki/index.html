@@ -678,7 +678,7 @@
   </header>
 
   <section class="wiki-hero">
-    <div class="wiki-hero-tag"><i class="fa-solid fa-book-open"></i> <span data-i18n="wiki_tag">Official Documentation • v1.0.14</span></div>
+    <div class="wiki-hero-tag"><i class="fa-solid fa-book-open"></i> <span data-i18n="wiki_tag">Official Documentation • v1.0.15</span></div>
     <h1 data-i18n-html="wiki_hero_title">Ghost Chat <span>Knowledge Base</span></h1>
     <p data-i18n="wiki_hero_sub">Everything you need to know about how Ghost Chat works under the hood—from Post-Quantum cryptography and Duress PIN Camouflage to Group Calls, .ghostkey backups, and Tor routing.</p>
 
@@ -772,7 +772,7 @@
         <div class="wiki-body" data-i18n-html="wb_ghost_id">
         <p>Ghost Chat never asks for a phone number, email address, username, or password. On your very first launch, your device locally generates a cryptographic identity consisting of a <strong>64-character hex X25519 public key (your Ghost ID)</strong> paired with an independent <strong>NIST FIPS 203 ML-KEM-768 post-quantum keypair</strong>.</p>
         <ul>
-          <li>Your private keys are stored exclusively inside hardware-backed OS secure storage (iOS Keychain, Android EncryptedSharedPreferences, or ChaCha20-Poly1305 desktop vaults) and never leave your device.</li>
+          <li>Your private keys are stored inside hardware-backed OS secure storage (iOS Keychain, Android EncryptedSharedPreferences, or ChaCha20-Poly1305 desktop vaults). They never touch any server and leave your device only if you explicitly export a password-encrypted <code>.ghostkey</code> backup or link an authorized Desktop Companion via E2EE QR sync.</li>
           <li>Because there is no central account database, nobody—not even Juvian Studio—can look up who you are, who you talk to, or suspend your identity.</li>
         </ul>
         </div>
@@ -1003,7 +1003,7 @@
           <span class="p-badge">All Platforms</span>
         </div>
         <div class="wiki-body" data-i18n-html="wb_safety_numbers">
-        <p>Open any contact's profile and tap <strong>Verify Safety Number</strong> to view a deterministic 60-digit numeric fingerprint (and scannable verification QR code) derived symmetrically from both your and your contact's cryptographic keys. Comparing Safety Numbers in person or over a call mathematically guarantees zero man-in-the-middle interception.</p>
+        <p>Open any contact's profile and tap <strong>Verify Safety Number</strong> to view a deterministic 60-digit numeric fingerprint (and scannable verification QR code) derived symmetrically from both your and your contact's X25519 and ML-KEM-768 public keys. Comparing Safety Numbers in person or over a trusted channel cryptographically verifies key equality and detects any man-in-the-middle key substitution during contact exchange.</p>
         </div>
       </article>
 
