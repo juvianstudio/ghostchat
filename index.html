@@ -1991,7 +1991,19 @@
                 Ratchet (rotating X25519 + NIST ML-KEM-768 subkeys + pinned Ed25519 KCI signatures, backward-compatible
                 with signed <code>v4:</code> and <code>v3:</code>), padded to uniform size buckets, and wrapped in a
                 Post-Quantum Sealed Sender envelope (<code>sealedPq</code>) before crossing public decentralized
-                WebSocket relays (with optional Orbot / Tor SOCKS5 remote-DNS routing). Relay endpoints are discovered via an Ed25519-signed read-only manifest. The default relays are public servers run by third parties: EMQX (<code>broker.emqx.io</code>), HiveMQ (<code>broker.hivemq.com</code>), and Eclipse Mosquitto (<code>test.mosquitto.org</code>). You can use your own relays instead, in <strong>Settings &gt; Own Message Servers</strong>.</li>
+                WebSocket relays (with optional Orbot / Tor SOCKS5 remote-DNS routing). Relay endpoints are discovered via an Ed25519-signed read-only manifest. The default relays are public servers run by third parties: EMQX (<code>broker.emqx.io</code>), HiveMQ (<code>broker.hivemq.com</code>), and Eclipse Mosquitto (<code>test.mosquitto.org</code>). Their operators can see your Ghost ID and the addresses your app sends to, but not what is inside the packets: the app also listens on an address made from your Ghost ID, so that contacts with older versions can reach you. You can use your own relays instead, in <strong>Settings &gt; Own Message Servers</strong>.</li>
+              <li><strong>Nostr Relays for Offline Delivery (from version 1.0.16):</strong> Encrypted messages for people who
+                are offline wait on Nostr relays. These are public servers run by different third parties, not by us. Your app
+                picks four of them from a built-in list, checks once a day with random test data that they still work, and tells
+                your contacts, end-to-end encrypted, which ones it uses. When you write to a contact, your app connects to the
+                relays that contact uses. Call signals can also go this way, and so can everything else when the relays above
+                cannot be reached. A Nostr relay receives the encrypted packet, a delivery tag that changes every day and does
+                not contain your Ghost ID, a one-time key made for that single packet, the time, and an expiry date about four days
+                later. Relays are asked to delete the packet by then, but because they are not ours, we cannot guarantee that
+                they do, and we cannot delete packets there for you. The built-in list may change with app updates. It currently
+                contains <code>nostr.rtvslawenia.com</code>, <code>nostr.mom</code>, <code>nos.lol</code>, <code>nostr.woodpeckersnest.space</code>, <code>nostr.bitcoiner.social</code>, <code>relay.nuts.cash</code>, <code>nostr.davenov.com</code>, <code>nostr.mehdibekhtaoui.com</code>, <code>nostria.at</code>, <code>relay.lanthings.com</code>, <code>relay.angor.io</code>, <code>social.amanah.eblessing.co</code>.
+                If you turn off the default servers in <strong>Settings &gt; Own Message Servers</strong>, your app no longer
+                receives messages through Nostr relays, but it can still connect to those of a contact you write to.</li>
               <li><strong>Optional WebRTC STUN / TURN NAT Traversal &amp; Always Relay Calls:</strong> Voice and video
                 calls connect using DTLS-SRTP encryption. To find a direct path, the app contacts public STUN servers run by Google, Cloudflare, and Metered. When there is no direct path, a TURN server passes the encrypted call along without being able to decode it. Users can enable <strong>Always Relay Calls (Hide IP)</strong>
                 to mask their IP address from peers via TURN, or disable TURN completely via <strong>Settings &gt;
@@ -2006,7 +2018,7 @@
               <li><strong>Zero-Knowledge Multi-Node Dead-Drop Mailbox:</strong> When a recipient's phone is locked or
                 offline, Sealed-Sender ciphertexts (<code>v5:</code> / <code>v4:</code> / <code>v3:</code>) are
                 temporarily queued (up to 72h TTL) under blind SHA-256 queue IDs—using an isolated, secret-salted
-                Private Contacts Queue for accepted contacts and a separate queue for initial contact requests—and deleted upon authenticated 128-bit receipt acknowledgment. The default mailbox runs on the same Juvian Studio server on Cloudflare. Besides the encrypted message, it keeps the arrival time and a short code derived from the sender's network address, which changes daily and serves only to stop flooding. You can add your own mailbox nodes, or turn the default servers off, in Settings.</li>
+                Private Contacts Queue for accepted contacts and a separate queue for initial contact requests—and deleted upon authenticated 128-bit receipt acknowledgment. The default mailbox runs on the same Juvian Studio server on Cloudflare. Besides the encrypted message, it keeps the arrival time and a short code derived from the sender's network address, which changes daily and serves only to stop flooding. From version 1.0.16 the mailbox is mostly a reserve. It is used when fewer than two Nostr relays accept a message, for contact requests, for contacts with older versions, and for contacts with an iPhone, because notifications there read from it. You can add your own mailbox nodes, or turn the default servers off, in Settings.</li>
               <li><strong>Zero-Knowledge Proxied GIF/Sticker Search &amp; Signed Update Checks:</strong> Optional
                 in-chat GIF/Sticker searches route through our server, so the media provider (GIPHY) does not receive your IP address or identity. Update availability checks read only the Ed25519-signed <code>relays.json</code> manifest, hosted on GitHub Pages (and public App Store lookup by bundle ID on iOS) with zero user
                 identifiers.</li>
@@ -2058,7 +2070,7 @@
             <p>Because Ghost Chat has no user accounts, user data deletion is fully
               under your control. To delete all application data, select <strong>Settings &gt; Delete Identity &amp; All
                 Data</strong> in the app, or uninstall the app. This permanently purges all local keys, linked device
-              authorizations, and encrypted local Hive chat vaults immediately. Encrypted messages still waiting for delivery are deleted from the mailbox automatically within 72 hours. For complete step-by-step instructions,
+              authorizations, and encrypted local Hive chat vaults immediately. Encrypted messages still waiting for delivery are deleted from the mailbox automatically within 72 hours. Those waiting on Nostr relays expire after about four days; other people run these relays, so we cannot delete the messages there or guarantee that every relay does. For complete step-by-step instructions,
               see our <a href="#delete-data" onclick="switchTab(event, 'delete-data')"
                 style="color:var(--accent-cyan);">Data Deletion Policy</a>.</p>
 
@@ -2098,7 +2110,7 @@
             <p>Ghost Chat functions as a decentralized peer-to-peer client utilizing encrypted WebSocket relay protocols
               (MQTT over TLS with Ed25519-signed failover and optional SOCKS5 / Tor remote-DNS routing) and direct
               WebRTC P2P connections. Messages, files, and call signaling use Post-Quantum Hybrid end-to-end encryption
-              (X25519 + NIST FIPS 203 ML-KEM-768 + ChaCha20-Poly1305) with uniform bucket padding. There are no user accounts, and the servers along the way cannot read your messages. Messages that cannot be delivered right away wait, encrypted, for up to 72 hours in a mailbox.</p>
+              (X25519 + NIST FIPS 203 ML-KEM-768 + ChaCha20-Poly1305) with uniform bucket padding. There are no user accounts, and the servers along the way cannot read your messages. Messages that cannot be delivered right away wait, encrypted, for up to 72 hours in a mailbox or, from version 1.0.16, for about four days on public Nostr relays run by third parties.</p>
 
             <h3>2. User-Generated Content (UGC) &amp; Zero-Tolerance Policy (Apple Guideline 1.2 &amp; Google Play UGC)
             </h3>
@@ -2233,7 +2245,7 @@
               associated personal data.</p>
 
             <h3>1. No Accounts, No User Profiles</h3>
-            <p>Ghost Chat operates entirely as a decentralized peer-to-peer (P2P) application. <strong>We do not maintain user accounts, email lists, contact books, or telemetry servers.</strong> The only user content our server can hold is encrypted messages waiting for delivery. They are deleted once delivered, or automatically after 72 hours at most.</p>
+            <p>Ghost Chat operates entirely as a decentralized peer-to-peer (P2P) application. <strong>We do not maintain user accounts, email lists, contact books, or telemetry servers.</strong> The only user content our server can hold is encrypted messages waiting for delivery. They are deleted once delivered, or automatically after 72 hours at most. From version 1.0.16, encrypted messages also wait on public Nostr relays. They expire there after about four days, but other people run these relays, so we cannot delete the messages there or guarantee that every relay does.</p>
 
             <h3>2. How to Completely Purge Your Local Data</h3>
             <p>Because all message histories, cryptographic keypairs, contacts, and media files reside strictly on your

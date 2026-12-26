@@ -99,7 +99,7 @@
               associated personal data.</p>
 
             <h3>1. No Accounts, No User Profiles</h3>
-            <p>Ghost Chat operates entirely as a decentralized peer-to-peer (P2P) application. <strong>We do not maintain user accounts, email lists, contact books, or telemetry servers.</strong> The only user content our server can hold is encrypted messages waiting for delivery. They are deleted once delivered, or automatically after 72 hours at most.</p>
+            <p>Ghost Chat operates entirely as a decentralized peer-to-peer (P2P) application. <strong>We do not maintain user accounts, email lists, contact books, or telemetry servers.</strong> The only user content our server can hold is encrypted messages waiting for delivery. They are deleted once delivered, or automatically after 72 hours at most. From version 1.0.16, encrypted messages also wait on public Nostr relays. They expire there after about four days, but other people run these relays, so we cannot delete the messages there or guarantee that every relay does.</p>
 
             <h3>2. How to Completely Purge Your Local Data</h3>
             <p>Because all message histories, cryptographic keypairs, contacts, and media files reside strictly on your

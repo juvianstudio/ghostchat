@@ -309,8 +309,8 @@
       const rawMbx = (params.get('m') || '').trim().toLowerCase();
       const validMbx = /^[0-9a-f]{64}$/.test(rawMbx) ? rawMbx : '';
 
-      // The person's own servers: the app checks these addresses.
-      const servers = ['r', 'x', 'd']
+      // The person's own servers and kind of delivery address: the app checks them.
+      const servers = ['r', 'x', 'd', 'a', 'n']
         .map((key) => [key, (params.get(key) || '').trim()])
         .filter(([, value]) => value && value.length <= 1500)
         .map(([key, value]) => '&' + key + '=' + encodeURIComponent(value))
