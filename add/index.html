@@ -162,6 +162,19 @@
       height: 1px;
       background: var(--border);
     }
+    .install-hint {
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    /* After "Open in Ghost Chat" did nothing, this part moves to the top */
+    .get-app.highlight {
+      padding: 0 14px 14px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      border-radius: 16px;
+      background: rgba(34, 211, 238, 0.06);
+    }
     .status {
       margin-top: 12px;
       font-size: 12px;
@@ -202,10 +215,13 @@
       <a id="openAppBtn" class="btn btn-primary" href="#" data-i18n="add_open_btn">Open in Ghost Chat</a>
       <button id="copyBtn" class="btn btn-secondary" type="button" data-i18n="add_copy_btn">Copy Ghost ID</button>
 
-      <div class="divider" data-i18n="add_divider">Don't have Ghost Chat yet?</div>
-      <a id="storeBtn" class="btn btn-store" href="https://juvianstudio.github.io/ghostchat/#download" data-i18n="add_download">
-        Download Ghost Chat
-      </a>
+      <div id="getApp" class="get-app">
+        <div class="divider" data-i18n="add_divider">Don't have Ghost Chat yet?</div>
+        <p class="install-hint" data-i18n="add_install_hint">Install the app first, then open this invitation again.</p>
+        <a id="storeBtn" class="btn btn-store" href="https://juvianstudio.github.io/ghostchat/#download" data-i18n="add_download">
+          Download Ghost Chat
+        </a>
+      </div>
       <div id="statusMsg" class="status"></div>
     </div>
 
@@ -310,8 +326,7 @@
       const deepLink = 'ghostchat://add?' + queryPart;
 
       const platform = detectPlatform();
-      const liveStoreUrl = (window.GHOST_STORES || {})[platform];
-      const storeUrl = liveStoreUrl || WEBSITE_DOWNLOAD_URL;
+      const storeUrl = (window.GHOST_STORES || {})[platform] || WEBSITE_DOWNLOAD_URL;
       storeBtn.href = storeUrl;
 
       const androidIntentLink =
@@ -331,26 +346,30 @@
 
       validSection.style.display = 'block';
 
-      // On mobile, try launching Ghost Chat immediately. If the app isn't installed
-      // and a live store URL is configured, redirect to App Store / Google Play.
+      // If the page is still here shortly after the tap, the app did not open:
+      // show how to get it first. Once the app opens, everything goes back.
+      const getApp = document.getElementById('getApp');
+      function showGetAppFirst(first) {
+        validSection.insertBefore(getApp, first ? openAppBtn : statusMsg);
+        getApp.classList.toggle('highlight', first);
+      }
+      openAppBtn.addEventListener('click', () => {
+        setTimeout(() => {
+          if (!document.hidden) showGetAppFirst(true);
+        }, 1200);
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) showGetAppFirst(false);
+      });
+
+      // On mobile, try launching Ghost Chat immediately. There is no automatic jump to a
+      // store: it would hide the hint above, and it could interrupt the phone's question
+      // whether to open the app. It waits for the page to finish loading: started earlier,
+      // it can stop the browser from loading the rest (translation, language button).
       if (platform === 'ios' || platform === 'android') {
-        let pageHidden = false;
-        const onVisibility = () => {
-          if (document.hidden) pageHidden = true;
-        };
-        document.addEventListener('visibilitychange', onVisibility);
-        window.addEventListener('pagehide', () => { pageHidden = true; });
-
-        window.location.href = deepLink;
-
-        if (liveStoreUrl) {
-          setTimeout(() => {
-            document.removeEventListener('visibilitychange', onVisibility);
-            if (!pageHidden) {
-              window.location.href = liveStoreUrl;
-            }
-          }, 1400);
-        }
+        window.addEventListener('load', () => setTimeout(() => {
+          window.location.href = deepLink;
+        }, 400));
       }
     })();
   </script>

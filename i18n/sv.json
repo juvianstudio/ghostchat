@@ -93,6 +93,7 @@
   "add_open_btn": "Öppna i Ghost Chat",
   "add_copy_btn": "Kopiera Ghost ID",
   "add_divider": "Har du inte Ghost Chat ännu?",
+  "add_install_hint": "Installera appen först och öppna sedan den här inbjudan igen.",
   "add_download": "Ladda ner Ghost Chat",
   "add_copied": "Ghost ID kopierat! Klistra in i Ghost Chat → Lägg till kontakt.",
   "add_invalid": "Denna inbjudningslänk saknar ett giltigt 64-teckens Ghost ID. Be din vän dela en ny länk från Ghost Chat.",

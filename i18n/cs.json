@@ -93,6 +93,7 @@
   "add_open_btn": "Otevřít v Ghost Chat",
   "add_copy_btn": "Kopírovat Ghost ID",
   "add_divider": "Ještě nemáš Ghost Chat?",
+  "add_install_hint": "Nejdřív si nainstaluj aplikaci a potom tuto pozvánku otevři znovu.",
   "add_download": "Stáhnout Ghost Chat",
   "add_copied": "Ghost ID zkopírováno! Vlož jej v Ghost Chat → Přidat kontakt.",
   "add_invalid": "Tento odkaz neobsahuje platné 64znakové Ghost ID. Požádej přítele o nový odkaz z Ghost Chat.",

@@ -93,6 +93,7 @@
   "add_open_btn": "在 Ghost Chat 中開啟",
   "add_copy_btn": "複製 Ghost ID",
   "add_divider": "還沒有安裝 Ghost Chat？",
+  "add_install_hint": "請先安裝應用程式，然後再次開啟此邀請。",
   "add_download": "下載 Ghost Chat",
   "add_copied": "Ghost ID 已複製！請在 Ghost Chat → 新增聯絡人中貼上。",
   "add_invalid": "此邀請連結缺少有效的 64 字元 Ghost ID。請讓你的朋友從 Ghost Chat 重新分享連結。",

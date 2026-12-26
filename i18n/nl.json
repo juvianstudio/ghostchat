@@ -93,6 +93,7 @@
   "add_open_btn": "Openen in Ghost Chat",
   "add_copy_btn": "Ghost ID kopiëren",
   "add_divider": "Heb je Ghost Chat nog niet?",
+  "add_install_hint": "Installeer eerst de app en open deze uitnodiging daarna opnieuw.",
   "add_download": "Ghost Chat downloaden",
   "add_copied": "Ghost ID gekopieerd! Plak het in Ghost Chat → Contact toevoegen.",
   "add_invalid": "Deze uitnodigingslink bevat geen geldige 64-tekens Ghost ID. Vraag je vriend om een nieuwe link uit Ghost Chat.",

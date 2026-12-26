@@ -93,6 +93,7 @@
   "add_open_btn": "Otwórz w Ghost Chat",
   "add_copy_btn": "Kopiuj Ghost ID",
   "add_divider": "Nie masz jeszcze Ghost Chat?",
+  "add_install_hint": "Najpierw zainstaluj aplikację, a potem otwórz to zaproszenie ponownie.",
   "add_download": "Pobierz Ghost Chat",
   "add_copied": "Ghost ID skopiowane! Wklej je w Ghost Chat → Dodaj kontakt.",
   "add_invalid": "Ten link zaproszenia nie zawiera prawidłowego 64-znakowego Ghost ID. Poproś znajomego o nowy link z Ghost Chat.",

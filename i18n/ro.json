@@ -93,6 +93,7 @@
   "add_open_btn": "Deschide în Ghost Chat",
   "add_copy_btn": "Copiază Ghost ID",
   "add_divider": "Nu ai încă Ghost Chat?",
+  "add_install_hint": "Instalează întâi aplicația, apoi deschide din nou această invitație.",
   "add_download": "Descarcă Ghost Chat",
   "add_copied": "Ghost ID copiat! Lipește-l în Ghost Chat → Adaugă contact.",
   "add_invalid": "Acest link de invitație nu conține un Ghost ID valid de 64 de caractere. Cere prietenului tău un link nou din Ghost Chat.",

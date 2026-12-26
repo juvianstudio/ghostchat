@@ -68,6 +68,8 @@
 
     html {
       scroll-behavior: smooth;
+      /* keeps what a link points to clear of the fixed header */
+      scroll-padding-top: 6.5rem;
       background-color: var(--bg-dark);
       color: var(--text-primary);
       font-family: var(--font-body);
@@ -2638,6 +2640,11 @@
           };
           window.addEventListener('load', () => setTimeout(showTab, 100));
           window.addEventListener('gc:languagechange', showTab, { once: true });
+        } else {
+          const target = document.getElementById(hash.slice(1));
+          if (target) {
+            window.addEventListener('gc:languagechange', () => target.scrollIntoView({ behavior: 'instant' }), { once: true });
+          }
         }
       }
 

@@ -93,6 +93,7 @@
   "add_open_btn": "Відкрити в Ghost Chat",
   "add_copy_btn": "Копіювати Ghost ID",
   "add_divider": "Ще немає Ghost Chat?",
+  "add_install_hint": "Спочатку встановіть застосунок, а потім відкрийте це запрошення ще раз.",
   "add_download": "Завантажити Ghost Chat",
   "add_copied": "Ghost ID скопійовано! Вставте його в Ghost Chat → Додати контакт.",
   "add_invalid": "Це посилання не містить коректного 64-символьного Ghost ID. Попросіть друга надіслати нове посилання з Ghost Chat.",

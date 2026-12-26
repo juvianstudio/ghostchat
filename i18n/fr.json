@@ -93,6 +93,7 @@
   "add_open_btn": "Ouvrir dans Ghost Chat",
   "add_copy_btn": "Copier le Ghost ID",
   "add_divider": "Pas encore Ghost Chat ?",
+  "add_install_hint": "Installez d'abord l'application, puis ouvrez à nouveau cette invitation.",
   "add_download": "Télécharger Ghost Chat",
   "add_copied": "Ghost ID copié ! Collez-le dans Ghost Chat → Ajouter un contact.",
   "add_invalid": "Ce lien d'invitation ne contient pas un Ghost ID valide de 64 caractères. Demandez un nouveau lien à votre ami depuis Ghost Chat.",

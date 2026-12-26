@@ -93,6 +93,7 @@
   "add_open_btn": "افتح في Ghost Chat",
   "add_copy_btn": "نسخ معرف Ghost",
   "add_divider": "ليس لديك Ghost Chat بعد؟",
+  "add_install_hint": "ثبّت التطبيق أولاً، ثم افتح هذه الدعوة مرة أخرى.",
   "add_download": "تنزيل Ghost Chat",
   "add_copied": "تم نسخ معرف Ghost! الصقه في Ghost Chat ← إضافة جهة اتصال.",
   "add_invalid": "رابط الدعوة هذا لا يحتوي على معرف Ghost صالح مكون من 64 حرفاً. اطلب من صديقك رابطاً جديداً من Ghost Chat.",

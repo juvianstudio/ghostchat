@@ -93,6 +93,7 @@
   "add_open_btn": "Άνοιγμα στο Ghost Chat",
   "add_copy_btn": "Αντιγραφή Ghost ID",
   "add_divider": "Δεν έχεις ακόμα το Ghost Chat;",
+  "add_install_hint": "Εγκατάστησε πρώτα την εφαρμογή και μετά άνοιξε ξανά αυτή την πρόσκληση.",
   "add_download": "Λήψη Ghost Chat",
   "add_copied": "Το Ghost ID αντιγράφηκε! Επικόλλησέ το στο Ghost Chat → Προσθήκη επαφής.",
   "add_invalid": "Αυτός ο σύνδεσμος πρόσκλησης δεν περιέχει έγκυρο Ghost ID 64 χαρακτήρων. Ζήτησε από τον φίλο σου έναν νέο σύνδεσμο.",
