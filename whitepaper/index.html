@@ -7,24 +7,23 @@
   <meta name="theme-color" content="#070614" />
   <meta name="color-scheme" content="dark" />
 
-  <title>Ghost Chat Cryptographic Security Whitepaper — v5 PQ-Ratchet, Ed25519 KCI Defense &amp; Threat Model</title>
+  <title>Ghost Chat Cryptographic Security Whitepaper — v5 PQ-Ratchet, Ed25519 KCI Defense &amp; Threat Model (REV 1.6)</title>
   <meta name="description"
-    content="Formal cryptographic specification and explicit threat-model boundaries of Ghost Chat (REV 1.5): v5 Post-Quantum Ephemeral Subkey Ratchet (X25519 + NIST FIPS 203 ML-KEM-768), Ed25519 KCI Signatures, v4 Post-Quantum Sealed Sender (sealedPq), 144h TTL Anti-Replay, Fair-Queue Dead-Drop Mailbox, and Pairwise-Authenticated GroupCrypto." />
-  <meta property="og:title" content="Ghost Chat Cryptographic Security Whitepaper (REV 1.5)" />
+    content="Formal cryptographic specification and explicit threat-model boundaries of Ghost Chat (REV 1.6): clock-aligned v5 Post-Quantum Ephemeral Subkey Ratchet + 30-day Backup Subkeys (X25519 + NIST FIPS 203 ML-KEM-768), QR/Safety-Number pinned Ed25519 KCI Signatures with 96h freshness, v4 Post-Quantum Sealed Sender (sealedPq), Dual-Queue Private/Public Dead-Drop Mailbox, and Pairwise-Authenticated GroupCrypto." />
+  <meta property="og:title" content="Ghost Chat Cryptographic Security Whitepaper (REV 1.6)" />
   <meta property="og:description"
-    content="Verifiable wire specification and explicit security boundaries for Ghost Chat's serverless Post-Quantum E2EE protocol." />
+    content="Verifiable wire specification and explicit security boundaries for Ghost Chat's decentralized Post-Quantum E2EE protocol." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://juvianstudio.github.io/ghostchat/whitepaper/" />
 
-  <link rel="icon" href="../assets/logo1.png" type="image/png" />
-  <link rel="apple-touch-icon" href="../assets/logo1.png" />
+  <meta property="og:image" content="https://juvianstudio.github.io/ghostchat/assets/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="../assets/icon.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
 
   <style>
     :root {
@@ -156,6 +155,17 @@
       .nav-right a:not(.nav-btn-home) { display: none; }
     }
 
+    @media (max-width: 560px) {
+      .nav-brand-text,
+      .nav-btn-home span {
+        display: none;
+      }
+
+      nav {
+        gap: 0.6rem;
+      }
+    }
+
     .container {
       max-width: 980px;
       margin: 0 auto;
@@ -220,6 +230,7 @@
       display: flex;
       align-items: center;
       gap: 0.6rem;
+      flex-wrap: wrap;
     }
 
     .wp-section h2 span.num {
@@ -284,9 +295,11 @@
       background: rgba(0, 240, 255, 0.08);
       padding: 0.12rem 0.36rem;
       border-radius: 6px;
+      overflow-wrap: anywhere;
     }
 
     pre code {
+      overflow-wrap: normal;
       background: transparent;
       padding: 0;
       color: inherit;
@@ -343,7 +356,7 @@
   <header>
     <nav>
       <a href="../" class="nav-brand">
-        <img src="../assets/logo1.png" alt="Ghost Chat" />
+        <img src="../assets/icon.png" alt="Ghost Chat" />
         <span class="nav-brand-text">GHOST CHAT</span>
         <span class="page-pill-tag">WHITEPAPER</span>
       </a>
@@ -351,29 +364,30 @@
         <a href="../wiki/">Wiki</a>
         <a href="../donate/">Donate</a>
         <a href="https://discord.gg/sCf68qus9z" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a href="../" class="nav-btn-home"><i class="fa-solid fa-arrow-left"></i> Home</a>
+        <a href="../" class="nav-btn-home"><i class="fa-solid fa-arrow-left"></i> <span>Home</span></a>
       </div>
     </nav>
   </header>
 
   <main class="container">
     <div class="wp-header">
-      <div class="wp-tag">// FORMAL CRYPTOGRAPHIC SPECIFICATION &amp; THREAT MODEL • REV 1.5</div>
+      <div class="wp-tag">// FORMAL CRYPTOGRAPHIC SPECIFICATION &amp; THREAT MODEL • REV 1.6</div>
       <h1>Ghost Chat Security Architecture &amp; Wire Protocol</h1>
       <p style="color: var(--text-muted); font-size: 1rem;">
-        A zero-account, decentralized peer-to-peer messaging and voice/video calling protocol combining classical
-        <strong>X25519</strong> and post-quantum <strong>NIST FIPS 203 ML-KEM-768</strong> continuous ephemeral subkey
-        ratcheting (<code>v5:</code>), pinned inner <strong>Ed25519</strong> Key-Compromise-Impersonation (KCI)
-        signatures, post-quantum Sealed-Sender metadata protection (<code>sealedPq</code>), 144-hour time-indexed
-        anti-replay, Fair-Queue multi-node Dead-Drop storage, and pairwise-authenticated group messaging.
+        A zero-account, decentralized peer-to-peer messaging and voice/video calling protocol combining clock-aligned
+        classical <strong>X25519</strong> and post-quantum <strong>NIST FIPS 203 ML-KEM-768</strong> continuous
+        ephemeral subkey ratcheting + 30-day rotating backup subkeys (<code>v5:</code>), QR &amp; Safety-Number pinned
+        inner <strong>Ed25519</strong> KCI-defense signatures with 96-hour timestamp freshness, post-quantum
+        Sealed-Sender transport envelopes (<code>sealedPq</code>), 156-hour time-indexed anti-replay, isolated
+        private/public multi-node Dead-Drop queues, and pairwise-authenticated group messaging.
       </p>
       <div class="wp-meta">
-        <span class="wp-badge">Inner E2EE: v5 PQ-Ratchet + Ed25519 KCI</span>
+        <span class="wp-badge">Inner E2EE: v5 Dual-Ring PQ-Ratchet + Ed25519 KCI</span>
         <span class="wp-badge">Outer Metadata: v4 PQ Sealed Sender</span>
         <span class="wp-badge">KEM: NIST FIPS 203 ML-KEM-768</span>
         <span class="wp-badge">AEAD: ChaCha20-Poly1305 (RFC 8439)</span>
         <span class="wp-badge">KDF: HKDF-SHA256 (RFC 5869)</span>
-        <span class="wp-badge">Release: v1.0.15+</span>
+        <span class="wp-badge">Release: v1.0.16+</span>
       </div>
     </div>
 
@@ -385,7 +399,7 @@
       </p>
       <ul>
         <li><strong>Classical Static Identity Keypair:</strong> 32-byte Curve25519 (<code>X25519</code>) keypair; the 64-character lowercase hex public key is the user's <strong>Ghost ID</strong>.</li>
-        <li><strong>Deterministic Ed25519 KCI Signing Keypair:</strong> Derived locally from the X25519 identity via <code>HKDF-SHA256(secret = x25519Priv, salt = x25519Pub, info = "ghostchat-ed25519-kci-sig-v1", L = 32)</code> to authenticate inner payloads against Key Compromise Impersonation.</li>
+        <li><strong>Deterministic Ed25519 KCI Signing Keypair (<code>kciPub</code>):</strong> Derived locally from the X25519 identity via <code>HKDF-SHA256(secret = x25519Priv, salt = x25519Pub, info = "ghostchat-ed25519-kci-sig-v1", L = 32)</code>, included out-of-band in QR codes / invite links (<code>&amp;k=&lt;64-hex&gt;</code>), and bound into the 60-digit Triple-Key Safety Number (<code>v3-pq-kci</code>).</li>
         <li><strong>Post-Quantum Static Identity Keypair:</strong> Quantum-independent 64-byte seed (<code>d || z</code>) deriving a 1,184-byte <code>ML-KEM-768</code> encapsulation key and 2,400-byte decapsulation key per NIST FIPS 203.</li>
         <li><strong>Local Vault &amp; User-Initiated Portability:</strong> Private seeds, PIN hashes, and the 256-bit local Hive encryption key reside in Android Keystore / iOS Keychain (<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>). Key material never touches any server and leaves the originating device only if the user explicitly exports a password-encrypted <code>.ghostkey</code> backup (PBKDF2-HMAC-SHA256, 100k rounds + ChaCha20-Poly1305) or links an authorized Desktop Companion via E2EE QR sync.</li>
       </ul>
@@ -400,77 +414,74 @@
     </section>
 
     <section class="wp-section">
-      <h2><span class="num">02</span> 1-on-1 Continuous Post-Quantum Ephemeral Ratchet (<code>v5:</code>)</h2>
+      <h2><span class="num">02</span> Dual-Ring Clock-Aligned Post-Quantum Ephemeral Ratchet (<code>v5:</code>)</h2>
       <p>
         Protocol <code>v5:</code> protects historical 1-on-1 messages even if a device's long-term static
-        <code>X25519</code> and static <code>ML-KEM-768</code> keys are later extracted, while guaranteeing zero silent
-        message loss across multi-day offline periods or high-volume parallel chats.
+        <code>X25519</code> and static <code>ML-KEM-768</code> keys are later extracted, while preventing asynchronous
+        subkey-eviction mismatches and preserving forward secrecy across multi-week idle pauses without a central PreKey
+        server.
       </p>
 
-      <h3>2.1 Sender Expiry vs. Recipient Retention Inequality (Zero Silent Message Loss)</h3>
+      <h3>2.1 Clock-Anchored Primary Ring &amp; 30-Day Rotating Backup Subkey Ring</h3>
       <p>
-        Because asynchronous store-and-forward requires a recipient to still hold the epoch subkey chosen by a sender at
-        transmission time, Ghost Chat enforces a strict lifetime inequality between sender subkey expiry, minimum
-        rotation spacing, and recipient retention:
+        In store-and-forward messaging without a key server, measuring sender subkey expiry from local receipt time while the
+        recipient measures eviction from creation time would fail if an initial advertisement sat in Dead-Drop for days
+        before the sender replied. Ghost Chat eliminates this clock-anchor mismatch by stamping the recipient's own
+        <code>Ed25519</code>-signed announcement timestamp (<code>rkTs</code>, <code>bkTs</code>) on every subkey
+        advertisement and maintaining two complementary rotating <code>v5:</code> rings:
       </p>
       <ul>
-        <li><strong>Sender Subkey Expiry (<code>senderMaxUseAge = 72h</code>):</strong> Each cached peer subkey record <code>(rkId, rkPub, rkPqPub, updatedAtMs)</code> expires on the sender <strong>72 hours</strong> after its last authenticated sighting from that contact. If two peers have not exchanged packets for &gt;72 hours, the sender stops addressing the stale <code>rkId</code> and sends its initial wake-up packet using <code>Ed25519</code>-signed <code>v4:</code> (static hybrid <code>X25519 + ML-KEM-768</code>), automatically resuming <code>v5:</code> as soon as the recipient replies with a fresh <code>rkId</code>.</li>
-        <li><strong>Rate-Spaced Rotation (<code>minCountRotationSpacing = 4h</code>):</strong> Own epochs rotate every <strong>12 hours</strong>, or after <strong>50 outgoing content messages</strong> subject to a <strong>4-hour minimum spacing floor</strong>. Thus, even unbounded message volume in one busy chat can trigger at most 6 rotations per day and can never prematurely evict subkeys advertised to quieter contacts.</li>
-        <li><strong>Recipient Retention Window (<code>maxEpochAge = 144h</code>, <code>maxRetainedEpochs = 42</code>):</strong> Recipients retain up to <code>42</code> slots (&ge; <code>144h / 4h = 36</code> maximum rotations) and evict non-current epochs once their age exceeds <strong>144 hours (6 days = <code>72h</code> sender max-use + <code>72h</code> Dead-Drop transit TTL)</strong>:
-          <pre><code>RecipientRetention (144h) &ge; SenderMaxUseAge (72h) + DeadDropTransitTTL (72h)
-MaxRotationsIn144h (144h / 4h = 36) &le; RingCapacity (42 slots)</code></pre>
+        <li><strong>Fast Primary Ephemeral Ring (<code>rkId</code>, <code>rkPub</code>, <code>rkPqPub</code>, <code>rkTs</code>):</strong> Rotates every <strong>12 hours</strong>, or after <strong>50 outgoing content messages</strong> subject to a <strong>4-hour minimum spacing floor</strong> (at most 6 rotations/day even in unbounded high-volume chats). Every advertisement updates <code>lastAdvertisedAtMs = now</code> on the recipient and carries signed <code>rkTs = lastAdvertisedAtMs</code>:
+          <ul>
+            <li><em>Sender Expiry:</em> Sender uses primary <code>rkId</code> only while <code>nowSender &minus; min(rkTs, nowSender) &lt; 72h</code> (<code>senderMaxUseAge</code>).</li>
+            <li><em>Recipient Retention:</em> Recipient retains up to <code>48</code> primary epochs and evicts non-current epochs only when <code>nowRecipient &minus; max(createdAtMs, lastAdvertisedAtMs) &gt; 156h</code> (<code>72h</code> sender max-use + <code>72h</code> Dead-Drop TTL + <code>12h</code> clock-skew margin). Because <code>rkTs &le; lastAdvertisedAtMs</code> holds for every advertisement, any packet encrypted within 72h of <code>rkTs</code> and delayed up to 72h in Dead-Drop arrives before the recipient's 156h eviction cutoff.</li>
+          </ul>
         </li>
-        <li><strong>Lazy On-Wake Purge Semantics:</strong> Expired epochs (&gt;144h) are evicted from storage and zeroized in RAM upon the next foreground/background isolate wake or send/receive operation (keys cannot actively self-erase while a device is powered off or OS-suspended).</li>
+        <li><strong>Medium-Term Rotating Backup Subkey Ring (<code>bkId</code>, <code>bkPub</code>, <code>bkPqPub</code>, <code>bkTs</code>):</strong> Piggybacked alongside <code>rkId</code> and rotated every <strong>14 days</strong>. When a peer's primary <code>rkId</code> exceeds <code>72h</code> from <code>rkTs</code> (for example: Bob sends Monday &amp; powers off &rarr; Alice receives Thursday &amp; replies Saturday, <code>120h &gt; 72h</code>), Alice seamlessly addresses Bob's 30-day backup subkey <code>bkId</code> using the <strong>exact same <code>v5:&lt;bkId&gt;:</code> 5-secret wire format and <code>sealedPq</code> outer layer</strong> (valid while <code>nowSender &minus; min(bkTs, nowSender) &lt; 30 days</code>; retained on Bob for <strong>34 days</strong> = <code>30d + 72h Dead-Drop + 24h skew</code>, <code>6</code> slots). Conversations resuming within <strong>30 days</strong> of silence therefore retain rotating <code>v5:</code> post-quantum forward secrecy and zero decryption loss.</li>
+        <li><strong>&gt;30-Day Total Silence Boundary &amp; Lazy Purge:</strong> Only if two contacts exchange zero packets for <strong>&gt;30 consecutive days</strong> does the sender's initial wake-up message fall back to <code>Ed25519</code>-signed <code>v4:</code> (encrypted to the recipient's static <code>X25519 + ML-KEM-768</code> keys, which lacks forward secrecy against later static-key extraction until the recipient replies with fresh <code>rkId</code>/<code>bkId</code>). Expired epochs are purged and zeroized in RAM lazily upon the next foreground/background isolate wake or send/receive event.</li>
       </ul>
+      <pre><code>Primary Ring:  RecipientRetention (156h from lastAdv) &ge; SenderMaxUse (72h from rkTs) + DeadDrop (72h) + Skew (12h)
+Backup Ring:   RecipientRetention (34d  from lastAdv) &ge; SenderMaxUse (30d from bkTs) + DeadDrop (72h) + Skew (24h)</code></pre>
 
-      <h3>2.2 Five-Secret Key Schedule &amp; Pinned <code>Ed25519</code> KCI Defense</h3>
-      <pre><code>// Inner Wire Format: "v5:&lt;16-hex-rkId&gt;:&lt;base64(ephPub32 || kemCt1088 || nonce12 || ct || tag16)&gt;"
+      <h3>2.2 Five-Secret Key Schedule, Out-of-Band <code>kciPub</code> Pinning &amp; Signed Timestamp Freshness</h3>
+      <pre><code>// Inner Wire Format: "v5:&lt;16-hex-rkId-or-bkId&gt;:&lt;base64(ephPub32 || kemCt1088 || nonce12 || ct || tag16)&gt;"
 dhEphStatic     = X25519(msgEphPriv, recipientStaticPub)     // es: per-message ephemeral -> recipient static
-dhEphRatchet    = X25519(msgEphPriv, recipientRkPub)         // ee: per-message ephemeral -> recipient rotating subkey
+dhEphRatchet    = X25519(msgEphPriv, recipientSubkeyPub)     // ee: per-message ephemeral -> recipient rkPub/bkPub
 dhStatic        = X25519(senderStaticPriv, recipientStaticPub) // ss: mutual static ECDH
-dhSenderRatchet = X25519(senderStaticPriv, recipientRkPub)   // se: sender static -> recipient rotating subkey
-(kemCt, kemSs)  = ML-KEM-768.Encaps(recipientRkPqPub)        // pq_ee: 1088 B ct, 32 B rotating PQ shared secret
+dhSenderRatchet = X25519(senderStaticPriv, recipientSubkeyPub) // se: sender static -> recipient rkPub/bkPub
+(kemCt, kemSs)  = ML-KEM-768.Encaps(recipientSubkeyPqPub)    // pq_ee: 1088 B ct, 32 B rotating PQ shared secret
 
-aad    = ASCII("v5:" || rkId || ":") || ephPub32 || kemCt1088
+aad    = ASCII("v5:" || subkeyId || ":") || ephPub32 || kemCt1088
 salt   = SHA-256(aad)
 ikm    = dhEphStatic || dhEphRatchet || dhStatic || dhSenderRatchet || kemSs // 160 bytes
 msgKey = HKDF-SHA256(ikm, salt, info = "ghostchat-v5-pqratchet-x25519-mlkem768-chacha20poly1305", L = 32)
 box    = ChaCha20-Poly1305.Seal(key = msgKey, nonce = random12, plaintext = PadToBucket(signedJson), aad = aad)
 
-// Inner Signed JSON (SIGMA-style encrypted signature):
+// Inner Signed JSON (includes signed kciTs UTC ms + 128-bit kciNonce inside canonicalPayload):
 kciSig = Ed25519.Sign(senderKciPriv, ASCII("gc-kci-v1|" || senderPub || "|" || recipientPub || "|" || canonicalPayload))</code></pre>
-      <p>
-        <strong>Full Key Compromise Impersonation (KCI) Immunity &amp; Repudiability Trade-off:</strong> Relying solely
-        on ECDH secrets would leave two KCI surfaces if an adversary compromised the recipient's device: (a) forging
-        messages under any still-retained (&le;144h) <code>rkPriv</code> epoch, or (b) forcing a fallback to
-        static-only <code>v4:</code>. To close both surfaces, every 1-on-1 inner payload carries an encrypted
-        <code>Ed25519</code> signature (<code>kciPub</code>, <code>kciSig</code>) pinned per contact on first verified
-        receipt (<code>gc_kci_sig_pub_&lt;id&gt;</code>). Even an attacker who extracts <em>all</em> of the recipient's
-        static keys and all 144h of retained ratchet keys cannot forge a valid <code>v5:</code> or <code>v4:</code>
-        packet from any pinned contact because they lack the contact's <code>senderKciPriv</code>. <em>Deniability
-        boundary:</em> because <code>kciSig</code> is sealed inside the symmetric AEAD layer, passive network observers
-        obtain zero third-party verifiable signatures, whereas a malicious recipient who logs decrypted inner payloads
-        holds a cryptographic signature by <code>kciPub</code>.
-      </p>
-
-      <h3>2.3 Strict Anti-Downgrade Pinning &amp; 144-Hour Time-Indexed Anti-Replay</h3>
       <ul>
-        <li><strong>Strict <code>v5</code> / <code>v4</code> Floor Pinning:</strong> Once a contact reaches <code>floor == 5</code> (or pins <code>kciPub</code>), <em>every</em> content packet—both normal <code>v5:</code> traffic and &gt;72h-idle <code>v4:</code> wake-up fallbacks—<strong>must</strong> carry a valid <code>Ed25519</code> signature matching the contact's pinned <code>kciPub</code>. Unsigned <code>v4:</code> downgrades and all classical <code>v3:</code>/<code>v2:</code>/<code>v1</code> content packets are rejected (only an empty <code>pq_resync</code> recovery ping carrying zero chat/media content is accepted on <code>v3:</code>).</li>
-        <li><strong>Epoch-Matched 144h Anti-Replay Cache:</strong> Foreground and background isolates maintain a persistent time-indexed map of <code>SHA-256("gc-replay-v1:" || innerCiphertext)</code> digests for the full <strong>144-hour</strong> epoch retention lifetime (up to <code>8,192</code> entries per scope), preventing captured ciphertexts from being replayed while their decryption epoch remains valid.</li>
+        <li><strong>KCI Defense &amp; Out-of-Band Pinning Boundary:</strong> Every 1-on-1 inner payload carries an encrypted <code>Ed25519</code> signature (<code>kciPub</code>, <code>kciSig</code>). When adding a contact via QR code or invite link (<code>&amp;k=&lt;64-hex&gt;</code>), <code>kciPub</code> is <strong>pre-pinned out-of-band before any network packet arrives</strong>, preventing first-packet TOFU race attacks even if the user's static keys were pre-compromised. Furthermore, <code>kciPub</code> is cryptographically bound into the 60-digit Triple-Key Safety Number (<code>ghostchat-safety-number-v3-pq-kci</code>) and verification QR. <em>Residual TOFU boundary:</em> if a user adds a contact solely by pasting a bare 64-hex Ghost ID without an invite URL and does not verify the 60-digit Safety Number, the first verified packet pins <code>kciPub</code> via Trust-On-First-Use.</li>
+        <li><strong>Deniability Trade-off:</strong> Because <code>kciSig</code> resides inside the symmetric AEAD ciphertext, passive network relays observe zero third-party verifiable signatures, whereas a recipient who records decrypted inner JSON payloads possesses a non-repudiable signature under <code>kciPub</code>.</li>
+      </ul>
+
+      <h3>2.3 Anti-Downgrade Pinning, 96h Signed Freshness &amp; 156h Anti-Replay</h3>
+      <ul>
+        <li><strong>Strict <code>v5</code> / Signed-<code>v4</code> Floor Pinning:</strong> Once a contact reaches <code>floor == 5</code> or has a pinned <code>kciPub</code>, <em>every</em> content packet—both <code>v5:</code> and &gt;30d-idle <code>v4:</code> wake-up packets—must carry a valid, fresh <code>Ed25519</code> signature under the pinned <code>kciPub</code>. Unsigned <code>v4:</code> packets and all classical <code>v3:</code>/<code>v2:</code>/<code>v1</code> content packets are rejected (only an empty <code>pq_resync</code> recovery signal carrying zero user content is permitted on <code>v3:</code>).</li>
+        <li><strong>Two-Tier Replay Elimination (Zero Timeless <code>v4:</code> Replay):</strong> Every signed packet must carry signed <code>kciTs</code> and 128-bit <code>kciNonce</code> satisfying <code>&minus;15 min &le; now &minus; kciTs &le; 96 hours</code> (<code>72h</code> Dead-Drop TTL + <code>24h</code> clock-skew tolerance), while each isolate maintains a persistent <strong>156-hour</strong> time-indexed cache of <code>SHA-256("gc-replay-v1:" || innerCiphertext)</code> digests (up to <code>8,192</code> entries per scope). Because <code>ReplayCacheTTL (156h) &gt; SignedMaxAge (96h)</code>, a captured static <code>v4:</code> or <code>v5:</code> packet is blocked by the hash cache throughout its entire 96h freshness window and rejected via stale signed <code>kciTs</code> forever thereafter (assuming &le;8,192 distinct incoming packets within 96h per device).</li>
       </ul>
     </section>
 
     <section class="wp-section">
       <h2><span class="num">03</span> Post-Quantum Sealed Sender (<code>v4</code> <code>sealedPq</code>) &amp; Metadata Boundaries</h2>
       <p>
-        When sending a <code>v5:</code> packet to a peer whose static <code>ML-KEM-768</code> public key is known
-        (which confirms the recipient runs a <code>sealedPq</code>-capable <code>v1.0.14+</code> client), Ghost Chat
-        encapsulates the outer Sealed-Sender envelope with hybrid <strong><code>X25519 + ML-KEM-768</code></strong>
-        (<code>{"v": 4, "sealedPq": "..."}</code>). Legacy <code>v1.0.x</code> peers, &gt;72h-idle <code>v4:</code>
-        wake-up packets, and initial pre-PQ contact requests use classical <code>{"v": 3, "sealed": "..."}</code> for
-        backward compatibility:
+        Whenever the inner payload uses <code>v5:</code> (which covers both active primary <code>rkId</code> traffic and
+        3-to-30-day idle backup <code>bkId</code> traffic) and the recipient's static <code>ML-KEM-768</code> public key
+        is known, Ghost Chat encapsulates the outer Sealed-Sender envelope with hybrid
+        <strong><code>X25519 + ML-KEM-768</code></strong> (<code>{"v": 4, "sealedPq": "..."}</code>). Legacy
+        <code>v1.0.x</code> peers, &gt;30d-idle <code>v4:</code> wake-up packets, and initial pre-PQ contact requests
+        use classical <code>{"v": 3, "sealed": "..."}</code>:
       </p>
-      <pre><code>// Outer Wire Format (on active v5 sessions): {"v": 4, "sealedPq": "&lt;base64(...)&gt;"}
+      <pre><code>// Outer Wire Format (on v5 sessions): {"v": 4, "sealedPq": "&lt;base64(...)&gt;"}
 sealDh               = X25519(sealEphPriv, recipientStaticPub)
 (sealKemCt, sealSs)  = ML-KEM-768.Encaps(recipientStaticPqPub)
 sealAad              = sealEphPub32 || sealKemCt1088
@@ -478,20 +489,24 @@ sealSalt             = SHA-256(sealAad)
 sealKey              = HKDF-SHA256(sealDh || sealSs, sealSalt, info = "ghostchat-sealed-sender-v2-pq-mlkem768", L = 32)
 sealedPq             = sealEphPub32 || sealKemCt1088 || nonce12 || ChaCha20-Poly1305.Seal(sealKey, innerJson, aad = sealAad)</code></pre>
       <ul>
-        <li><strong>Static-Key Metadata Boundary:</strong> Because outer Sealed-Sender envelopes must be decapsulable by the recipient prior to knowing which sender state to load, both <code>sealedPq</code> and <code>sealed</code> encrypt to the recipient's <em>static</em> public keys. Consequently, while <code>sealedPq</code> hides sender identity from relays and Harvest-Now-Decrypt-Later quantum observers, <strong>later compromise of the recipient's static private keys reveals historical sender identities</strong> in recorded outer envelopes (even though the inner <code>v5:</code> message contents remain undecryptable once their 144h subkeys expire).</li>
-        <li><strong>Bucket Padding vs. Network IP/Timing:</strong> Uniform size buckets (<code>512 B</code> &ndash; <code>32 KB</code>) mitigate packet-length correlation only; they do not hide client IP addresses or transmission timestamps. Network-layer IP hiding requires enabling <strong>SOCKS5 / Tor Proxy</strong> for messaging and <strong>Always Relay Calls (Hide IP)</strong> for WebRTC.</li>
+        <li><strong>Static-Key Metadata Boundary:</strong> Because outer Sealed-Sender envelopes must be decapsulable before identifying the sender, both <code>sealedPq</code> and <code>sealed</code> target the recipient's <em>static</em> public keys. Thus, while <code>sealedPq</code> hides sender identity from relays and Harvest-Now-Decrypt-Later quantum observers, <strong>later extraction of the recipient's static private keys reveals historical sender identities</strong> in recorded outer traffic (while inner <code>v5:</code> contents remain undecryptable once their 156h/34d subkeys are purged).</li>
+        <li><strong>Bucket Padding vs. Network IP/Timing:</strong> Uniform size buckets (<code>512 B</code> &ndash; <code>32 KB</code>) mitigate packet-length correlation only; they do not conceal client IP addresses or transmission timing. Network-layer IP hiding requires enabling <strong>SOCKS5 / Tor Proxy</strong> for messaging and <strong>Always Relay Calls (Hide IP)</strong> for WebRTC.</li>
       </ul>
     </section>
 
     <section class="wp-section">
-      <h2><span class="num">04</span> Multi-Node Blind Dead-Drop Mailbox &amp; Anti-Flood Fair Queuing</h2>
+      <h2><span class="num">04</span> Dual-Queue Multi-Node Dead-Drop Mailbox &amp; <code>/48</code> Anti-Flood</h2>
       <p>
-        Envelopes are replicated across up to <strong>4 independent HTTPS Dead-Drop nodes</strong> (federated manifest
-        nodes plus optional user-configured self-hosted nodes) under <code>mailboxId = SHA-256("gc-mbx-v1:" || recipientPubHex)</code> (72h TTL):
+        Offline Sealed-Sender envelopes are replicated across up to <strong>4 independent HTTPS Dead-Drop nodes</strong>
+        (72h TTL; one node run by Juvian Studio by default, more if the user adds them) using a <strong>Dual-Queue Isolation</strong> design that separates accepted contacts from public
+        strangers:
       </p>
       <ul>
-        <li><strong>Preimage Hiding vs. Known-ID Visibility:</strong> Untrusted Dead-Drop operators cannot invert <code>mailboxId</code> to enumerate Ghost IDs, and endpoint-bound 128-bit <code>mbxAck</code> preimages prevent third parties knowing a public Ghost ID from deleting queued items (only the envelope's sender or recipient knows its <code>mbxAck</code>). An adversary who already knows a target's Ghost ID can derive <code>mailboxId</code> and query queue count/timestamps on a public node without learning sender identities or plaintext.</li>
-        <li><strong>Queue-Flooding Defenses &amp; Residual DoS Boundary:</strong> Reference Dead-Drop nodes enforce a per-<code>(IP /64, mailboxId)</code> push limit (<code>15</code> pushes / 5 min), a <code>120</code>-envelope queue capacity, a per-source daily-salted bucket cap (<code>30</code> items max per source network), and <strong>Fair-Queue Eviction</strong> (evicting the oldest item from the heaviest source bucket first so single/few-IP floods overwrite their own spam rather than evicting honest contacts' messages). A large distributed botnet knowing a victim's Ghost ID can still degrade public node availability; high-profile users can configure private self-hosted Dead-Drop URLs in <strong>Settings &rarr; Dead-Drop Mailbox Nodes</strong>.</li>
+        <li><strong>Unguessable Private Contacts Queue (<code>privateMailboxId</code>):</strong> Each device generates a secret 256-bit capability token (<code>mbxSecret</code>) shared <em>only</em> with accepted contacts inside E2EE packets (<code>mbxTok</code>) and out-of-band QR/invite links (<code>&amp;m=&lt;64-hex&gt;</code>). Contacts push exclusively to:
+          <pre><code>privateMailboxId = SHA-256("gc-mbx-priv-v2:" || recipientPubHex || ":" || recipientMbxSecret)</code></pre>
+          An external adversary who knows a target's public Ghost ID <strong>cannot compute, query, or flood</strong> the target's <code>privateMailboxId</code>—preventing strangers or residential IPv6 floods from ever evicting or delaying messages from accepted friends (unless a malicious/compromised accepted contact leaks <code>mbxSecret</code>).
+        </li>
+        <li><strong>Isolated Public Contact-Request Queue (<code>publicMailboxId</code>) &amp; <code>/48</code> IPv6 Fair Queuing:</strong> Initial contact requests from strangers who lack <code>mbxSecret</code> (and legacy <code>v1.0.x</code> peers) route to the separate queue <code>publicMailboxId = SHA-256("gc-mbx-v1:" || recipientPubHex)</code>. Recipients pull and ACK <code>[privateMailboxId, publicMailboxId]</code> in a single batched request. On each queue, the reference edge implementation (<code>tool/cloudflare_worker.js</code>) normalizes IPv6 clients to their <strong><code>/48</code> ISP allocation prefix</strong> (preventing a residential <code>/56</code> from spawning 256 distinct <code>/64</code> source buckets), enforces <code>20</code> pushes / 5 min per <code>(IP /48, mailboxId)</code>, caps each daily-salted <code>/48</code> source bucket at <code>60</code> items, and applies <code>120</code>-item Fair-Queue Eviction. <em>Operational note:</em> edge anti-flood limits apply on nodes running the deployed <code>REV 1.6</code> Worker script; a globally distributed multi-ASN botnet can still saturate the public contact-request queue without affecting the isolated <code>privateMailboxId</code> queue.</li>
       </ul>
     </section>
 
@@ -502,13 +517,13 @@ sealedPq             = sealEphPub32 || sealKemCt1088 || nonce12 || ChaCha20-Poly
         fan-out transport</strong>:
       </p>
       <ul>
-        <li><strong>Pairwise Sender Authentication (Anti-Spoofing Inside Groups):</strong> Ghost Chat does <em>not</em> publish group messages to an unauthenticated shared topic. Instead, when Alice sends a <code>group_msg</code>, her client unicasts the packet individually to each joined member wrapped inside that member's <strong>1-on-1 Sealed-Sender + <code>v5:</code>/<code>v4:</code> + <code>Ed25519</code>-signed envelope</strong>. Upon decryption, <code>GroupService</code> binds message authorship strictly to the authenticated 1-on-1 outer/inner <code>senderPubKey</code> (verifying membership in <code>group.members</code>)—so one group member <strong>cannot</strong> impersonate another group member despite holding the shared <code>groupKey</code>.</li>
-        <li><strong>Shared Epoch Payload Key (<code>keyEpoch</code>):</strong> The inner message text/media key (<code>cipherB64</code>) is encrypted under the group's 256-bit <code>ChaCha20-Poly1305</code> <code>groupKey</code> with <code>aad = ASCII("gc-grp-v1:" || groupId || ":" || keyEpoch)</code>. Removing a member rotates the group to <code>keyEpoch + 1</code> via fresh 1-on-1 envelopes to remaining members. Unlike 1-on-1 <code>v5:</code>, messages within an unchanged <code>keyEpoch</code> share the same symmetric <code>groupKey</code> across current members.</li>
+        <li><strong>Pairwise Inner Sender Authentication (Anti-Spoofing Inside Groups):</strong> Ghost Chat has no unauthenticated outer sender header and no shared group publish topic. When Alice sends a <code>group_msg</code>, her client unicasts the packet individually to each joined member wrapped inside that member's 1-on-1 Sealed-Sender envelope (<code>{"sender": alicePub, "data": "v5:..."}</code>). The recipient first opens Sealed Sender and authenticates <code>alicePub</code> via 1-on-1 ECDH + Alice's pinned <code>Ed25519</code> <code>kciSig</code> before <code>GroupService</code> verifies <code>alicePub &isin; group.members</code>—so another group member holding <code>groupKey</code> cannot spoof messages as Alice.</li>
+        <li><strong>Shared Epoch Payload Key (<code>keyEpoch</code>):</strong> The inner group text/media key (<code>cipherB64</code>) is encrypted under the group's 256-bit <code>ChaCha20-Poly1305</code> <code>groupKey</code> with <code>aad = ASCII("gc-grp-v1:" || groupId || ":" || keyEpoch)</code>. Removing a member rotates the group to <code>keyEpoch + 1</code> via fresh 1-on-1 envelopes to remaining members. Unlike 1-on-1 <code>v5:</code>, messages within an unchanged <code>keyEpoch</code> share the same symmetric <code>groupKey</code> across current members.</li>
       </ul>
     </section>
 
     <section class="wp-section">
-      <h2><span class="num">06</span> Call IP Privacy, View-Once Ephemerality &amp; Coercion Defense</h2>
+      <h2><span class="num">06</span> Call IP Privacy, Triple-Key Safety Numbers &amp; Coercion Defense</h2>
       <table>
         <thead>
           <tr>
@@ -519,19 +534,19 @@ sealedPq             = sealEphPub32 || sealKemCt1088 || nonce12 || ChaCha20-Poly
         <tbody>
           <tr>
             <td><strong>Always Relay Calls (Hide IP)</strong></td>
-            <td>Sets WebRTC <code>iceTransportPolicy: "relay"</code> and omits STUN servers so local/reflexive IP candidates are never gathered or disclosed to the remote peer.</td>
+            <td>Sets WebRTC <code>iceTransportPolicy: "relay"</code> and strips STUN servers so local/reflexive IP candidates are never gathered or disclosed to the remote peer.</td>
           </tr>
           <tr>
-            <td><strong>60-Digit Dual-Key Safety Numbers</strong></td>
-            <td>1,024-round iterated <code>SHA-256</code> fingerprint binding both peers' sorted <code>X25519</code> and static <code>ML-KEM-768</code> public keys (<code>ghostchat-safety-number-v2-pq</code>). Out-of-band comparison detects any MITM key substitution during contact exchange.</td>
+            <td><strong>60-Digit Triple-Key Safety Numbers</strong></td>
+            <td>1,024-round iterated <code>SHA-256</code> fingerprint binding both peers' sorted <code>X25519</code>, static <code>ML-KEM-768</code>, and <code>Ed25519</code> <code>kciPub</code> keys (<code>ghostchat-safety-number-v3-pq-kci</code>), plus verification QR codes (<code>?sn=</code>). Out-of-band comparison detects any MITM or TOFU key substitution.</td>
           </tr>
           <tr>
             <td><strong>1&times; View-Once Media &amp; Voice</strong></td>
-            <td>Writes a crash-safe burn sentinel (<code>ghost_viewonce_open_*</code>) on open and enforces native <code>FLAG_SECURE</code> / iOS secure canvas; media and voice files self-destruct from disk upon viewer exit, app pause, or audio completion (cannot defend against an external physical camera photographing the screen).</td>
+            <td>Writes a crash-safe burn sentinel (<code>ghost_viewonce_open_*</code>) on open and enforces native <code>FLAG_SECURE</code> / iOS secure canvas; media and voice files self-destruct from disk upon viewer exit, app pause, or audio completion (cannot block an external physical camera photographing the display).</td>
           </tr>
           <tr>
             <td><strong>Duress PIN &amp; App Switcher Shield</strong></td>
-            <td>Entering the secondary Duress PIN wipes real chats, contacts, <code>v5:</code> ratchet rings, anti-replay caches, and iOS NSE Keychain state before entering Camouflage Mode; lifecycle transitions apply a 24px Gaussian blur shield before OS snapshots.</td>
+            <td>Entering the secondary Duress PIN wipes real chats, contacts, primary &amp; backup <code>v5:</code> ratchet rings, private Dead-Drop secrets, anti-replay caches, and iOS NSE Keychain state before entering Camouflage Mode; lifecycle transitions apply a 24px Gaussian blur shield before OS snapshots.</td>
           </tr>
           <tr>
             <td><strong>Signed Relay Directory</strong></td>

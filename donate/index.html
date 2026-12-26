@@ -16,15 +16,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://juvianstudio.github.io/ghostchat/donate/" />
 
-  <link rel="icon" href="../assets/logo1.png" type="image/png" />
-  <link rel="apple-touch-icon" href="../assets/logo1.png" />
+  <meta property="og:image" content="https://juvianstudio.github.io/ghostchat/assets/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="../assets/icon.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
 
   <style>
     :root {
@@ -173,9 +172,21 @@
       background: rgba(121, 40, 202, 0.42);
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 1100px) {
       .nav-right a:not(.nav-btn-home) {
         display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-brand-text,
+      .nav-btn-home span {
+        display: none;
+      }
+
+      nav,
+      .nav-right {
+        gap: 0.6rem;
       }
     }
 
@@ -491,6 +502,13 @@
     }
 
     /* FOOTER */
+    h1,
+    h2,
+    h3 {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
     footer {
       border-top: 1px solid var(--border-light);
       padding: 2.2rem 1.25rem 2.8rem;
@@ -622,7 +640,7 @@
   <header>
     <nav>
       <a href="../" class="nav-brand">
-        <img src="../assets/logo1.png" alt="Ghost Chat" />
+        <img src="../assets/icon.png" alt="Ghost Chat" />
         <span class="nav-brand-text">GHOST CHAT</span>
         <span class="page-pill-tag" data-i18n="nav_donate">Donate</span>
       </a>
@@ -893,7 +911,7 @@
     <div class="footer-links">
       <a href="../" data-i18n="nav_home">Home</a>
       <a href="../wiki/" data-i18n="nav_wiki_docs">Wiki &amp; Docs</a>
-      <a href="../whitepaper/">Security Whitepaper</a>
+      <a href="../whitepaper/" data-i18n="nav_whitepaper">Security Whitepaper</a>
       <a href="../#privacy" data-i18n="nav_privacy">Privacy Policy</a>
       <a href="../#terms" data-i18n="nav_terms">Terms of Service</a>
       <a href="https://discord.gg/sCf68qus9z" target="_blank" rel="noopener noreferrer" data-i18n="footer_discord">Discord Community</a>
@@ -916,17 +934,18 @@
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="../assets/qrcode.min.js"></script>
   <script src="../donate-config.js?v=2"></script>
   <script>
     function copyTextWithFeedback(text, btnEl) {
       if (!text) return;
       const done = () => {
-        if (!btnEl) return;
+        if (!btnEl || btnEl.dataset.copied) return;
+        btnEl.dataset.copied = '1';
         const origHtml = btnEl.innerHTML;
         const copiedLabel = (window.__ghostI18nDict && window.__ghostI18nDict.donate_copied) || 'Copied!';
         btnEl.innerHTML = '<i class="fa-solid fa-check"></i> <span>' + copiedLabel + '</span>';
-        setTimeout(() => { btnEl.innerHTML = origHtml; }, 1800);
+        setTimeout(() => { btnEl.innerHTML = origHtml; delete btnEl.dataset.copied; }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done).catch(() => {

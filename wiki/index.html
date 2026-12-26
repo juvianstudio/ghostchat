@@ -16,15 +16,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://juvianstudio.github.io/ghostchat/wiki/" />
 
-  <link rel="icon" href="../assets/logo1.png" type="image/png" />
-  <link rel="apple-touch-icon" href="../assets/logo1.png" />
+  <meta property="og:image" content="https://juvianstudio.github.io/ghostchat/assets/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="../assets/icon.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
 
   <style>
     :root {
@@ -197,9 +196,27 @@
       background: rgba(121, 40, 202, 0.42);
     }
 
+    /* long translations need the room; the same links are in the footer */
+    @media (max-width: 1220px) {
+      .nav-right a:not(.nav-btn-home):not(.nav-donate-link) {
+        display: none;
+      }
+    }
+
     @media (max-width: 760px) {
       .nav-right a:not(.nav-btn-home) {
         display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-brand-text,
+      .nav-btn-home span {
+        display: none;
+      }
+
+      nav {
+        gap: 0.6rem;
       }
     }
 
@@ -331,7 +348,7 @@
 
     @media (max-width: 920px) {
       .wiki-shell {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -484,8 +501,15 @@
       margin-bottom: 0.9rem;
     }
 
+    @media (max-width: 560px) {
+      .wiki-card-header {
+        flex-wrap: wrap;
+      }
+    }
+
     .wiki-card-title-wrap {
       display: flex;
+      min-width: 0;
       align-items: center;
       gap: 0.85rem;
       flex-wrap: wrap;
@@ -591,6 +615,7 @@
       color: var(--accent-cyan);
       padding: 0.12rem 0.38rem;
       border-radius: 6px;
+      overflow-wrap: anywhere;
     }
 
     .callout {
@@ -628,6 +653,13 @@
       color: var(--text-muted);
     }
 
+    h1,
+    h2,
+    h3 {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
     footer {
       border-top: 1px solid var(--border-light);
       padding: 2.25rem 1.25rem;
@@ -661,7 +693,7 @@
   <header>
     <nav>
       <a href="../" class="nav-brand">
-        <img src="../assets/logo1.png" alt="Ghost Chat Logo" />
+        <img src="../assets/icon.png" alt="Ghost Chat Logo" />
         <span class="nav-brand-text">GHOST CHAT</span>
         <span class="wiki-pill-tag">WIKI</span>
       </a>
@@ -678,7 +710,7 @@
   </header>
 
   <section class="wiki-hero">
-    <div class="wiki-hero-tag"><i class="fa-solid fa-book-open"></i> <span data-i18n="wiki_tag">Official Documentation • v1.0.15</span></div>
+    <div class="wiki-hero-tag"><i class="fa-solid fa-book-open"></i> <span data-i18n="wiki_tag">Official Documentation • v1.0.16</span></div>
     <h1 data-i18n-html="wiki_hero_title">Ghost Chat <span>Knowledge Base</span></h1>
     <p data-i18n="wiki_hero_sub">Everything you need to know about how Ghost Chat works under the hood—from Post-Quantum cryptography and Duress PIN Camouflage to Group Calls, .ghostkey backups, and Tor routing.</p>
 
@@ -740,6 +772,7 @@
           <a class="toc-link" href="#edge-mailbox"><i class="fa-solid fa-inbox"></i> <span data-i18n="wiki_t_mailbox">Zero-Knowledge Mailbox</span></a>
           <a class="toc-link" href="#socks5-tor"><i class="fa-solid fa-mask"></i> <span data-i18n="wiki_t_tor">SOCKS5 / Tor &amp; Strict P2P</span></a>
           <a class="toc-link" href="#relays-updates"><i class="fa-solid fa-arrows-rotate"></i> <span data-i18n="wiki_t_relays">Signed Relays &amp; Updates</span></a>
+          <a class="toc-link" href="#own-servers"><i class="fa-solid fa-network-wired"></i> <span data-i18n="wiki_t_own_servers">Own Servers</span></a>
           <a class="toc-link" href="#background-sync"><i class="fa-solid fa-bolt"></i> <span data-i18n="wiki_t_bgsync">Android Background Sync</span></a>
           <a class="toc-link" href="#permissions"><i class="fa-solid fa-sliders"></i> <span data-i18n="wiki_t_perms">Permissions Explained</span></a>
         </div>
@@ -763,7 +796,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-fingerprint"></i></div>
             <h2 data-i18n="wh_ghost_id">Ghost ID &amp; Zero Accounts</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="ghost-id"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="ghost-id"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
@@ -784,7 +817,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-qrcode"></i></div>
             <h2 data-i18n="wh_adding_contacts">Adding Contacts, Invite Links &amp; Contact Requests</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="adding-contacts"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="adding-contacts"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">Android</span>
@@ -796,7 +829,7 @@
         <ul>
           <li><strong>Scan QR:</strong> Point your camera at a friend's personal QR code (from their top-right QR icon) to add them instantly in person.</li>
           <li><strong>Enter ID:</strong> Paste a 64-character Ghost ID, assign a local nickname, and optionally attach a short <strong>intro message</strong> so they know who you are.</li>
-          <li><strong>Share Invite Link:</strong> Send a clickable invite link (<code>juvianstudio.github.io/ghostchat/add/?id=...</code>) over any channel. Tapping it opens Ghost Chat directly to add you.</li>
+          <li><strong>Share Invite Link:</strong> Send a clickable invite link (<code>juvianstudio.github.io/ghostchat/add/#id=...</code>) over any channel. Tapping it opens Ghost Chat directly to add you.</li>
         </ul>
         <p>When someone adds you first, their request appears under <strong>Add &gt; Requests</strong> (and as a live popup if you're in the app) where you can <strong>Add Back</strong>, <strong>Add Later</strong>, or <strong>Ignore / Block</strong>.</p>
         </div>
@@ -808,7 +841,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-star"></i></div>
             <h2 data-i18n="wh_favorites">Speed-Dial Favorites</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="favorites"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="favorites"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
@@ -831,7 +864,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-reply"></i></div>
             <h2 data-i18n="wh_chat_composer">Fast Swipe-to-Reply, Expandable Composer &amp; Inline Emoji/GIF/Stickers</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="chat-composer"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="chat-composer"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">Android</span>
@@ -857,7 +890,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-fire-flame-curved"></i></div>
             <h2 data-i18n="wh_ghost_media">Ghost Media (Single-View Self-Destruct)</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="ghost-media"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="ghost-media"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">Android</span>
@@ -880,7 +913,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-clock-rotate-left"></i></div>
             <h2 data-i18n="wh_chat_retention">Per-Chat Retention &amp; Mutual Auto-Accept Transfers</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="chat-retention"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="chat-retention"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
@@ -899,7 +932,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-bell"></i></div>
             <h2 data-i18n="wh_notifications">Customizable Notification Privacy Previews</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="notifications"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="notifications"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">Android</span>
@@ -925,7 +958,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-users"></i></div>
             <h2 data-i18n="wh_group_chats">Zero-Knowledge Encrypted Group Chats</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="group-chats"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="group-chats"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
@@ -948,7 +981,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-video"></i></div>
             <h2 data-i18n="wh_calls">HD 1-on-1 &amp; Group Audio/Video Calls</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="calls"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="calls"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">Android</span>
@@ -975,18 +1008,18 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
             <h2 data-i18n="wh_post_quantum">v5 Post-Quantum Ephemeral Ratchet &amp; PQ Sealed Sender</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="post-quantum"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="post-quantum"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge pq">NIST FIPS 203 ML-KEM-768</span>
           <span class="p-badge pq">v5 Ephemeral Subkey Ratchet</span>
         </div>
         <div class="wiki-body" data-i18n-html="wb_post_quantum">
-        <p>Ghost Chat protects 1-on-1 chats against both <em>&ldquo;Harvest Now, Decrypt Later&rdquo;</em> quantum adversaries and future static-key compromise:</p>
+        <p>Ghost Chat protects 1-on-1 chats against <em>&ldquo;Harvest Now, Decrypt Later&rdquo;</em> quantum adversaries, static-key compromise, and Key Compromise Impersonation (KCI):</p>
         <ul>
-          <li><strong>v5 Continuous PQ Ephemeral Ratchet:</strong> Combines per-message ephemeral <strong>X25519</strong> and rotating <strong>X25519 + NIST FIPS 203 ML-KEM-768</strong> epoch subkeys (rotated every 15 messages or 6 hours, with hard 72-hour key eviction and zeroization) into a 256-bit <strong>ChaCha20-Poly1305 AEAD</strong> key, plus protocol anti-downgrade pinning and cryptographic anti-replay.</li>
-          <li><strong>Post-Quantum Sealed Sender (<code>sealedPq</code>):</strong> Even the outer sender-identity wrapper is encapsulated with hybrid <code>X25519 + ML-KEM-768</code> so public relays and future quantum adversaries cannot see who sent a packet.</li>
-          <li><strong>Uniform Bucket Padding:</strong> Ciphertexts are padded into standardized size tiers to resist packet-length correlation (combine with <strong>SOCKS5 / Tor Proxy</strong> to also hide your IP address from relays). See the <a href="../whitepaper/" style="color:var(--accent-cyan);">Cryptographic Security Whitepaper</a> for full wire equations and threat-model boundaries.</li>
+          <li><strong>v5 Dual-Ring PQ Ephemeral Ratchet &amp; Ed25519 KCI Defense:</strong> Combines per-message ephemeral <strong>X25519</strong> with clock-aligned rotating <strong>X25519 + NIST FIPS 203 ML-KEM-768</strong> epoch subkeys (primary subkeys rotated every 12h or 50 content messages with a 4h spacing floor, 72h sender max-use from signed <code>rkTs</code>, and 156h recipient retention—backed by a 14-day rotated, 30-day valid backup <code>v5:</code> subkey <code>bkId</code> so multi-week idle chats keep forward secrecy) plus QR/Safety-Number pinned <strong>Ed25519</strong> KCI signatures with 96h timestamp freshness and 156h anti-replay.</li>
+          <li><strong>Post-Quantum Sealed Sender (<code>sealedPq</code>):</strong> On <code>v5:</code> sessions, the outer sender-identity wrapper is encapsulated with hybrid <code>X25519 + ML-KEM-768</code> so public relays and future quantum observers cannot read sender metadata in transit.</li>
+          <li><strong>Uniform Bucket Padding:</strong> Ciphertexts are padded into standardized size tiers to resist packet-length correlation (combine with <strong>SOCKS5 / Tor Proxy</strong> to also hide your IP address from relays). See the <a href="../whitepaper/" style="color:var(--accent-cyan);">Cryptographic Security Whitepaper (REV 1.6)</a> for full wire equations and threat-model boundaries.</li>
         </ul>
         </div>
       </article>
@@ -997,13 +1030,13 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-key"></i></div>
             <h2 data-i18n="wh_safety_numbers">60-Digit Safety Numbers</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="safety-numbers"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="safety-numbers"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
         </div>
         <div class="wiki-body" data-i18n-html="wb_safety_numbers">
-        <p>Open any contact's profile and tap <strong>Verify Safety Number</strong> to view a deterministic 60-digit numeric fingerprint (and scannable verification QR code) derived symmetrically from both your and your contact's X25519 and ML-KEM-768 public keys. Comparing Safety Numbers in person or over a trusted channel cryptographically verifies key equality and detects any man-in-the-middle key substitution during contact exchange.</p>
+        <p>Open any contact's profile and tap <strong>Verify Safety Number</strong> to view a deterministic 60-digit numeric fingerprint (and scannable verification QR code) derived symmetrically from both your and your contact's X25519, static ML-KEM-768, and Ed25519 KCI-signing public keys. Comparing Safety Numbers in person or over an independent channel verifies all three keys and detects any man-in-the-middle key substitution during contact exchange.</p>
         </div>
       </article>
 
@@ -1013,7 +1046,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-lock"></i></div>
             <h2 data-i18n="wh_pin_lock">PIN Lock, Biometrics &amp; 10-Attempt Auto-Wipe</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="pin-lock"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="pin-lock"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">Android</span>
@@ -1036,7 +1069,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-user-secret"></i></div>
             <h2 data-i18n="wh_duress_pin">Duress / Panic PIN &amp; Camouflage Mode</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="duress-pin"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="duress-pin"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">iOS</span>
@@ -1063,7 +1096,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-eye-slash"></i></div>
             <h2 data-i18n="wh_screen_security">Screen Security &amp; Screenshot Alerts</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="screen-security"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="screen-security"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">Android / Windows / macOS (Block)</span>
@@ -1083,7 +1116,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-ban"></i></div>
             <h2 data-i18n="wh_blocking_reporting">Persistent Blocking, Abuse Reports &amp; 1-Tap Data Purge</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="blocking-reporting"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="blocking-reporting"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
@@ -1106,7 +1139,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-file-shield"></i></div>
             <h2 data-i18n="wh_ghostkey_backup">Encrypted .ghostkey Offline Backups</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="ghostkey-backup"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="ghostkey-backup"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
@@ -1130,7 +1163,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-laptop"></i></div>
             <h2 data-i18n="wh_linked_devices">Multi-Device Desktop Companion Linking</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="linked-devices"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="linked-devices"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">macOS</span>
@@ -1155,7 +1188,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-inbox"></i></div>
             <h2 data-i18n="wh_edge_mailbox">Zero-Knowledge Encrypted Edge Mailbox</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="edge-mailbox"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="edge-mailbox"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">iOS</span>
@@ -1163,11 +1196,11 @@
           <span class="p-badge pq">Blind SHA-256 Queue</span>
         </div>
         <div class="wiki-body" data-i18n-html="wb_edge_mailbox">
-        <p>When a friend's phone is locked, offline, or suspended in iOS background / Android Deep Doze, Ghost Chat ensures messages, avatar updates, and group invitations still arrive reliably:</p>
+        <p>When a friend's phone is locked, offline, or suspended in iOS background / Android Deep Doze, Ghost Chat ensures messages, avatar updates, and group invitations still arrive reliably across decentralized Dead-Drop nodes:</p>
         <ul>
-          <li>Only the <strong>already-encrypted Sealed-Sender ciphertext</strong> is temporarily queued under a blind one-way <strong>SHA-256 hash</strong> of the recipient's key.</li>
+          <li><strong>Isolated Private vs. Public Queues:</strong> Accepted contacts push Sealed-Sender ciphertexts to an unguessable <strong>Private Contacts Queue</strong> (derived from a secret 256-bit capability token shared only via QR/invite or E2EE), keeping friends' messages isolated from the separate public contact-request queue.</li>
           <li>A log-free wake ping (Apple APNs/PushKit on iOS; Firebase FCM data-only wake on Android) wakes the phone to pull and decrypt locally.</li>
-          <li>Deleting a queued item requires a random <strong>128-bit <code>ackSecret</code></strong> hidden inside the E2E-encrypted payload, so third parties cannot tamper with or delete your pending messages.</li>
+          <li>Deleting a queued item requires a random <strong>128-bit <code>ackSecret</code></strong> hidden inside the E2E-encrypted payload, so third parties who only know your Ghost ID cannot delete pending messages.</li>
         </ul>
         </div>
       </article>
@@ -1178,7 +1211,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-mask"></i></div>
             <h2 data-i18n="wh_socks5_tor">SOCKS5 / Tor Routing &amp; Strict Direct P2P Only</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="socks5-tor"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="socks5-tor"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
@@ -1198,7 +1231,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-arrows-rotate"></i></div>
             <h2 data-i18n="wh_relays_updates">Ed25519-Signed Relay Discovery &amp; Update Checker</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="relays-updates"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="relays-updates"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
@@ -1213,13 +1246,36 @@
         </div>
       </article>
 
+      <article class="wiki-card" id="own-servers" data-keywords="own servers self-hosted mqtt mosquitto emqx hivemq relay broker mailbox node dead-drop decentralized default">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-network-wired"></i></div>
+            <h2 data-i18n="wh_own_servers">Own Message Servers</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="own-servers"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">All Platforms</span>
+          <span class="p-badge pq">MQTT over TLS</span>
+        </div>
+        <div class="wiki-body" data-i18n-html="wb_own_servers">
+        <p>By default, Ghost Chat uses public message relays run by others (EMQX, HiveMQ, and Eclipse Mosquitto as a spare) and a small helper server run by Juvian Studio. The helper wakes sleeping phones, keeps undelivered messages, encrypted, for at most 72 hours, and helps calls connect. None of them can read your messages. You can replace them in <strong>Settings</strong>:</p>
+        <ul>
+        <li><strong>Own Message Servers:</strong> Add up to 3 MQTT servers (such as Mosquitto or EMQX), one per line. Your contacts learn about them automatically, end-to-end encrypted.</li>
+        <li><strong>Also use the default servers:</strong> Turn off to receive only on your own servers. Default mailboxes and the default call relay are turned off too. Contacts with older app versions can no longer reach you.</li>
+        <li><strong>Dead-Drop Mailbox Nodes:</strong> Add up to 4 self-hosted or community HTTPS Dead-Drop nodes (one per line). Leave empty to use the default federated nodes.</li>
+        </ul>
+        <p>Notifications for a closed app still go through Apple or Google, because that is how phones work.</p>
+        </div>
+      </article>
+
       <article class="wiki-card" id="background-sync" data-keywords="background sync android fcm non gms huawei grapheneos battery optimization">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-bolt"></i></div>
             <h2 data-i18n="wh_background_sync">Android Background Sync (Non-GMS Fallback)</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="background-sync"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="background-sync"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">Android Only</span>
@@ -1236,7 +1292,7 @@
             <div class="wiki-icon-box"><i class="fa-solid fa-sliders"></i></div>
             <h2 data-i18n="wh_permissions">Just-In-Time Device Permissions</h2>
           </div>
-          <button type="button" class="copy-anchor-btn" data-anchor="permissions"><i class="fa-solid fa-link"></i> Link</button>
+          <button type="button" class="copy-anchor-btn" data-anchor="permissions"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
         <div class="platform-badges">
           <span class="p-badge">Android</span>
@@ -1280,6 +1336,10 @@
     const mobileTocChevron = document.getElementById('mobileTocChevron');
     const wikiSidebar = document.getElementById('wikiSidebar');
 
+    function tr(key, fallback) {
+      return window.GhostI18n ? window.GhostI18n.t(key, fallback) : fallback;
+    }
+
     function applyFilter() {
       const q = searchInput.value.trim().toLowerCase();
       clearBtn.style.display = q ? 'flex' : 'none';
@@ -1306,9 +1366,11 @@
       });
 
       noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-      searchMeta.textContent = q
-        ? `Showing ${visibleCount} of ${cards.length} articles for "${searchInput.value.trim()}"`
-        : `${cards.length} articles across 6 categories — press / to search`;
+      const values = { n: visibleCount, total: cards.length, cats: headings.length, q: searchInput.value.trim() };
+      searchMeta.textContent = (q
+        ? tr('w_meta_found', 'Showing {n} of {total} articles for "{q}"')
+        : tr('w_meta_total', '{total} articles across {cats} categories — press / to search')
+      ).replace(/\{(n|total|cats|q)\}/g, (_, key) => values[key]);
     }
 
     searchInput.addEventListener('input', applyFilter);
@@ -1352,9 +1414,11 @@
         const url = window.location.origin + window.location.pathname + '#' + id;
         try {
           await navigator.clipboard.writeText(url);
+          if (btn.dataset.copied) return;
+          btn.dataset.copied = '1';
           const orig = btn.innerHTML;
-          btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
-          setTimeout(() => { btn.innerHTML = orig; }, 1600);
+          btn.innerHTML = '<i class="fa-solid fa-check"></i> ' + tr('donate_copied', 'Copied!');
+          setTimeout(() => { btn.innerHTML = orig; delete btn.dataset.copied; }, 1600);
         } catch (_) {
           window.location.hash = id;
         }
@@ -1373,6 +1437,15 @@
 
     cards.forEach(c => observer.observe(c));
     applyFilter();
+    window.addEventListener('gc:languagechange', applyFilter);
+
+    // A link to an article: go there again once the translation has changed the page height
+    function showLinkedArticle() {
+      const target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView({ behavior: 'instant' });
+    }
+    window.addEventListener('gc:languagechange', showLinkedArticle, { once: true });
+    window.addEventListener('load', showLinkedArticle);
   </script>
   <script src="../i18n/i18n.js"></script>
 </body>

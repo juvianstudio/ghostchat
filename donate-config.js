@@ -36,6 +36,6 @@ window.GHOST_DONATE_CONFIG = {
     sol: "5QThHWJKpRy7CPceEbtwSuT33Rmjio4rkJYGVTeiKbTq",
 
     // Litecoin (LTC) — Fast & low-fee peer-to-peer digital cash
-    ltc: "ltc1q7cg2v2gfkgufaad9wal39f3hkw84wjlf0tdlu",
+    ltc: "ltc1q7cg2v2gfkgufaad9wal39f3hkw84wjlf0tdluy",
   },
 };

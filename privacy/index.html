@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#070614" />
   <meta name="color-scheme" content="dark" />
   <title>Privacy Policy — Ghost Chat</title>
-  <link rel="icon" href="../assets/logo1.png" type="image/png" />
+  <link rel="icon" href="../assets/icon.png" type="image/png" />
   <style>
     :root {
       --bg-dark: #070614;
@@ -92,56 +92,50 @@
       </nav>
     </div>
     <h2>Privacy Policy</h2>
-            <div class="effective-date">Effective Date: December 13, 2026 | Published by Juvian Studio</div>
+            <div class="effective-date">Effective Date: December 26, 2026 | Published by Juvian Studio</div>
 
             <p>Ghost Chat ("we", "our", or "us") is committed to absolute user privacy and sovereign security. This
-              Privacy Policy details our decentralized, zero-knowledge architecture and strict zero-data collection
-              practices in compliance with Google Play Store, Apple App Store, Microsoft Store, and international
-              privacy standards.</p>
+              Privacy Policy explains how the app protects your data and which servers it uses, in line with the rules of Google Play Store, Apple App Store, Microsoft Store, and international privacy standards.</p>
 
-            <h3>1. Zero Central Data Collection</h3>
-            <p>Ghost Chat operates as a decentralized peer-to-peer (P2P) client. We <strong>do not collect, store,
-                track, sell, or monetize any personal data</strong>, contact lists, phone numbers, email addresses,
-              message contents, location data, or analytical telemetry. There are no user accounts, no registration
-              forms, no tracking cookies, and no advertising or analytics SDKs in the application.</p>
+            <h3>1. What We Do Not Collect</h3>
+            <p>Ghost Chat operates as a decentralized peer-to-peer (P2P) client. We <strong>do not collect, track, sell, or monetize personal data</strong>: no contact lists, phone numbers, email addresses, location data, or analytical telemetry. We cannot read your messages, files, or calls. There are no user accounts, no registration
+              forms, no tracking cookies, and no advertising or analytics SDKs in the application. Some data has to pass through servers so that messages and calls can arrive; section 3 lists them.</p>
 
             <h3>2. On-Device Local Encrypted Storage</h3>
-            <p>All message histories, contact lists, cryptographic keypairs (X25519 + NIST FIPS 203 ML-KEM-768), and
-              application preferences are stored strictly on your local device's isolated storage using local AES-256
-              encrypted Hive vaults and ChaCha20-Poly1305 encryption. Hardware-backed secure storage (iOS Keychain,
-              Android EncryptedSharedPreferences, and ChaCha20-Poly1305 encrypted desktop vaults) is utilized to
-              safeguard your private cryptographic keys. Your private keys never leave your physical device.</p>
+            <p>All message histories, contact lists, cryptographic keypairs (X25519, Ed25519 KCI signing, and NIST FIPS
+              203 ML-KEM-768), and application preferences are stored strictly on your local device's isolated storage
+              using local AES-256 encrypted Hive vaults and ChaCha20-Poly1305 encryption. Hardware-backed secure storage
+              (iOS Keychain, Android EncryptedSharedPreferences, and ChaCha20-Poly1305 encrypted desktop vaults) is
+              utilized to safeguard your private cryptographic keys. Your private keys never touch any server and leave
+              your device only if you explicitly export a password-encrypted <code>.ghostkey</code> backup or pair an
+              authorized Desktop Companion via end-to-end encrypted QR sync.</p>
 
-            <h3>3. Stateless Network Relays &amp; Push Notifications (Zero-Knowledge)</h3>
-            <p>To deliver encrypted messages and calls reliably across restrictive mobile networks and locked screens
-              without operating any central user database, Ghost Chat connects only to minimal, stateless transport
-              helpers:</p>
+            <h3>3. Servers the App Uses</h3>
+            <p>To deliver messages and calls, Ghost Chat uses the servers below. None of them can read your messages, files, or calls. Like any server on the internet, each one sees the IP address of the device that connects to it and the time of the connection; routing through Tor or a SOCKS5 proxy hides your address from them.</p>
             <ul>
-              <li><strong>Decentralized Encrypted Message Relays &amp; Optional SOCKS5 / Tor Routing:</strong> Messages
-                are encrypted client-side with per-message Post-Quantum Hybrid Forward Secrecy (<code>v4:</code>
-                X25519 + NIST ML-KEM-768, backward-compatible with <code>v3:</code> X25519), padded to uniform size
-                buckets, and wrapped in an anonymous Sealed Sender envelope before crossing public decentralized
-                WebSocket relays (with optional Orbot / Tor SOCKS5 remote-DNS routing). Relay endpoints are discovered
-                via an Ed25519-signed read-only manifest.</li>
-              <li><strong>Optional WebRTC STUN / TURN NAT Traversal:</strong> Voice and video calls connect peer-to-peer
-                using DTLS-SRTP encryption. When direct P2P is blocked by strict cellular NATs or firewalls, the app may
-                request temporary TURN relay credentials from a stateless, rate-limited edge worker. Users can disable
-                TURN completely at any time via <strong>Settings &gt; Privacy &gt; Strict Direct P2P Only</strong>.</li>
+              <li><strong>Decentralized Encrypted Message Relays &amp; Optional SOCKS5 / Tor Routing:</strong> 1-on-1
+                messages are encrypted client-side using the <code>v5:</code> Continuous Post-Quantum Ephemeral Subkey
+                Ratchet (rotating X25519 + NIST ML-KEM-768 subkeys + pinned Ed25519 KCI signatures, backward-compatible
+                with signed <code>v4:</code> and <code>v3:</code>), padded to uniform size buckets, and wrapped in a
+                Post-Quantum Sealed Sender envelope (<code>sealedPq</code>) before crossing public decentralized
+                WebSocket relays (with optional Orbot / Tor SOCKS5 remote-DNS routing). Relay endpoints are discovered via an Ed25519-signed read-only manifest. The default relays are public servers run by third parties: EMQX (<code>broker.emqx.io</code>), HiveMQ (<code>broker.hivemq.com</code>), and Eclipse Mosquitto (<code>test.mosquitto.org</code>). You can use your own relays instead, in <strong>Settings &gt; Own Message Servers</strong>.</li>
+              <li><strong>Optional WebRTC STUN / TURN NAT Traversal &amp; Always Relay Calls:</strong> Voice and video
+                calls connect using DTLS-SRTP encryption. To find a direct path, the app contacts public STUN servers run by Google, Cloudflare, and Metered. When there is no direct path, a TURN server passes the encrypted call along without being able to decode it. Users can enable <strong>Always Relay Calls (Hide IP)</strong>
+                to mask their IP address from peers via TURN, or disable TURN completely via <strong>Settings &gt;
+                Privacy &gt; Strict Direct P2P Only</strong>.</li>
               <li><strong>Apple APNs, PushKit &amp; Google FCM Wake Delivery (iOS &amp; Android):</strong> On iOS and
                 Android, locked-screen call wakes and Deep Doze / Deep Sleep background wake signals use Apple Push
                 Notification service (APNs / PushKit) and Firebase Cloud Messaging (FCM high-priority data-only wake,
-                with Firebase Analytics strictly disabled) forwarded via a stateless, log-free edge relay. Push payloads
+                with Firebase Analytics strictly disabled) forwarded via a small server that Juvian Studio runs on Cloudflare. It receives the push address of the device to wake and does not store it. To stop abuse, it counts requests per IP address for a few minutes. Push payloads
                 contain only an empty/generic wake signal or an end-to-end encrypted call offer—never plaintext message
                 content, sender names, or user accounts. Optional local notification preview styles (Private, Name-Only,
                 or Sender &amp; Message) are rendered strictly on-device after decryption.</li>
-              <li><strong>Zero-Knowledge Encrypted Edge Mailbox:</strong> When a recipient's phone is locked or offline,
-                Sealed-Sender ciphertexts (<code>v4:</code> / <code>v3:</code>) are temporarily queued under a blind
-                one-way SHA-256 hash key with automatic TTL expiry and deleted immediately upon authenticated 128-bit
-                receipt acknowledgment. The edge worker never sees sender IDs, recipient IDs, or plaintext content.</li>
+              <li><strong>Zero-Knowledge Multi-Node Dead-Drop Mailbox:</strong> When a recipient's phone is locked or
+                offline, Sealed-Sender ciphertexts (<code>v5:</code> / <code>v4:</code> / <code>v3:</code>) are
+                temporarily queued (up to 72h TTL) under blind SHA-256 queue IDs—using an isolated, secret-salted
+                Private Contacts Queue for accepted contacts and a separate queue for initial contact requests—and deleted upon authenticated 128-bit receipt acknowledgment. The default mailbox runs on the same Juvian Studio server on Cloudflare. Besides the encrypted message, it keeps the arrival time and a short code derived from the sender's network address, which changes daily and serves only to stop flooding. You can add your own mailbox nodes, or turn the default servers off, in Settings.</li>
               <li><strong>Zero-Knowledge Proxied GIF/Sticker Search &amp; Signed Update Checks:</strong> Optional
-                in-chat GIF/Sticker searches route through our stateless edge proxy without forwarding your IP address
-                or identity to third-party media providers. Update availability checks read only the Ed25519-signed
-                <code>relays.json</code> manifest (and public App Store lookup by bundle ID on iOS) with zero user
+                in-chat GIF/Sticker searches route through our server, so the media provider (GIPHY) does not receive your IP address or identity. Update availability checks read only the Ed25519-signed <code>relays.json</code> manifest, hosted on GitHub Pages (and public App Store lookup by bundle ID on iOS) with zero user
                 identifiers.</li>
               <li><strong>Optional Automatic Link Previews (Off by Default):</strong> Disabled by default for maximum
                 privacy. If you explicitly enable <strong>Settings &gt; Privacy &gt; Automatic Link Previews</strong>,
@@ -178,21 +172,20 @@
             <h3>5. Multi-Device Companion Linking &amp; Zero-Cloud Sync</h3>
             <p>Ghost Chat offers companion desktop applications for Windows, macOS, and Linux. Linking a desktop
               companion is performed via an ephemeral optical QR code handshake using X25519 key exchange and
-              ChaCha20-Poly1305 authenticated encryption over the peer mesh. <strong>No messages, private keys, or
-                account data are ever uploaded to cloud servers.</strong> Users maintain absolute control and can revoke
+              ChaCha20-Poly1305 authenticated encryption over the peer mesh. <strong>Everything is end-to-end encrypted on the way: no server ever receives readable messages or your private keys.</strong> Users maintain absolute control and can revoke
               any linked desktop companion at any time from mobile <code>Settings &gt; Linked Devices</code>, which
               immediately issues an authenticated remote wipe payload to purge the companion's local vault.</p>
 
             <h3>6. Children's Privacy Protection (COPPA / GDPR-K)</h3>
             <p>Ghost Chat is not directed to children under the age of 13. We do not knowingly collect, request, or
               solicit personal data from anyone under the age of 13. Because our application is decentralized and
-              operates strictly via local on-device encryption, no personal data is stored on external servers.</p>
+              encrypts messages on the device, we hold no user profiles and no readable messages on any server.</p>
 
             <h3>7. Account &amp; Complete Data Deletion</h3>
-            <p>Because Ghost Chat maintains no central user accounts or cloud databases, user data deletion is fully
+            <p>Because Ghost Chat has no user accounts, user data deletion is fully
               under your control. To delete all application data, select <strong>Settings &gt; Delete Identity &amp; All
                 Data</strong> in the app, or uninstall the app. This permanently purges all local keys, linked device
-              authorizations, and encrypted local Hive chat vaults immediately. For complete step-by-step instructions,
+              authorizations, and encrypted local Hive chat vaults immediately. Encrypted messages still waiting for delivery are deleted from the mailbox automatically within 72 hours. For complete step-by-step instructions,
               see our <a href="../delete-data/"
                 style="color:var(--accent-cyan);">Data Deletion Policy</a>.</p>
 
@@ -200,13 +193,12 @@
             <p>This official website (juvianstudio.github.io/ghostchat) is a static informational website. It uses
               <strong>ZERO cookies, ZERO tracking pixels, ZERO web analytics, and ZERO advertising or behavioral
                 trackers</strong>. Under the EU ePrivacy Directive and GDPR guidelines, static sites with zero cookies
-              and zero analytics do not require cookie consent banners.
+              and zero analytics do not require cookie consent banners. Your language choice is remembered only in your own browser. The site is hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security.
             </p>
 
             <h3>9. US State Privacy Rights (CCPA / CPRA / CalOPPA / Virginia CDPA)</h3>
             <p>Under the California Consumer Privacy Act (CCPA), CPRA, and related state privacy laws, residents have
-              the right to opt out of the sale or sharing of personal data. Ghost Chat collects, processes, sells, or
-              shares <strong>ZERO personal information</strong>. We do not sell, rent, or monetize user data under any
+              the right to opt out of the sale or sharing of personal data. Ghost Chat does not sell personal information or share it for advertising. We do not sell, rent, or monetize user data under any
               circumstances.</p>
 
             <h3>10. Publisher Imprint &amp; Legal Contact (EU DSA Compliance)</h3>

@@ -9,6 +9,11 @@
   <meta property="og:title" content="Ghost Chat — Private Invite" />
   <meta property="og:description" content="Tap to connect on Ghost Chat — decentralized, end-to-end encrypted messaging & calls." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://juvianstudio.github.io/ghostchat/assets/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/icon.png" type="image/png" />
   <!-- Once published on the App Store, replace YOUR_APP_STORE_ID below for Safari's native Smart App Banner -->
   <!-- <meta name="apple-itunes-app" content="app-id=YOUR_APP_STORE_ID" /> -->
   <style>
@@ -184,12 +189,12 @@
   <main class="card">
     <div class="lang-corner" data-lang-switcher="desktop"></div>
     <div class="logo">
-      <img src="../assets/logo1.png" alt="Ghost Chat" onerror="this.remove(); this.parentElement.textContent='👻';" />
+      <img src="../assets/icon.png" alt="Ghost Chat" onerror="this.remove(); this.parentElement.textContent='👻';" />
     </div>
     <div class="badge">DECENTRALIZED &amp; E2E ENCRYPTED</div>
     <h1 id="headline" data-i18n="add_headline">Join me on Ghost Chat</h1>
     <p id="subtitle" class="subtitle" data-i18n="add_subtitle">
-      No phone numbers, no accounts, and no central servers. Tap below to add this contact securely.
+      No phone numbers, no accounts, end-to-end encrypted. Tap below to add this contact securely.
     </p>
 
     <div id="validSection" style="display: none;">
@@ -217,14 +222,8 @@
   </main>
 
   <script src="../i18n/i18n.js"></script>
+  <script src="../store-config.js"></script>
   <script>
-    // =========================================================================
-    // STORE LINKS — Fill these in as soon as Ghost Chat is published!
-    // Once set, friends who don't have Ghost Chat installed yet are
-    // automatically sent to the App Store (iPhone/iPad) or Google Play (Android).
-    // =========================================================================
-    const APP_STORE_URL = '';
-    const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.juvianstudio.ghostchat';
     const WEBSITE_DOWNLOAD_URL = 'https://juvianstudio.github.io/ghostchat/#download';
 
     function detectPlatform() {
@@ -247,7 +246,13 @@
     }
 
     (function initInvitePage() {
-      const params = new URLSearchParams(window.location.search);
+      // New links carry the invite after "#", which browsers never send to the web server.
+      // Older ones carry it after "?": move it, so that a reload does not send it again.
+      if (window.location.search.includes('id=')) {
+        history.replaceState(null, '', window.location.pathname + '#' + window.location.search.slice(1));
+      }
+      window.addEventListener('hashchange', () => window.location.reload());
+      const params = new URLSearchParams(window.location.hash.slice(1));
       const rawId = (params.get('id') || '').trim().toLowerCase();
       const rawName = (params.get('name') || '').trim().slice(0, 48);
 
@@ -281,28 +286,34 @@
       const validApns = /^[0-9a-f]{32,200}$/.test(rawApns) ? rawApns : '';
       const rawEnv = (params.get('env') || '').trim().toLowerCase();
       const validEnv = (rawEnv === 's' || rawEnv === 'p' || rawEnv === 'sandbox' || rawEnv === 'production') ? rawEnv : '';
+      const rawFcm = (params.get('fcm') || '').trim();
+      const validFcm = /^[A-Za-z0-9_:\-]{60,512}$/.test(rawFcm) ? rawFcm : '';
+      const rawKci = (params.get('k') || '').trim().toLowerCase();
+      const validKci = /^[0-9a-f]{64}$/.test(rawKci) ? rawKci : '';
+      const rawMbx = (params.get('m') || '').trim().toLowerCase();
+      const validMbx = /^[0-9a-f]{64}$/.test(rawMbx) ? rawMbx : '';
 
-      let deepLink = 'ghostchat://add?id=' + encodeURIComponent(rawId);
-      if (rawName) {
-        deepLink += '&name=' + encodeURIComponent(rawName);
-      }
-      if (validApns) {
-        deepLink += '&apns=' + encodeURIComponent(validApns);
-        if (validEnv) deepLink += '&env=' + encodeURIComponent(validEnv);
-      }
-
-      const platform = detectPlatform();
-      let storeUrl = WEBSITE_DOWNLOAD_URL;
-      if (platform === 'ios' && APP_STORE_URL) {
-        storeUrl = APP_STORE_URL;
-      } else if (platform === 'android' && PLAY_STORE_URL) {
-        storeUrl = PLAY_STORE_URL;
-      }
-      storeBtn.href = storeUrl;
+      // The person's own servers: the app checks these addresses.
+      const servers = ['r', 'x', 'd']
+        .map((key) => [key, (params.get(key) || '').trim()])
+        .filter(([, value]) => value && value.length <= 1500)
+        .map(([key, value]) => '&' + key + '=' + encodeURIComponent(value))
+        .join('');
 
       const queryPart = 'id=' + encodeURIComponent(rawId) +
         (rawName ? '&name=' + encodeURIComponent(rawName) : '') +
-        (validApns ? '&apns=' + encodeURIComponent(validApns) + (validEnv ? '&env=' + encodeURIComponent(validEnv) : '') : '');
+        (validKci ? '&k=' + encodeURIComponent(validKci) : '') +
+        (validMbx ? '&m=' + encodeURIComponent(validMbx) : '') +
+        servers +
+        (validApns ? '&apns=' + encodeURIComponent(validApns) + (validEnv ? '&env=' + encodeURIComponent(validEnv) : '') : '') +
+        (validFcm ? '&fcm=' + encodeURIComponent(validFcm) : '');
+      const deepLink = 'ghostchat://add?' + queryPart;
+
+      const platform = detectPlatform();
+      const liveStoreUrl = (window.GHOST_STORES || {})[platform];
+      const storeUrl = liveStoreUrl || WEBSITE_DOWNLOAD_URL;
+      storeBtn.href = storeUrl;
+
       const androidIntentLink =
         'intent://add?' + queryPart +
         '#Intent;scheme=ghostchat;package=com.juvianstudio.ghostchat;S.browser_fallback_url=' +
@@ -332,12 +343,11 @@
 
         window.location.href = deepLink;
 
-        const autoStoreUrl = platform === 'ios' ? APP_STORE_URL : PLAY_STORE_URL;
-        if (autoStoreUrl) {
+        if (liveStoreUrl) {
           setTimeout(() => {
             document.removeEventListener('visibilitychange', onVisibility);
             if (!pageHidden) {
-              window.location.href = autoStoreUrl;
+              window.location.href = liveStoreUrl;
             }
           }, 1400);
         }
