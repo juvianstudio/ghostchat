@@ -1771,9 +1771,9 @@
         <div class="phone-notch"></div>
         <div class="phone-screen-wrapper">
           <div id="phoneSliderTrack" class="phone-slider-track">
-            <img id="phoneSlideCurrent" src="assets/screens/phone-1.jpg" alt="Ghost Chat Display Current"
+            <img id="phoneSlideCurrent" src="assets/screens/phone-1.jpg" alt="Ghost Chat app screen"
               class="phone-slide-img" onclick="openHeroPhoneLightbox(currentHeroIndex)" />
-            <img id="phoneSlideNext" src="assets/screens/phone-2.jpg" alt="Ghost Chat Display Next"
+            <img id="phoneSlideNext" src="assets/screens/phone-2.jpg" alt="Next Ghost Chat app screen"
               class="phone-slide-img"
               onclick="openHeroPhoneLightbox((currentHeroIndex + 1) % heroPhoneImages.length)" />
           </div>
@@ -1793,25 +1793,25 @@
       <!-- CAROUSEL THUMBNAIL SELECTOR (SHOWCASE GALLERY) -->
       <div class="carousel-thumb-bar">
         <div class="thumb-pill" onclick="openGallery(0)">
-          <img src="assets/screens/gallery-1.jpg" alt="QR Contact Invite" />
+          <img src="assets/screens/gallery-1.jpg" alt="Chat list with unread messages" />
         </div>
         <div class="thumb-pill" onclick="openGallery(1)">
-          <img src="assets/screens/gallery-2.jpg" alt="Encrypted Messaging" />
+          <img src="assets/screens/gallery-2.jpg" alt="Encrypted chat" />
         </div>
         <div class="thumb-pill" onclick="openGallery(2)">
-          <img src="assets/screens/gallery-3.jpg" alt="Self Destruct Timers" />
+          <img src="assets/screens/gallery-3.jpg" alt="Chat Retention with disappearing messages" />
         </div>
         <div class="thumb-pill" onclick="openGallery(3)">
-          <img src="assets/screens/gallery-4.jpg" alt="P2P Voice & Video Calls" />
+          <img src="assets/screens/gallery-4.jpg" alt="Voice call" />
         </div>
         <div class="thumb-pill" onclick="openGallery(4)">
-          <img src="assets/screens/gallery-5.jpg" alt="Encrypted Media Attachments" />
+          <img src="assets/screens/gallery-5.jpg" alt="Call history" />
         </div>
         <div class="thumb-pill" onclick="openGallery(5)">
-          <img src="assets/screens/gallery-6.jpg" alt="Cryptographic Keys" />
+          <img src="assets/screens/gallery-6.jpg" alt="Profile with QR code and Ghost ID" />
         </div>
         <div class="thumb-pill" onclick="openGallery(6)">
-          <img src="assets/screens/gallery-7.jpg" alt="Cyber Dark Theme" />
+          <img src="assets/screens/gallery-7.jpg" alt="Security settings" />
         </div>
       </div>
     </div>
@@ -1907,8 +1907,7 @@
           <div class="bento-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
           <h3 data-i18n="feat_ghost_media_title">Ghost Media, Screenshot Shield &amp; Per-Chat Controls</h3>
           <p data-i18n="feat_ghost_media_desc">Send Ghost Photos &amp; Videos with native Android &amp; iOS screenshot/recording protection and an
-            unstoppable single-view self-destruct timer. Configure per-chat retention (for new messages),
-            mutual-approval Auto-Accept file transfers, multi-contact forwarding, and instant screenshot push alerts.</p>
+            unstoppable single-view self-destruct timer. Let read messages disappear after 30 seconds to 10 minutes, delete your own messages for everyone, and use mutual-approval Auto-Accept file transfers, multi-contact forwarding, and instant screenshot push alerts.</p>
         </div>
 
         <div class="bento-card bento-span-2">
@@ -1965,7 +1964,7 @@
           <div id="privacy-tab" class="tab-content active">
             <div id="privacy"></div>
             <h2>Privacy Policy</h2>
-            <div class="effective-date">Effective Date: December 26, 2026 | Published by Juvian Studio</div>
+            <div class="effective-date">Effective Date: December 28, 2026 | Published by Juvian Studio</div>
 
             <p>Ghost Chat ("we", "our", or "us") is committed to absolute user privacy and sovereign security. This
               Privacy Policy explains how the app protects your data and which servers it uses, in line with the rules of Google Play Store, Apple App Store, Microsoft Store, and international privacy standards.</p>
@@ -1982,6 +1981,9 @@
               utilized to safeguard your private cryptographic keys. Your private keys never touch any server and leave
               your device only if you explicitly export a password-encrypted <code>.ghostkey</code> backup or pair an
               authorized Desktop Companion via end-to-end encrypted QR sync.</p>
+            <p>Photos, videos, voice messages, and files that Ghost Chat keeps in its own storage are encrypted as well
+              (AES-256-GCM, with a separate key for each file). Only their file names stay readable there. What you save to
+              your gallery or to another folder is a normal, unencrypted copy.</p>
 
             <h3>3. Servers the App Uses</h3>
             <p>To deliver messages and calls, Ghost Chat uses the servers below. None of them can read your messages, files, or calls. Like any server on the internet, each one sees the IP address of the device that connects to it and the time of the connection; routing through Tor or a SOCKS5 proxy hides your address from them.</p>
@@ -2006,35 +2008,42 @@
                 receives messages through Nostr relays, but it can still connect to those of a contact you write to.</li>
               <li><strong>Optional WebRTC STUN / TURN NAT Traversal &amp; Always Relay Calls:</strong> Voice and video
                 calls connect using DTLS-SRTP encryption. To find a direct path, the app contacts public STUN servers run by Google, Cloudflare, and Metered. When there is no direct path, a TURN server passes the encrypted call along without being able to decode it. Users can enable <strong>Always Relay Calls (Hide IP)</strong>
-                to mask their IP address from peers via TURN, or disable TURN completely via <strong>Settings &gt;
-                Privacy &gt; Strict Direct P2P Only</strong>.</li>
-              <li><strong>Apple APNs, PushKit &amp; Google FCM Wake Delivery (iOS &amp; Android):</strong> On iOS and
-                Android, locked-screen call wakes and Deep Doze / Deep Sleep background wake signals use Apple Push
-                Notification service (APNs / PushKit) and Firebase Cloud Messaging (FCM high-priority data-only wake,
-                with Firebase Analytics strictly disabled) forwarded via a small server that Juvian Studio runs on Cloudflare. It receives the push address of the device to wake and does not store it. To stop abuse, it counts requests per IP address for a few minutes. Push payloads
-                contain only an empty/generic wake signal or an end-to-end encrypted call offer—never plaintext message
-                content, sender names, or user accounts. Optional local notification preview styles (Private, Name-Only,
-                or Sender &amp; Message) are rendered strictly on-device after decryption.</li>
+                to mask their IP address from peers via TURN, or disable TURN completely via <strong>Settings &gt; Calls and Sounds &gt; Strict Direct P2P Only</strong>.</li>
+              <li><strong>Notifications through Apple &amp; Google (iOS &amp; Android):</strong> A phone that sleeps or has the
+                app closed can only be reached through Apple Push Notification service (APNs / PushKit) or Google's Firebase
+                Cloud Messaging (FCM, with Firebase Analytics strictly disabled). The app hands these notifications to a small
+                server that Juvian Studio runs on Cloudflare, which passes them on to Apple or Google. It receives the push
+                address of the device to wake and does not store it. To stop abuse, it counts requests per IP address for a
+                few minutes. A notification contains:
+                <ul>
+                  <li>the kind of event (a message, a call, a missed call, or a screenshot alert) and a random number that identifies it;</li>
+                  <li>for iPhones, a number for the app icon;</li>
+                  <li>for calls to an iPhone, whether it is a video call, the end-to-end encrypted call offer, and a one-time code by which the iPhone recognizes the caller (iPhones with an older app version need the caller's Ghost ID instead);</li>
+                  <li>for messages to an iPhone, the beginning of the message and who sent it, end-to-end encrypted, so that the notification can show them at once. Only the recipient's iPhone can decrypt this, and it always has the same length. Our server passes it on without keeping it. Apple may hold a notification it cannot deliver for up to one day.</li>
+                </ul>
+                Notifications to Android phones contain no part of the message. No notification contains readable message text
+                or names. How much a notification shows (Hidden, Sender name only, or Sender &amp; message) is decided on the
+                recipient's device after decryption.</li>
               <li><strong>Zero-Knowledge Multi-Node Dead-Drop Mailbox:</strong> When a recipient's phone is locked or
                 offline, Sealed-Sender ciphertexts (<code>v5:</code> / <code>v4:</code> / <code>v3:</code>) are
                 temporarily queued (up to 72h TTL) under blind SHA-256 queue IDs—using an isolated, secret-salted
-                Private Contacts Queue for accepted contacts and a separate queue for initial contact requests—and deleted upon authenticated 128-bit receipt acknowledgment. The default mailbox runs on the same Juvian Studio server on Cloudflare. Besides the encrypted message, it keeps the arrival time and a short code derived from the sender's network address, which changes daily and serves only to stop flooding. From version 1.0.16 the mailbox is mostly a reserve. It is used when fewer than two Nostr relays accept a message, for contact requests, for contacts with older versions, and for contacts with an iPhone, because notifications there read from it. You can add your own mailbox nodes, or turn the default servers off, in Settings.</li>
+                Private Contacts Queue for accepted contacts and a separate queue for initial contact requests—and deleted upon authenticated 128-bit receipt acknowledgment. The default mailbox runs on the same Juvian Studio server on Cloudflare. Besides the encrypted message, it keeps the arrival time and a short code derived from the sender's network address, which changes daily and serves only to stop flooding. From version 1.0.16 the mailbox is mostly a reserve. It is used when fewer than two Nostr relays accept a message, for contact requests, and for contacts with older versions, including iPhones that cannot yet read the text inside a notification. You can add your own mailbox nodes, or turn the default servers off, in Settings.</li>
               <li><strong>Zero-Knowledge Proxied GIF/Sticker Search &amp; Signed Update Checks:</strong> Optional
                 in-chat GIF/Sticker searches route through our server, so the media provider (GIPHY) does not receive your IP address or identity. Update availability checks read only the Ed25519-signed <code>relays.json</code> manifest, hosted on GitHub Pages (and public App Store lookup by bundle ID on iOS) with zero user
                 identifiers.</li>
               <li><strong>Optional Automatic Link Previews (Off by Default):</strong> Disabled by default for maximum
-                privacy. If you explicitly enable <strong>Settings &gt; Privacy &gt; Automatic Link Previews</strong>,
+                privacy. If you explicitly enable <strong>Settings &gt; Security &gt; Automatic Link Previews</strong>,
                 your device fetches title/preview metadata directly from the linked third-party website (without routing
                 through any Ghost Chat server).</li>
             </ul>
 
             <h3>4. Device Permissions Explained</h3>
             <ul>
-              <li><strong>Camera:</strong> Used strictly for scanning contact invite QR codes, scanning desktop
-                companion pairing QR codes, and user-initiated peer-to-peer HD video calls. Camera frames are never
-                stored or transmitted to any server.</li>
-              <li><strong>Microphone:</strong> Used strictly for encrypted peer-to-peer voice/video calls and voice
-                message recordings initiated by the user.</li>
+              <li><strong>Camera:</strong> Used strictly for scanning contact invite QR codes, scanning desktop companion pairing QR codes, taking photos and videos that you send, and video calls that
+                you start or answer. QR codes are read on your device. Photos, videos, and calls go only to the people you
+                choose, end-to-end encrypted. The camera pauses while you are out of a video call.</li>
+              <li><strong>Microphone:</strong> Used strictly for encrypted peer-to-peer voice/video calls and voice message recordings initiated by the user. During a call the microphone stays on while you use other
+                apps, so that the call can go on; Android shows a notification for as long as the call lasts.</li>
               <li><strong>Bluetooth &amp; Audio Routing:</strong> Used strictly during voice and video calls to detect
                 and switch audio output between connected Bluetooth headphones/earbuds, wired/USB headsets,
                 AirPlay/Wi-Fi speakers, loudspeaker, and phone receiver. Never used for background scanning or location
@@ -2048,7 +2057,7 @@
                 capture monitoring, and desktop window capture exclusion) and to alert chat participants—including via
                 notifications—when a screenshot is taken inside a private conversation.</li>
               <li><strong>Notifications:</strong> Used solely to deliver local, desktop (macOS Notification Center /
-                Windows Toast), or wake alerts for incoming encrypted messages, call invitations, contact requests,
+                Windows Toast), or wake alerts for incoming encrypted messages, incoming and missed calls, contact requests,
                 screenshot alerts, and shared per-chat setting updates. On Windows and macOS, closing the main window
                 minimizes Ghost Chat to the System Tray / Dock so real-time messages and calls continue working until
                 you explicitly Quit.</li>
@@ -2070,7 +2079,7 @@
             <p>Because Ghost Chat has no user accounts, user data deletion is fully
               under your control. To delete all application data, select <strong>Settings &gt; Delete Identity &amp; All
                 Data</strong> in the app, or uninstall the app. This permanently purges all local keys, linked device
-              authorizations, and encrypted local Hive chat vaults immediately. Encrypted messages still waiting for delivery are deleted from the mailbox automatically within 72 hours. Those waiting on Nostr relays expire after about four days; other people run these relays, so we cannot delete the messages there or guarantee that every relay does. For complete step-by-step instructions,
+              authorizations, and encrypted local Hive chat vaults immediately. Encrypted messages still waiting for delivery are deleted from the mailbox automatically within 72 hours. Those waiting on Nostr relays expire after about four days; other people run these relays, so we cannot delete the messages there or guarantee that every relay does. You can also delete single messages, on your device only or, for messages you sent, for everyone. For complete step-by-step instructions,
               see our <a href="#delete-data" onclick="switchTab(event, 'delete-data')"
                 style="color:var(--accent-cyan);">Data Deletion Policy</a>.</p>
 
@@ -2154,7 +2163,7 @@
           <div id="disclaimer-tab" class="tab-content">
             <div id="disclaimer"></div>
             <h2>Legal Disclaimer &amp; Liability Protection</h2>
-            <div class="effective-date">Developer &amp; Publisher Legal Exemption Notice | Effective December 26, 2026
+            <div class="effective-date">Developer &amp; Publisher Legal Exemption Notice | Effective December 28, 2026
             </div>
 
             <div
@@ -2173,7 +2182,7 @@
             </div>
 
             <h3>1. Complete Disclaimer of Responsibility for User Conduct</h3>
-            <p>Ghost Chat encrypts everything on the user's device. The developer cannot read, monitor, or inspect any communications, messages, media files, or calls transmitted over the network. The helper server run by the developer only passes on wake-up signals and keeps undelivered messages, in encrypted form, for up to 72 hours. Consequently:</p>
+            <p>Ghost Chat encrypts everything on the user's device. The developer cannot read, monitor, or inspect any communications, messages, media files, or calls transmitted over the network. The helper server run by the developer only passes on wake-up signals and encrypted notifications, and keeps undelivered messages, in encrypted form, for up to 72 hours. Consequently:</p>
             <ul>
               <li>The developer has no technical ability to read or review user transmissions.</li>
               <li>The developer explicitly disclaims any and all responsibility or legal liability for any illegal,
@@ -2238,14 +2247,14 @@
           <div id="delete-data-tab" class="tab-content">
             <div id="delete-data"></div>
             <h2>Data Deletion &amp; Account Purge Policy</h2>
-            <div class="effective-date">Google Play Store, Apple App Store &amp; Microsoft Store Compliance | Effective December 26, 2026</div>
+            <div class="effective-date">Google Play Store, Apple App Store &amp; Microsoft Store Compliance | Effective December 28, 2026</div>
 
             <p>Google Play Store, Apple App Store, and Microsoft Store policies require developers to provide clear,
               accessible instructions on how users can request or execute complete deletion of their account and
               associated personal data.</p>
 
             <h3>1. No Accounts, No User Profiles</h3>
-            <p>Ghost Chat operates entirely as a decentralized peer-to-peer (P2P) application. <strong>We do not maintain user accounts, email lists, contact books, or telemetry servers.</strong> The only user content our server can hold is encrypted messages waiting for delivery. They are deleted once delivered, or automatically after 72 hours at most. From version 1.0.16, encrypted messages also wait on public Nostr relays. They expire there after about four days, but other people run these relays, so we cannot delete the messages there or guarantee that every relay does.</p>
+            <p>Ghost Chat operates entirely as a decentralized peer-to-peer (P2P) application. <strong>We do not maintain user accounts, email lists, contact books, or telemetry servers.</strong> The only user content our server can hold is encrypted messages waiting for delivery. They are deleted once delivered, or automatically after 72 hours at most. From version 1.0.16, encrypted messages also wait on public Nostr relays. They expire there after about four days, but other people run these relays, so we cannot delete the messages there or guarantee that every relay does. A notification for an iPhone can carry the encrypted beginning of a message; Apple may hold it for up to one day if the iPhone cannot be reached.</p>
 
             <h3>2. How to Completely Purge Your Local Data</h3>
             <p>Because all message histories, cryptographic keypairs, contacts, and media files reside strictly on your
@@ -2274,6 +2283,11 @@
                 When a secondary Duress PIN is configured in <strong>Settings &gt; Security</strong>, entering it on the
                 lock screen permanently erases all local chats, contacts, groups, avatars, and media files on iOS,
                 Android, macOS, Windows, and Linux.</li>
+              <li><strong>Option F: Single Messages, Also on the Other Phones</strong><br>
+                Long-press a message and tap <strong>Delete</strong>. <strong>Delete for me</strong> removes it from your
+                device and your linked computers. For messages you sent, <strong>Delete for everyone</strong> also asks the
+                other phones to delete it. A phone that is off does so when Ghost Chat opens there. Contacts with an older
+                version of the app keep their copy.</li>
             </ul>
 
             <h3>3. Store Reviewer &amp; User Support Contact</h3>
@@ -2349,8 +2363,9 @@
             <h3>Q: How do Ghost Photos/Videos and Per-Chat Settings work?</h3>
             <p>Ghost Photos &amp; Videos enforce native screenshot and screen-recording protection and an unstoppable
               single-view countdown timer that destroys the file automatically once the sender's time limit elapses—even
-              if the viewer exits early. Per-chat retention applies to new messages for both participants, while shared
-              per-chat Auto-Accept File Transfers requires explicit approval from the other member (and can be disabled
+              if the viewer exits early. Per-chat retention applies to new messages for both
+              participants; with Delete on Read, messages disappear 30 seconds, 1, 5, or 10 minutes after they are read.
+              Messages you sent can also be deleted for everyone. Shared per-chat Auto-Accept File Transfers requires explicit approval from the other member (and can be disabled
               unilaterally at any time).</p>
 
             <h3>Q: How do reviewers contact developer support?</h3>

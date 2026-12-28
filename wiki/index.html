@@ -741,7 +741,7 @@
           <div class="toc-group-title" data-i18n="wiki_cat_2">2. Messaging &amp; Chat</div>
           <a class="toc-link" href="#chat-composer"><i class="fa-solid fa-reply"></i> <span data-i18n="wiki_t_composer">Swipe-to-Reply &amp; Composer</span></a>
           <a class="toc-link" href="#ghost-media"><i class="fa-solid fa-fire-flame-curved"></i> <span data-i18n="wiki_t_ghost_media">Ghost Media (Self-Destruct)</span></a>
-          <a class="toc-link" href="#chat-retention"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="wiki_t_retention">Retention &amp; Auto-Accept</span></a>
+          <a class="toc-link" href="#chat-retention"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="wiki_t_retention">Disappearing Messages &amp; Auto-Accept</span></a>
           <a class="toc-link" href="#notifications"><i class="fa-solid fa-bell"></i> <span data-i18n="wiki_t_notifs">Notification Privacy</span></a>
         </div>
 
@@ -907,11 +907,11 @@
         </div>
       </article>
 
-      <article class="wiki-card" id="chat-retention" data-keywords="retention delete on read delete on close auto accept file transfer mutual">
+      <article class="wiki-card" id="chat-retention" data-keywords="retention disappearing messages delete for everyone 30 seconds minutes delete on read delete on close auto accept file transfer mutual">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-clock-rotate-left"></i></div>
-            <h2 data-i18n="wh_chat_retention">Per-Chat Retention &amp; Mutual Auto-Accept Transfers</h2>
+            <h2 data-i18n="wh_chat_retention">Disappearing Messages, Delete for Everyone &amp; Auto-Accept</h2>
           </div>
           <button type="button" class="copy-anchor-btn" data-anchor="chat-retention"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
         </div>
@@ -920,13 +920,14 @@
         </div>
         <div class="wiki-body" data-i18n-html="wb_chat_retention">
         <ul>
-          <li><strong>Per-Chat Retention:</strong> Open the chat menu (<code>⋮</code>) to choose <strong>Keep Chat</strong>, <strong>Delete on Read</strong>, or <strong>Delete on Close</strong>. Changes synchronize with your contact and apply strictly to <em>new</em> messages going forward.</li>
+          <li><strong>Per-Chat Retention:</strong> Open the chat menu (<code>⋮</code>) and tap <strong>Chat Retention</strong> to choose <strong>Keep Chat</strong>, <strong>Delete on Read</strong>, or <strong>Delete on Close</strong>. With Delete on Read, messages disappear 30 seconds (the default), 1, 5, or 10 minutes after they are read; the time keeps running after you leave the chat. Changes synchronize with your contact and apply strictly to <em>new</em> messages going forward.</li>
+          <li><strong>Delete for Everyone:</strong> Long-press something you sent, tap <strong>Delete</strong>, then <strong>Delete for everyone</strong>. It is also deleted from the other phones, in 1-on-1 chats and in groups. If a phone is off, it goes when Ghost Chat opens there. Contacts with an older version keep their copy, and replies that quote the message keep the quote.</li>
           <li><strong>Mutual Auto-Accept File Transfers:</strong> Large encrypted P2P files (up to 250 MB in 1-on-1 chats) normally ask for approval before downloading. You can request <strong>Mutual Auto-Accept</strong> for a trusted contact—both sides must approve it, and either person can revoke it unilaterally at any time.</li>
         </ul>
         </div>
       </article>
 
-      <article class="wiki-card" id="notifications" data-keywords="notifications preview private name only sender message whatsapp style">
+      <article class="wiki-card" id="notifications" data-keywords="notifications preview hidden sound vibration ringtone iphone encrypted private name only sender message whatsapp style">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-bell"></i></div>
@@ -940,12 +941,14 @@
           <span class="p-badge">Desktop</span>
         </div>
         <div class="wiki-body" data-i18n-html="wb_notifications">
-        <p>In <strong>Settings &gt; Notifications &gt; Notification Preview</strong>, choose how much detail appears on your lock screen:</p>
+        <p>In <strong>Settings &gt; Calls and Sounds &gt; Notification preview</strong>, choose how much detail appears on your lock screen:</p>
         <ul>
-          <li><strong>Private (Default):</strong> Shows only <em>&ldquo;New encrypted message&rdquo;</em>—hiding both sender and content.</li>
-          <li><strong>Name Only:</strong> Shows who messaged you without revealing the text.</li>
-          <li><strong>Name &amp; Message:</strong> Shows sender name and message snippet (rendered strictly locally on your device <em>after</em> decryption—push relays never see plaintext).</li>
+          <li><strong>Hidden (Default):</strong> Shows only <em>&ldquo;New encrypted message&rdquo;</em>—hiding both sender and content.</li>
+          <li><strong>Sender name only:</strong> Shows who messaged you without revealing the text.</li>
+          <li><strong>Sender &amp; message preview:</strong> Shows the sender's name and the beginning of the message, decrypted only on your device.</li>
         </ul>
+        <p><strong>What Apple and Google get:</strong> A notification for an iPhone carries the beginning of the message, encrypted for that iPhone only, so the text appears at once. Nobody on the way can read it. A notification for an Android phone contains no part of the message; the phone fetches it itself.</p>
+        <p><strong>Sound and vibration:</strong> Calls and messages use your phone's own ringtone and message sound. You can turn sound and vibration off separately, for calls and for messages.</p>
         </div>
       </article>
 
@@ -994,7 +997,8 @@
         <ul>
           <li><strong>Seamless 1-on-1 to Group Upgrade:</strong> During any active 1-on-1 call, tap the <strong><code>+</code> Add Participants</strong> button to select multiple contacts at once (checkbox multi-select) and upgrade live into a group call without interrupting your conversation.</li>
           <li><strong>Mesh Capacity &amp; Adaptive Video:</strong> Supports up to <strong>8 simultaneous audio participants</strong> and up to <strong>6 simultaneous cameras</strong> with automatic resolution scaling (640&times;480 @ 24fps up to 4 cameras; 480&times;360 @ 15fps for 5&ndash;6 cameras). Any participant can toggle their camera on or off independently mid-call.</li>
-          <li><strong>Smart Audio Routing &amp; IP Privacy:</strong> Automatic switching between Bluetooth earbuds, wired/USB headsets, AirPlay, speakerphone, and earpiece—plus optional <strong>Always Relay Calls (Hide IP)</strong> mode (<code>iceTransportPolicy: relay</code>) in Settings so peers never see your IP address.</li>
+          <li><strong>Smart Audio Routing &amp; IP Privacy:</strong> Automatic switching between Bluetooth earbuds, wired/USB headsets, AirPlay, speakerphone, and earpiece—plus optional <strong>Always Relay Calls (Hide IP)</strong> mode (<code>iceTransportPolicy: relay</code>) in Settings so peers never see your IP address. Video calls start on the loudspeaker, or in your headphones if they are connected.</li>
+          <li><strong>Stepping Away &amp; Coming Back:</strong> If you leave the call screen during a video call, your camera pauses and the others see your last picture, blurred, while the sound goes on. You can leave a group call and join it again for as long as at least two people are still in it.</li>
         </ul>
         </div>
       </article>
@@ -1017,9 +1021,9 @@
         <div class="wiki-body" data-i18n-html="wb_post_quantum">
         <p>Ghost Chat protects 1-on-1 chats against <em>&ldquo;Harvest Now, Decrypt Later&rdquo;</em> quantum adversaries, static-key compromise, and Key Compromise Impersonation (KCI):</p>
         <ul>
-          <li><strong>v5 Dual-Ring PQ Ephemeral Ratchet &amp; Ed25519 KCI Defense:</strong> Combines per-message ephemeral <strong>X25519</strong> with clock-aligned rotating <strong>X25519 + NIST FIPS 203 ML-KEM-768</strong> epoch subkeys (primary subkeys rotated every 12h or 50 content messages with a 4h spacing floor, 72h sender max-use from signed <code>rkTs</code>, and 156h recipient retention—backed by a 14-day rotated, 30-day valid backup <code>v5:</code> subkey <code>bkId</code> so multi-week idle chats keep forward secrecy) plus QR/Safety-Number pinned <strong>Ed25519</strong> KCI signatures with 96h timestamp freshness and 156h anti-replay.</li>
+          <li><strong>v5 Dual-Ring PQ Ephemeral Ratchet &amp; Ed25519 KCI Defense:</strong> Combines per-message ephemeral <strong>X25519</strong> with clock-aligned rotating <strong>X25519 + NIST FIPS 203 ML-KEM-768</strong> epoch subkeys (primary subkeys rotated every 12h or 50 content messages with a 4h spacing floor, 72h sender max-use from signed <code>rkTs</code>, and 180h recipient retention—backed by a 14-day rotated, 30-day valid backup <code>v5:</code> subkey <code>bkId</code> so multi-week idle chats keep forward secrecy) plus QR/Safety-Number pinned <strong>Ed25519</strong> KCI signatures with 96h timestamp freshness and 180h anti-replay.</li>
           <li><strong>Post-Quantum Sealed Sender (<code>sealedPq</code>):</strong> On <code>v5:</code> sessions, the outer sender-identity wrapper is encapsulated with hybrid <code>X25519 + ML-KEM-768</code> so public relays and future quantum observers cannot read sender metadata in transit.</li>
-          <li><strong>Uniform Bucket Padding:</strong> Ciphertexts are padded into standardized size tiers to resist packet-length correlation (combine with <strong>SOCKS5 / Tor Proxy</strong> to also hide your IP address from relays). See the <a href="../whitepaper/" style="color:var(--accent-cyan);">Cryptographic Security Whitepaper (REV 1.6)</a> for full wire equations and threat-model boundaries.</li>
+          <li><strong>Uniform Bucket Padding:</strong> Ciphertexts are padded into standardized size tiers to resist packet-length correlation (combine with <strong>SOCKS5 / Tor Proxy</strong> to also hide your IP address from relays). See the <a href="../whitepaper/" style="color:var(--accent-cyan);">Cryptographic Security Whitepaper (REV 1.8)</a> for full wire equations and threat-model boundaries.</li>
         </ul>
         </div>
       </article>
@@ -1146,7 +1150,7 @@
           <span class="p-badge pq">PBKDF2 + ChaCha20-Poly1305 256-bit</span>
         </div>
         <div class="wiki-body" data-i18n-html="wb_ghostkey_backup">
-        <p>Since Ghost Chat has no cloud accounts, exporting an encrypted <code>.ghostkey</code> file (<strong>Settings &gt; Export Encrypted Key Backup</strong>) lets you move or recover your identity safely on a new phone.</p>
+        <p>Since Ghost Chat has no cloud accounts, exporting an encrypted <code>.ghostkey</code> file (<strong>Settings &gt; Backup Identity (.ghostkey)</strong>) lets you move or recover your identity safely on a new phone.</p>
         <ul>
           <li><strong>What's Inside:</strong> Preserves your <strong>X25519 Ghost ID keypair</strong>, your <strong>Post-Quantum ML-KEM-768 seed</strong>, your nickname, and your contact list.</li>
           <li><strong>Quantum-Safe File Encryption:</strong> Encrypted locally with a password you choose using <strong>PBKDF2-HMAC-SHA256 (100,000 iterations + 128-bit random salt)</strong> and <strong>256-bit ChaCha20-Poly1305 AEAD</strong>. Symmetric 256-bit encryption is already quantum-resistant (128-bit post-quantum security margin under Grover's algorithm).</li>
@@ -1182,7 +1186,7 @@
       <!-- CATEGORY 6 -->
       <div class="category-heading" data-cat="network-advanced"><i class="fa-solid fa-network-wired"></i> <span data-i18n="wiki_cat_6">6. Network, Privacy &amp; Advanced</span></div>
 
-      <article class="wiki-card" id="edge-mailbox" data-keywords="edge mailbox offline delivery apns fcm push locked screen blind sha256">
+      <article class="wiki-card" id="edge-mailbox" data-keywords="edge mailbox nostr relay offline delivery apns fcm push locked screen blind sha256">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-inbox"></i></div>
@@ -1199,8 +1203,9 @@
         <p>When a friend's phone is locked, offline, or suspended in iOS background / Android Deep Doze, Ghost Chat ensures messages, avatar updates, and group invitations still arrive reliably across decentralized Dead-Drop nodes:</p>
         <ul>
           <li><strong>Isolated Private vs. Public Queues:</strong> Accepted contacts push Sealed-Sender ciphertexts to an unguessable <strong>Private Contacts Queue</strong> (derived from a secret 256-bit capability token shared only via QR/invite or E2EE), keeping friends' messages isolated from the separate public contact-request queue.</li>
-          <li>A log-free wake ping (Apple APNs/PushKit on iOS; Firebase FCM data-only wake on Android) wakes the phone to pull and decrypt locally.</li>
+          <li>A log-free wake ping (Apple APNs/PushKit on iOS; Firebase FCM data-only wake on Android) wakes the phone to pull and decrypt locally. On an iPhone, the ping already carries the beginning of the message, encrypted for that iPhone only, so the notification does not have to fetch anything.</li>
           <li>Deleting a queued item requires a random <strong>128-bit <code>ackSecret</code></strong> hidden inside the E2E-encrypted payload, so third parties who only know your Ghost ID cannot delete pending messages.</li>
+          <li><strong>Nostr Relays First (from version 1.0.16):</strong> Messages to your contacts wait mainly on public Nostr relays, for about four days. This mailbox stays as a reserve, and for contact requests and contacts with older versions.</li>
         </ul>
         </div>
       </article>
@@ -1219,7 +1224,7 @@
         </div>
         <div class="wiki-body" data-i18n-html="wb_socks5_tor">
         <ul>
-          <li><strong>SOCKS5 / Tor / Orbot Proxy:</strong> Configure a local SOCKS5 proxy (such as Orbot <code>127.0.0.1:9050</code> or Tor Browser <code>127.0.0.1:9150</code>) in <strong>Settings &gt; Privacy</strong>. Ghost Chat tunnels all WebSocket relay traffic and HTTPS requests using remote hostname resolution (<code>ATYP=0x03</code>) so DNS queries never leak to your ISP.</li>
+          <li><strong>SOCKS5 / Tor / Orbot Proxy:</strong> Configure a local SOCKS5 proxy (such as Orbot <code>127.0.0.1:9050</code> or Tor Browser <code>127.0.0.1:9150</code>) in <strong>Settings &gt; Calls and Sounds</strong>. Ghost Chat tunnels all WebSocket relay traffic and HTTPS requests using remote hostname resolution (<code>ATYP=0x03</code>) so DNS queries never leak to your ISP.</li>
           <li><strong>Strict Direct P2P Only:</strong> Disable WebRTC TURN NAT-traversal relays completely if you require calls to connect strictly peer-to-peer (note: some restrictive corporate or mobile carrier NATs may require TURN to connect).</li>
         </ul>
         </div>
@@ -1246,7 +1251,7 @@
         </div>
       </article>
 
-      <article class="wiki-card" id="own-servers" data-keywords="own servers self-hosted mqtt mosquitto emqx hivemq relay broker mailbox node dead-drop decentralized default">
+      <article class="wiki-card" id="own-servers" data-keywords="own servers self-hosted nostr mqtt mosquitto emqx hivemq relay broker mailbox node dead-drop decentralized default">
         <div class="wiki-card-header">
           <div class="wiki-card-title-wrap">
             <div class="wiki-icon-box"><i class="fa-solid fa-network-wired"></i></div>
@@ -1265,6 +1270,7 @@
         <li><strong>Also use the default servers:</strong> Turn off to receive only on your own servers. Default mailboxes and the default call relay are turned off too. Contacts with older app versions can no longer reach you.</li>
         <li><strong>Dead-Drop Mailbox Nodes:</strong> Add up to 4 self-hosted or community HTTPS Dead-Drop nodes (one per line). Leave empty to use the default federated nodes.</li>
         </ul>
+        <p><strong>Nostr relays (from version 1.0.16):</strong> Messages for people who are offline wait, encrypted, on public Nostr relays run by different people. Your app picks four of them, checks them every day, and tells your contacts, end-to-end encrypted, which ones it uses. The messages expire after about four days, but we cannot guarantee that every relay deletes them. If you turn off the default servers, you no longer receive messages through Nostr relays.</p>
         <p>Notifications for a closed app still go through Apple or Google, because that is how phones work.</p>
         </div>
       </article>
@@ -1282,7 +1288,7 @@
         </div>
         <div class="wiki-body" data-i18n-html="wb_background_sync">
         <p>On standard Android phones with Google Play Services, Ghost Chat uses <strong>Instant Push (FCM + Edge Mailbox)</strong> automatically—zero persistent notification and zero manual setup required.</p>
-        <p>The <strong>Settings &gt; Background Sync</strong> option exists specifically for de-Googled privacy devices (such as GrapheneOS, LineageOS without microG, or Huawei devices without GMS) where FCM is unavailable, letting those users enable an optional direct background connection or battery-exemption rule.</p>
+        <p>The <strong>Settings &gt; Background Sync</strong> option exists specifically for de-Googled privacy devices (such as GrapheneOS, LineageOS without microG, or Huawei devices without GMS) where FCM is unavailable, letting those users enable an optional direct background connection. The same section opens your phone's battery settings, where you can allow Ghost Chat to run in the background.</p>
         </div>
       </article>
 
@@ -1299,7 +1305,7 @@
           <span class="p-badge">iOS</span>
         </div>
         <div class="wiki-body" data-i18n-html="wb_permissions">
-        <p>Ghost Chat requests only <strong>Notifications</strong> on first launch so incoming messages and calls can alert you. All sensitive hardware permissions are requested strictly <strong>just-in-time</strong> when you tap the feature that needs them:</p>
+        <p>On first launch, after you accept the terms, Ghost Chat requests only <strong>Notifications</strong>, so incoming messages and calls can alert you. All sensitive hardware permissions are requested strictly <strong>just-in-time</strong> when you tap the feature that needs them:</p>
         <ul>
           <li><strong>Camera:</strong> Requested only when scanning a QR code, taking a photo/video, or turning on video during a call.</li>
           <li><strong>Microphone:</strong> Requested only when starting/answering a call or recording a voice note.</li>
