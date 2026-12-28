@@ -38,7 +38,7 @@
   "feat_duress_title": "跨平台脅迫 PIN、偽裝模式與自動清除",
   "feat_duress_desc": "支援 iOS、Android、macOS、Windows 與 Linux。輸入秘密脅迫 PIN 會正常解鎖應用，同時永久清除所有本機聊天、聯絡人、群組與媒體並啟用偽裝模式，直到輸入真實主 PIN。另支援連續 10 次輸錯自動清除。",
   "feat_backup_title": "後量子 .ghostkey 離線備份",
-  "feat_backup_desc": "匯出可攜式離線備份，完整保存 X25519 Ghost ID 與 NIST ML-KEM-768 後量子種子，以 PBKDF2-HMAC-SHA256（100,000 次迭代）及 256 位元 ChaCha20-Poly1305 加密保護。",
+  "feat_backup_desc": "匯出可攜式離線備份，完整保存 X25519 Ghost ID 與 NIST ML-KEM-768 後量子種子，以 Argon2id（64 MiB 記憶體，3 次迭代）及 256 位元 ChaCha20-Poly1305 加密保護。",
   "feat_ghost_media_title": "閱後即焚媒體、防截圖護盾與單聊控制",
   "feat_ghost_media_desc": "傳送具備 Android 與 iOS 原生防截圖/防錄影保護及不可停止單次閱後即焚倒數的 Ghost 照片與影片。已讀訊息可在 30 秒至 10 分鐘後消失，自己傳送的訊息可為所有人刪除。還支援雙方確認自動接收檔案、多選轉寄與即時截圖提醒。",
   "feat_ugc_title": "使用者保護、持久封鎖與聯絡人請求",

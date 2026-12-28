@@ -38,7 +38,7 @@
   "feat_duress_title": "Tværgående Duress PIN, Camouflage & Auto-Wipe",
   "feat_duress_desc": "Tilgængelig på iOS, Android, macOS, Windows og Linux. Din hemmelige Duress PIN åbner appen normalt mens alle lokale chats, kontakter, grupper og medier slettes permanent — og aktiverer Camouflagetilstand indtil din rigtige PIN indtastes. Valgfri Auto-Wipe sletter efter 10 forkerte forsøg.",
   "feat_backup_title": "Post-Kvante .ghostkey-Backups",
-  "feat_backup_desc": "Eksporter bærbare offline-backups der bevarer dit X25519 Ghost ID og NIST ML-KEM-768 post-kvante seed, beskyttet med PBKDF2-HMAC-SHA256 (100.000 iterationer) og 256-bit ChaCha20-Poly1305.",
+  "feat_backup_desc": "Eksporter bærbare offline-backups der bevarer dit X25519 Ghost ID og NIST ML-KEM-768 post-kvante seed, beskyttet med Argon2id (64 MiB RAM, 3 iterationer) og 256-bit ChaCha20-Poly1305.",
   "feat_ghost_media_title": "Ghost Media, Skærmbillede-Skjold & Chatkontroller",
   "feat_ghost_media_desc": "Send Ghost Fotos & Videoer med indbygget skærmbillede-beskyttelse på Android & iOS og ustoppelig selvdestruktion efter én visning. Læste beskeder kan forsvinde efter 30 sekunder til 10 minutter, og du kan slette dine egne beskeder for alle. Desuden: gensidig Auto-Accept af filer, videresendelse og skærmbilledevarsler.",
   "feat_ugc_title": "Brugerbeskyttelse, Vedvarende Blokering & Anmodninger",

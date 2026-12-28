@@ -38,7 +38,7 @@
   "feat_duress_title": "Plattformsoberoende Duress PIN, Kamouflage & Auto-Wipe",
   "feat_duress_desc": "Tillgänglig på iOS, Android, macOS, Windows och Linux. Din hemliga Duress PIN låser upp appen normalt men raderar permanent alla lokala chattar, kontakter, grupper och media — och aktiverar Kamouflageläge tills din riktiga PIN anges. Valfri Auto-Wipe raderar efter 10 felaktiga försök.",
   "feat_backup_title": "Post-Kvant .ghostkey-Säkerhetskopior",
-  "feat_backup_desc": "Exportera portabla offline-kopior med ditt X25519 Ghost ID och NIST ML-KEM-768 post-kvant seed, skyddade med PBKDF2-HMAC-SHA256 (100 000 iterationer) och 256-bitars ChaCha20-Poly1305.",
+  "feat_backup_desc": "Exportera portabla offline-kopior med ditt X25519 Ghost ID och NIST ML-KEM-768 post-kvant seed, skyddade med Argon2id (64 MiB RAM, 3 iterationer) och 256-bitars ChaCha20-Poly1305.",
   "feat_ghost_media_title": "Ghost Media, Skärmdumpsskydd & Chattkontroller",
   "feat_ghost_media_desc": "Skicka Ghost Foton & Videor med inbyggt skärmdumpsskydd på Android & iOS och ostoppbar självförstöring efter en visning. Lästa meddelanden kan försvinna efter 30 sekunder till 10 minuter, och du kan radera dina egna meddelanden för alla. Dessutom: ömsesidig Auto-Accept för filer, vidarebefordran och skärmdumpsvarningar.",
   "feat_ugc_title": "Användarskydd, Beständig Blockering & Förfrågningar",

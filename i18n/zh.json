@@ -38,7 +38,7 @@
   "feat_duress_title": "跨平台胁迫 PIN、伪装模式与自动销毁",
   "feat_duress_desc": "支持 iOS、Android、macOS、Windows 和 Linux。输入秘密胁迫 PIN 会正常解锁应用，同时永久清除所有本地聊天、联系人、群组和媒体并启用伪装模式，直到输入真实主 PIN。可选连续 10 次输错自动销毁。",
   "feat_backup_title": "后量子 .ghostkey 离线备份",
-  "feat_backup_desc": "导出便携式离线备份，完整保存 X25519 Ghost ID 与 NIST ML-KEM-768 后量子种子，由 PBKDF2-HMAC-SHA256（100,000 次迭代）和 256 位 ChaCha20-Poly1305 加密保护。",
+  "feat_backup_desc": "导出便携式离线备份，完整保存 X25519 Ghost ID 与 NIST ML-KEM-768 后量子种子，由 Argon2id（64 MiB 内存，3 次迭代）和 256 位 ChaCha20-Poly1305 加密保护。",
   "feat_ghost_media_title": "阅后即焚媒体、防截屏盾牌与单聊控制",
   "feat_ghost_media_desc": "发送带 Android 与 iOS 原生防截屏/防录屏保护及不可停止单次阅后即焚倒计时的 Ghost 照片与视频。已读消息可在 30 秒至 10 分钟后消失，自己发送的消息可为所有人删除。还支持双方确认自动接收文件、多选转发与实时截屏提醒。",
   "feat_ugc_title": "用户保护、持久拉黑与联系人请求",

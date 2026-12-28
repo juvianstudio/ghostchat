@@ -38,7 +38,7 @@
   "feat_duress_title": "Nouzový PIN (Duress), Kamuﬂáž a Auto-Wipe",
   "feat_duress_desc": "Dostupné pro iOS, Android, macOS, Windows a Linux. Zadání tajného Duress PINu aplikaci normálně odemkne, ale trvale smaže lokální chaty, kontakty, skupiny i média a zapne Režim Kamufláže do zadání skutečného PINu. Volitelný Auto-Wipe smaže data po 10 chybných pokusech.",
   "feat_backup_title": "Postkvantové Zálohy .ghostkey",
-  "feat_backup_desc": "Exportuj přenosné offline zálohy obsahující tvé X25519 Ghost ID i postkvantový seed NIST ML-KEM-768, chráněné pomocí PBKDF2-HMAC-SHA256 (100 000 iterací) a 256bitového ChaCha20-Poly1305.",
+  "feat_backup_desc": "Exportuj přenosné offline zálohy obsahující tvé X25519 Ghost ID i postkvantový seed NIST ML-KEM-768, chráněné pomocí Argon2id (64 MiB RAM, 3 iterace) a 256bitového ChaCha20-Poly1305.",
   "feat_ghost_media_title": "Ghost Media, Štít Snímků a Ovládání Chatu",
   "feat_ghost_media_desc": "Posílej Ghost Fotky a Videa s nativní ochranou proti snímkům obrazovky na Androidu a iOS a nezastavitelným časovačem sebezničení po jednom zobrazení. Přečtené zprávy mohou zmizet po 30 sekundách až 10 minutách a vlastní zprávy můžeš smazat pro všechny. K tomu: vzájemné Auto-Accept souborů, hromadné přeposílání a upozornění na snímky.",
   "feat_ugc_title": "Ochrana Uživatelů, Trvalé Blokování a Žádosti",

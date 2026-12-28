@@ -1899,7 +1899,7 @@
           <div class="bento-icon"><i class="fa-solid fa-key"></i></div>
           <h3 data-i18n="feat_backup_title">Post-Quantum .ghostkey Backups</h3>
           <p data-i18n="feat_backup_desc">Export portable offline backups preserving both your X25519 Ghost ID and NIST ML-KEM-768 post-quantum
-            identity seed, protected by PBKDF2-HMAC-SHA256 (100,000 iterations) and 256-bit ChaCha20-Poly1305
+            identity seed, protected by Argon2id (64 MiB RAM, 3 iterations) and 256-bit ChaCha20-Poly1305
             authenticated encryption.</p>
         </div>
 
@@ -2236,7 +2236,7 @@
 
             <h3>8. US Cryptography Export Compliance (EAR / EAR99)</h3>
             <p>Ghost Chat incorporates standard open-source cryptographic algorithms (Curve25519/X25519, NIST FIPS 203
-              ML-KEM-768, ChaCha20-Poly1305 AEAD, HKDF-SHA256, SHA-3/SHAKE, PBKDF2). Under United States Export
+              ML-KEM-768, ChaCha20-Poly1305 AEAD, HKDF-SHA256, SHA-3/SHAKE, Argon2id, PBKDF2). Under United States Export
               Administration Regulations (EAR), publicly available open-source encryption software distributed without
               commercial restriction falls under classification EAR99 / TSU (Technology and Software Unrestricted).
               Users downloading or deploying this software in foreign jurisdictions are responsible for complying with

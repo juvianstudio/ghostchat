@@ -38,7 +38,7 @@
   "feat_duress_title": "PIN de Coacción (Duress), Camuflaje y Auto-Borrado",
   "feat_duress_desc": "Disponible en iOS, Android, macOS, Windows y Linux. Al introducir tu PIN secreto de coacción, la app se abre normalmente mientras borra de forma permanente chats, contactos, grupos y archivos locales, activando el Modo Camuflaje hasta introducir tu PIN real. El borrado automático opcional elimina los chats tras 10 intentos fallidos.",
   "feat_backup_title": "Copias de Seguridad Poscuánticas .ghostkey",
-  "feat_backup_desc": "Exporta copias portátiles sin conexión que conservan tu Ghost ID X25519 y tu semilla poscuántica NIST ML-KEM-768, protegidas con PBKDF2-HMAC-SHA256 (100.000 iteraciones) y cifrado autenticado ChaCha20-Poly1305 de 256 bits.",
+  "feat_backup_desc": "Exporta copias portátiles sin conexión que conservan tu Ghost ID X25519 y tu semilla poscuántica NIST ML-KEM-768, protegidas con Argon2id (64 MiB RAM, 3 iteraciones) y cifrado autenticado ChaCha20-Poly1305 de 256 bits.",
   "feat_ghost_media_title": "Ghost Media, Escudo Anti-Capturas y Controles por Chat",
   "feat_ghost_media_desc": "Envía Fotos y Videos Ghost con protección nativa anti-capturas en Android e iOS y temporizador imparable de autodestrucción tras una vista. Los mensajes leídos pueden desaparecer entre 30 segundos y 10 minutos después, y puedes eliminar tus mensajes para todos. Además: auto-aceptación mutua de archivos, reenvío múltiple y alertas instantáneas de captura.",
   "feat_ugc_title": "Protección de Usuarios, Bloqueo Persistente y Solicitudes",

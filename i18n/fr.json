@@ -38,7 +38,7 @@
   "feat_duress_title": "PIN de Contrainte (Duress), Camouflage & Auto-Effacement",
   "feat_duress_desc": "Disponible sur iOS, Android, macOS, Windows et Linux. Saisir votre PIN secret de contrainte ouvre l'application normalement tout en effaçant définitivement chats, contacts, groupes et médias locaux — et active le Mode Camouflage jusqu'à la saisie du vrai PIN. L'auto-effacement optionnel détruit les données après 10 échecs consécutifs.",
   "feat_backup_title": "Sauvegardes Post-Quantiques .ghostkey",
-  "feat_backup_desc": "Exportez des sauvegardes hors ligne portables préservant votre Ghost ID X25519 et votre graine post-quantique NIST ML-KEM-768, protégées par PBKDF2-HMAC-SHA256 (100 000 itérations) et chiffrement authentifié ChaCha20-Poly1305 256 bits.",
+  "feat_backup_desc": "Exportez des sauvegardes hors ligne portables préservant votre Ghost ID X25519 et votre graine post-quantique NIST ML-KEM-768, protégées par Argon2id (64 MiB RAM, 3 itérations) et chiffrement authentifié ChaCha20-Poly1305 256 bits.",
   "feat_ghost_media_title": "Ghost Media, Bouclier Capture & Contrôles par Chat",
   "feat_ghost_media_desc": "Envoyez des Photos et Vidéos Ghost avec protection native anti-capture sur Android & iOS et minuteur imparable d'autodestruction à vue unique. Les messages lus peuvent disparaître au bout de 30 secondes à 10 minutes, et vous pouvez supprimer vos messages pour tous. Avec aussi : auto-acceptation mutuelle de fichiers, transfert multiple et alertes instantanées de capture.",
   "feat_ugc_title": "Protection Utilisateur, Blocage Persistant & Demandes",

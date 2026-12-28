@@ -38,7 +38,7 @@
   "feat_duress_title": "PIN di Emergenza (Duress), Camuffamento e Auto-Wipe",
   "feat_duress_desc": "Disponibile su iOS, Android, macOS, Windows e Linux. Inserendo il PIN segreto di emergenza l'app si apre normalmente mentre cancella definitivamente chat, contatti, gruppi e file locali, attivando la Modalità Camuffamento fino al PIN reale. L'auto-wipe opzionale elimina le chat dopo 10 tentativi errati.",
   "feat_backup_title": "Backup Post-Quantici .ghostkey",
-  "feat_backup_desc": "Esporta backup offline portatili che preservano sia il Ghost ID X25519 sia il seme post-quantico NIST ML-KEM-768, protetti da PBKDF2-HMAC-SHA256 (100.000 iterazioni) e crittografia autenticata ChaCha20-Poly1305 a 256 bit.",
+  "feat_backup_desc": "Esporta backup offline portatili che preservano sia il Ghost ID X25519 sia il seme post-quantico NIST ML-KEM-768, protetti da Argon2id (64 MiB RAM, 3 iterazioni) e crittografia autenticata ChaCha20-Poly1305 a 256 bit.",
   "feat_ghost_media_title": "Ghost Media, Scudo Screenshot e Controlli per Chat",
   "feat_ghost_media_desc": "Invia Foto e Video Ghost con protezione nativa anti-screenshot su Android e iOS e timer inarrestabile di autodistruzione a singola visualizzazione. I messaggi letti possono scomparire dopo un tempo da 30 secondi a 10 minuti e puoi eliminare i tuoi messaggi per tutti. Inoltre: auto-accettazione mutua dei file, inoltro multiplo e avvisi istantanei di screenshot.",
   "feat_ugc_title": "Protezione Utenti, Blocco Persistente e Richieste",

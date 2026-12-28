@@ -38,7 +38,7 @@
   "feat_duress_title": "PIN Przymusu (Duress), Kamuflaż i Auto-Wipe",
   "feat_duress_desc": "Dostępny na iOS, Android, macOS, Windows i Linux. Wpisanie tajnego Duress PIN otwiera aplikację normalnie, jednocześnie trwale usuwając lokalne czaty, kontakty, grupy i media oraz włączając Tryb Kamuflażu do wpisania prawdziwego PIN-u. Opcjonalny Auto-Wipe kasuje dane po 10 błędnych próbach.",
   "feat_backup_title": "Postkwantowe Kopie .ghostkey",
-  "feat_backup_desc": "Eksportuj przenośne kopie offline zachowujące Twój X25519 Ghost ID i postkwantowy seed NIST ML-KEM-768, chronione przez PBKDF2-HMAC-SHA256 (100 000 iteracji) i 256-bitowe ChaCha20-Poly1305.",
+  "feat_backup_desc": "Eksportuj przenośne kopie offline zachowujące Twój X25519 Ghost ID i postkwantowy seed NIST ML-KEM-768, chronione przez Argon2id (64 MiB RAM, 3 iteracje) i 256-bitowe ChaCha20-Poly1305.",
   "feat_ghost_media_title": "Ghost Media, Tarcza Zrzutów i Kontrola Czatu",
   "feat_ghost_media_desc": "Wysyłaj Zdjęcia i Wideo Ghost z natywną ochroną przed zrzutami ekranu na Android i iOS oraz nieodwracalnym licznikiem samozniszczenia po jednym wyświetleniu. Przeczytane wiadomości mogą znikać po czasie od 30 sekund do 10 minut, a własne wiadomości możesz usunąć u wszystkich. Do tego: wzajemne Auto-Accept plików, wielokrotne przekazywanie i alerty zrzutów.",
   "feat_ugc_title": "Ochrona Użytkownika, Trwałe Blokowanie i Zaproszenia",

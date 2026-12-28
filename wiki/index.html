@@ -1085,7 +1085,7 @@
         <p>Once <strong>PIN Lock</strong> is enabled in <strong>Settings &gt; Security</strong>, the <strong>Duress / Panic PIN</strong> option appears directly underneath it. Set a second PIN of the same length as your real PIN (for example, real PIN <code>1234</code>, Duress PIN <code>4331</code>).</p>
         <ul>
           <li><strong>Silent Full Wipe:</strong> If you are ever forced to unlock Ghost Chat and enter your Duress PIN, the app opens completely normally with zero alerts—while permanently erasing <strong>all local chats, contacts, groups, avatars, custom stickers, and media files</strong>.</li>
-          <li><strong>Camouflage Mode:</strong> Immediately upon triggering, Ghost Chat enters Camouflage Mode: the Duress PIN, Auto-Wipe, and Biometric Lock rows are completely hidden in Settings, and Face ID / Touch ID / Fingerprint are paused so no one can unlock the real session by holding the phone to your face.</li>
+          <li><strong>Camouflage Mode:</strong> Immediately upon triggering, Ghost Chat enters Camouflage Mode: the Duress PIN and Auto-Wipe rows are completely hidden in Settings, and Face ID / Touch ID / Fingerprint are paused so no one can unlock the real session by holding the phone to your face.</li>
           <li><strong>Returning to Normal:</strong> When you are safe, lock/reopen the app and enter your <strong>real primary PIN</strong>. Camouflage Mode turns off automatically, restoring your Duress PIN &amp; Biometric settings (while all wiped data stays permanently deleted—you can restore your contacts anytime from a saved <code>.ghostkey</code> backup).</li>
         </ul>
         <div class="callout danger">
@@ -1147,13 +1147,13 @@
         </div>
         <div class="platform-badges">
           <span class="p-badge">All Platforms</span>
-          <span class="p-badge pq">PBKDF2 + ChaCha20-Poly1305 256-bit</span>
+          <span class="p-badge pq">Argon2id + ChaCha20-Poly1305 256-bit</span>
         </div>
         <div class="wiki-body" data-i18n-html="wb_ghostkey_backup">
         <p>Since Ghost Chat has no cloud accounts, exporting an encrypted <code>.ghostkey</code> file (<strong>Settings &gt; Backup Identity (.ghostkey)</strong>) lets you move or recover your identity safely on a new phone.</p>
         <ul>
           <li><strong>What's Inside:</strong> Preserves your <strong>X25519 Ghost ID keypair</strong>, your <strong>Post-Quantum ML-KEM-768 seed</strong>, your nickname, and your contact list.</li>
-          <li><strong>Quantum-Safe File Encryption:</strong> Encrypted locally with a password you choose using <strong>PBKDF2-HMAC-SHA256 (100,000 iterations + 128-bit random salt)</strong> and <strong>256-bit ChaCha20-Poly1305 AEAD</strong>. Symmetric 256-bit encryption is already quantum-resistant (128-bit post-quantum security margin under Grover's algorithm).</li>
+          <li><strong>Quantum-Safe File Encryption:</strong> Encrypted locally with a password you choose using <strong>Argon2id (64 MiB RAM, 3 iterations + 128-bit random salt)</strong> and <strong>256-bit ChaCha20-Poly1305 AEAD</strong>. Symmetric 256-bit encryption is already quantum-resistant (128-bit post-quantum security margin under Grover's algorithm).</li>
         </ul>
         <div class="callout tip">
           <strong>Tip:</strong> Store your <code>.ghostkey</code> file offline (e.g. encrypted USB drive or password manager) and always choose a strong passphrase.

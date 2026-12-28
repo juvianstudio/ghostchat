@@ -38,7 +38,7 @@
   "feat_duress_title": "Cross-Platform Duress PIN, Camouflage & Auto-Wipe",
   "feat_duress_desc": "Beschikbaar op iOS, Android, macOS, Windows en Linux. Je geheime Duress PIN opent de app normaal maar wist permanent alle lokale chats, contacten, groepen en media — en activeert Camouflagemodus tot je echte PIN wordt ingevoerd. Optionele Auto-Wipe wist chats na 10 foute pogingen.",
   "feat_backup_title": "Post-Quantum .ghostkey Back-ups",
-  "feat_backup_desc": "Exporteer draagbare offline back-ups met je X25519 Ghost ID en NIST ML-KEM-768 post-quantum seed, beschermd door PBKDF2-HMAC-SHA256 (100.000 iteraties) en 256-bits ChaCha20-Poly1305.",
+  "feat_backup_desc": "Exporteer draagbare offline back-ups met je X25519 Ghost ID en NIST ML-KEM-768 post-quantum seed, beschermd door Argon2id (64 MiB RAM, 3 iteraties) en 256-bits ChaCha20-Poly1305.",
   "feat_ghost_media_title": "Ghost Media, Screenshot-Schild & Chatcontroles",
   "feat_ghost_media_desc": "Verstuur Ghost Foto's & Video's met native Android- & iOS-bescherming tegen screenshots en een onstuitbare eenmalige zelfvernietigingstimer. Gelezen berichten kunnen na 30 seconden tot 10 minuten verdwijnen, en je eigen berichten kun je voor iedereen verwijderen. Verder: wederzijdse Auto-Accept voor bestanden, doorsturen naar meerdere contacten en directe screenshotmeldingen.",
   "feat_ugc_title": "Gebruikersbescherming, Blijvend Blokkeren & Verzoeken",
