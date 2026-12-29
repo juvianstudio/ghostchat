@@ -264,7 +264,7 @@
     (function initInvitePage() {
       // New links carry the invite after "#", which browsers never send to the web server.
       // Older ones carry it after "?": move it, so that a reload does not send it again.
-      if (window.location.search.includes('id=')) {
+      if (/[?&]id?=/.test(window.location.search)) {
         history.replaceState(null, '', window.location.pathname + '#' + window.location.search.slice(1));
       }
       window.addEventListener('hashchange', () => window.location.reload());
@@ -281,7 +281,11 @@
       const storeBtn = document.getElementById('storeBtn');
       const statusMsg = document.getElementById('statusMsg');
 
-      if (!isValidGhostId(rawId)) {
+      // A one-time invitation: a key for one person instead of the Ghost ID.
+      const rawOnce = (params.get('i') || '').trim();
+      const validOnce = /^[A-Za-z0-9_-]{90}$/.test(rawOnce) ? rawOnce : '';
+
+      if (!validOnce && !isValidGhostId(rawId)) {
         invalidSection.style.display = 'block';
         return;
       }
@@ -295,8 +299,12 @@
       applyDynamicHeadline();
       window.addEventListener('gc:languagechange', applyDynamicHeadline);
 
-      const shortId = rawId.slice(0, 10) + '...' + rawId.slice(-10);
-      idBox.textContent = 'Ghost ID: ' + shortId;
+      if (validOnce) {
+        idBox.style.display = 'none';
+        copyBtn.style.display = 'none';
+      } else {
+        idBox.textContent = 'Ghost ID: ' + rawId.slice(0, 10) + '...' + rawId.slice(-10);
+      }
 
       const rawApns = (params.get('apns') || '').trim().toLowerCase();
       const validApns = /^[0-9a-f]{32,200}$/.test(rawApns) ? rawApns : '';
@@ -316,7 +324,7 @@
         .map(([key, value]) => '&' + key + '=' + encodeURIComponent(value))
         .join('');
 
-      const queryPart = 'id=' + encodeURIComponent(rawId) +
+      const queryPart = validOnce ? 'i=' + validOnce + servers : 'id=' + encodeURIComponent(rawId) +
         (rawName ? '&name=' + encodeURIComponent(rawName) : '') +
         (validKci ? '&k=' + encodeURIComponent(validKci) : '') +
         (validMbx ? '&m=' + encodeURIComponent(validMbx) : '') +
