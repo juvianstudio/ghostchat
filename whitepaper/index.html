@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#070614" />
   <meta name="color-scheme" content="dark" />
 
-  <title>Ghost Chat Cryptographic Security Whitepaper — v5 PQ-Ratchet, Ed25519 KCI Defense &amp; Threat Model (REV 1.8)</title>
+  <title>Ghost Chat Cryptographic Security Whitepaper — v5 PQ-Ratchet, Ed25519 KCI Defense &amp; Threat Model (REV 2.0)</title>
   <meta name="description"
-    content="Formal cryptographic specification and explicit threat-model boundaries of Ghost Chat (REV 1.8): clock-aligned v5 Post-Quantum Ephemeral Subkey Ratchet + 30-day Backup Subkeys (X25519 + NIST FIPS 203 ML-KEM-768), QR/Safety-Number pinned Ed25519 KCI Signatures with 96h freshness, v4 Post-Quantum Sealed Sender (sealedPq), daily-changing delivery addresses, offline delivery over public Nostr relays, Dual-Queue Private/Public Dead-Drop Mailbox, and Pairwise-Authenticated GroupCrypto." />
-  <meta property="og:title" content="Ghost Chat Cryptographic Security Whitepaper (REV 1.8)" />
+    content="Formal cryptographic specification and explicit threat-model boundaries of Ghost Chat (REV 2.0): clock-aligned v5 Post-Quantum Ephemeral Subkey Ratchet + 30-day Backup Subkeys (X25519 + NIST FIPS 203 ML-KEM-768), QR/Safety-Number pinned Ed25519 KCI Signatures with 96h freshness, v4 Post-Quantum Sealed Sender (sealedPq), daily-changing delivery addresses, offline delivery over public Nostr relays, Dual-Queue Private/Public Dead-Drop Mailbox, and Pairwise-Authenticated GroupCrypto." />
+  <meta property="og:title" content="Ghost Chat Cryptographic Security Whitepaper (REV 2.0)" />
   <meta property="og:description"
     content="Verifiable wire specification and explicit security boundaries for Ghost Chat's decentralized Post-Quantum E2EE protocol." />
   <meta property="og:type" content="article" />
@@ -371,19 +371,20 @@
 
   <main class="container">
     <div class="wp-header">
-      <div class="wp-tag">// FORMAL CRYPTOGRAPHIC SPECIFICATION &amp; THREAT MODEL • REV 1.8</div>
+      <div class="wp-tag">// FORMAL CRYPTOGRAPHIC SPECIFICATION &amp; THREAT MODEL • REV 2.0</div>
       <h1>Ghost Chat Security Architecture &amp; Wire Protocol</h1>
       <p style="color: var(--text-muted); font-size: 1rem;">
         A zero-account, decentralized peer-to-peer messaging and voice/video calling protocol combining clock-aligned
         classical <strong>X25519</strong> and post-quantum <strong>NIST FIPS 203 ML-KEM-768</strong> continuous
-        ephemeral subkey ratcheting + 30-day rotating backup subkeys (<code>v5:</code>), QR &amp; Safety-Number pinned
+        ephemeral subkey ratcheting + 30-day rotating backup subkeys (<code>v5:</code>), one-time keys for single messages
+        (<code>v6:</code>), QR &amp; Safety-Number pinned
         inner <strong>Ed25519</strong> KCI-defense signatures with 96-hour timestamp freshness, post-quantum
         Sealed-Sender transport envelopes (<code>sealedPq</code>), 180-hour time-indexed anti-replay, delivery
         addresses that change every day, offline delivery over independent public Nostr relays with isolated
         private/public Dead-Drop queues in reserve, and pairwise-authenticated group messaging.
       </p>
       <div class="wp-meta">
-        <span class="wp-badge">Inner E2EE: v5 Dual-Ring PQ-Ratchet + Ed25519 KCI</span>
+        <span class="wp-badge">Inner E2EE: v5 Dual-Ring PQ-Ratchet + v6 One-Time Keys + Ed25519 KCI</span>
         <span class="wp-badge">Outer Metadata: v4 PQ Sealed Sender</span>
         <span class="wp-badge">KEM: NIST FIPS 203 ML-KEM-768</span>
         <span class="wp-badge">AEAD: ChaCha20-Poly1305 (RFC 8439)</span>
@@ -405,6 +406,7 @@
         <li><strong>Post-Quantum Static Identity Keypair:</strong> Quantum-independent 64-byte seed (<code>d || z</code>) deriving a 1,184-byte <code>ML-KEM-768</code> encapsulation key and 2,400-byte decapsulation key per NIST FIPS 203.</li>
         <li><strong>Local Vault &amp; User-Initiated Portability:</strong> Private seeds, PIN hashes, and the 256-bit local Hive encryption key reside in Android Keystore / iOS Keychain (<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>). Key material never touches any server and leaves the originating device only if the user explicitly exports a password-encrypted <code>.ghostkey</code> backup (Argon2id, 64 MiB RAM, 3 iterations + ChaCha20-Poly1305) or links an authorized Desktop Companion via E2EE QR sync.</li>
         <li><strong>Stored Files:</strong> Photos, videos, voice messages, and other files in the app's own storage are encrypted in chunks of 64 KB with <code>AES-256-GCM</code>. Each file has its own key, derived with <code>HKDF-SHA256</code> from the database key and a random salt, and a header, authenticated with every chunk, that reveals cut, reordered, or altered files. File names are not encrypted.</li>
+        <li><strong>Files on Their Way:</strong> Files travel over a WebRTC data channel, whose own encryption (DTLS) is not post-quantum. Ghost Chat therefore encrypts them itself first: for every transfer the sender makes a random 256-bit key and sends it inside the end-to-end encrypted offer (section 02). The file is encrypted with <code>AES-256-GCM</code> in the format of stored files, under a key derived from it with <code>HKDF-SHA256</code>, and is opened only when it has arrived complete and unaltered. Versions up to 1.0.16 do not know this and get the file protected by DTLS alone.</li>
       </ul>
       <div class="callout-note">
         <strong>Quantum Confidentiality vs. Classical Sender Authentication Boundary:</strong> Ghost Chat provides
@@ -472,12 +474,43 @@ kciSig = Ed25519.Sign(senderKciPriv, ASCII("gc-kci-v1|" || senderPub || "|" || r
         <li><strong>Strict <code>v5</code> / Signed-<code>v4</code> Floor Pinning:</strong> Once a contact reaches <code>floor == 5</code> or has a pinned <code>kciPub</code>, <em>every</em> content packet—both <code>v5:</code> and &gt;30d-idle <code>v4:</code> wake-up packets—must carry a valid, fresh <code>Ed25519</code> signature under the pinned <code>kciPub</code>. Unsigned <code>v4:</code> packets and all <code>v2:</code>/<code>v1</code> packets are rejected. Classical <code>v3:</code> content is accepted only until the contact's first <code>v4:</code> or <code>v5:</code> packet arrives (for example, a first message sent before post-quantum keys were exchanged) and, once <code>kciPub</code> is pinned, only with a valid, fresh signature under it. After that, <code>v3:</code> content is rejected as well, and only an empty <code>pq_resync</code> recovery signal carrying zero user content is permitted on <code>v3:</code>.</li>
         <li><strong>Two-Tier Replay Elimination (Zero Timeless <code>v4:</code> Replay):</strong> Every signed packet must carry signed <code>kciTs</code> and 128-bit <code>kciNonce</code> satisfying <code>&minus;24 hours &le; now &minus; kciTs &le; 96 hours</code> (past bound: <code>72h</code> Dead-Drop TTL + <code>24h</code> clock-skew tolerance, or the whole <code>96h</code> of waiting on a Nostr relay; future bound: <code>24h</code>, so that messages from phones whose clock runs ahead are not lost), while each isolate maintains a persistent <strong>180-hour</strong> time-indexed cache of <code>SHA-256("gc-replay-v1:" || innerCiphertext)</code> digests (up to <code>8,192</code> entries per scope). Because <code>ReplayCacheTTL (180h) &gt; FreshnessWindow (24h + 96h = 120h)</code>, a captured static <code>v4:</code> or <code>v5:</code> packet is blocked by the hash cache throughout its entire freshness window and rejected via stale signed <code>kciTs</code> forever thereafter (assuming &le;8,192 distinct incoming packets within 120h per device).</li>
       </ul>
+
+      <h3>2.4 One-Time Keys for Single Messages (<code>v6:</code>)</h3>
+      <p>
+        The subkeys of section 2.1 open every packet of the past days, because packets may arrive late. Whoever recorded the
+        packets and gets hold of the device within that time could decrypt them. <code>v6:</code> is <code>v5:</code> with a
+        sixth secret, from a key that exists for one message only and that the recipient destroys as soon as the message is
+        saved:
+      </p>
+      <pre><code>// Inner Wire Format: "v6:&lt;16-hex-rkId-or-bkId&gt;:&lt;batch&gt;.&lt;index&gt;:&lt;base64(as in v5)&gt;"
+// Recipient, for every contact: batches of 64 keys from one random 32-byte seed
+priv[i]   = HMAC-SHA256(key = seed[i], "gc-otk-v1:key")
+seed[i+1] = HMAC-SHA256(key = seed[i], "gc-otk-v1:next")     // one-way: seed[i] is deleted once priv[i] was used
+batch     = X25519.Public(priv[0]) || ... || X25519.Public(priv[63])   // sent to the contact, inside E2EE packets
+
+dhOnce = X25519(msgEphPriv, batch[index])
+aad    = ASCII("v6:" || subkeyId || ":" || batch || "." || index || ":") || ephPub32 || kemCt1088
+ikm    = (as in v5) || dhOnce
+msgKey = HKDF-SHA256(ikm, SHA-256(aad), info = "ghostchat-v6-pqratchet-onetime-x25519-mlkem768-chacha20poly1305", L = 32)</code></pre>
+      <ul>
+        <li><strong>What Uses Them:</strong> Messages, edits, reactions, file offers, and the same in groups, for which every member gets a packet of their own. Receipts, presence, and call signals stay on <code>v5:</code>. The text inside a push notification for an iPhone uses the one-time key of its message.</li>
+        <li><strong>Supply:</strong> A contact with fewer than 32 keys left says so inside its packets and gets a new batch with one of the next answers. Keys that were passed over, because their packets are late or lost, are kept one by one until used, for at most six batches per contact.</li>
+        <li><strong>Copies &amp; Repeats:</strong> The same packet may arrive over several relays, and a message is sent again until it is confirmed. Every repeat uses the key of the first time, with a new ephemeral key. The recipient recognizes copies and repeats by the name of the key, which no longer exists, and only confirms the message once more.</li>
+        <li><strong>Missing Keys:</strong> If a key is missing, for example after a restore, the recipient asks for a resync. The sender then discards its supply and repeats what was not confirmed under <code>v5:</code>.</li>
+      </ul>
+      <div class="callout-note">
+        <strong>What This Does Not Cover:</strong> One-time keys are classical <code>X25519</code>. Against a quantum computer,
+        protection still rests on the rotating <code>ML-KEM-768</code> subkeys of section 2.1, with their retention times.
+        Messages use <code>v5:</code> alone from a third linked computer on, when the contact has an older version, for the
+        first packets with a new contact, and when somebody has been offline for so long that their keys are used up. Messages
+        that are kept in a chat can of course be read by whoever unlocks the device.
+      </div>
     </section>
 
     <section class="wp-section">
       <h2><span class="num">03</span> Post-Quantum Sealed Sender (<code>v4</code> <code>sealedPq</code>) &amp; Metadata Boundaries</h2>
       <p>
-        Whenever the inner payload uses <code>v5:</code> (which covers both active primary <code>rkId</code> traffic and
+        Whenever the inner payload uses <code>v5:</code> or <code>v6:</code> (which covers both active primary <code>rkId</code> traffic and
         3-to-30-day idle backup <code>bkId</code> traffic) and the recipient's static <code>ML-KEM-768</code> public key
         is known, Ghost Chat encapsulates the outer Sealed-Sender envelope with hybrid
         <strong><code>X25519 + ML-KEM-768</code></strong> (<code>{"v": 4, "sealedPq": "..."}</code>). Legacy
@@ -493,7 +526,7 @@ sealKey              = HKDF-SHA256(sealDh || sealSs, sealSalt, info = "ghostchat
 sealedPq             = sealEphPub32 || sealKemCt1088 || nonce12 || ChaCha20-Poly1305.Seal(sealKey, innerJson, aad = sealAad)</code></pre>
       <ul>
         <li><strong>Static-Key Metadata Boundary:</strong> Because outer Sealed-Sender envelopes must be decapsulable before identifying the sender, both <code>sealedPq</code> and <code>sealed</code> target the recipient's <em>static</em> public keys. Thus, while <code>sealedPq</code> hides sender identity from relays and Harvest-Now-Decrypt-Later quantum observers, <strong>later extraction of the recipient's static private keys reveals historical sender identities</strong> in recorded outer traffic (while inner <code>v5:</code> contents remain undecryptable once their 180h/35d subkeys are purged).</li>
-        <li><strong>Bucket Padding vs. Network IP/Timing:</strong> Uniform size buckets (<code>512 B</code> &ndash; <code>32 KB</code>) mitigate packet-length correlation only; they do not conceal client IP addresses or transmission timing. Network-layer IP hiding requires enabling <strong>SOCKS5 / Tor Proxy</strong> for messaging and <strong>Always Relay Calls (Hide IP)</strong> for WebRTC.</li>
+        <li><strong>Bucket Padding vs. Network IP/Timing:</strong> Uniform size buckets (<code>512 B</code> &ndash; <code>32 KB</code>) mitigate packet-length correlation only; they do not conceal client IP addresses or transmission timing. Network-layer IP hiding requires the privacy level <strong>Private</strong> or <strong>Total</strong> (section 9.4), or a <strong>SOCKS5 / Tor Proxy</strong> for messaging and <strong>Always Relay Calls (Hide IP)</strong> for WebRTC. WebRTC cannot use the proxy, so calls and files are always relayed while the proxy is on; the relay then sees the IP address, the other person does not.</li>
       </ul>
     </section>
 
@@ -511,7 +544,7 @@ sealedPq             = sealEphPub32 || sealKemCt1088 || nonce12 || ChaCha20-Poly
           <pre><code>privateMailboxId = SHA-256("gc-mbx-priv-v2:" || recipientPubHex || ":" || recipientMbxSecret)</code></pre>
           An external adversary who knows a target's public Ghost ID <strong>cannot compute, query, or flood</strong> the target's <code>privateMailboxId</code>—preventing strangers or residential IPv6 floods from ever evicting or delaying messages from accepted friends (unless a malicious/compromised accepted contact leaks <code>mbxSecret</code>).
         </li>
-        <li><strong>Isolated Public Contact-Request Queue (<code>publicMailboxId</code>) &amp; <code>/48</code> IPv6 Fair Queuing:</strong> Initial contact requests from strangers who lack <code>mbxSecret</code> (and legacy <code>v1.0.x</code> peers) route to the separate queue <code>publicMailboxId = SHA-256("gc-mbx-v1:" || recipientPubHex)</code>. Recipients pull and ACK <code>[privateMailboxId, publicMailboxId]</code> in a single batched request. On each queue, the reference edge implementation (<code>tool/cloudflare_worker.js</code>) normalizes IPv6 clients to their <strong><code>/48</code> ISP allocation prefix</strong> (preventing a residential <code>/56</code> from spawning 256 distinct <code>/64</code> source buckets), enforces <code>20</code> pushes / 5 min per <code>(IP /48, mailboxId)</code>, caps each daily-salted <code>/48</code> source bucket at <code>60</code> items, and applies <code>120</code>-item Fair-Queue Eviction. <em>Operational note:</em> edge anti-flood limits apply on nodes running this Worker script; a globally distributed multi-ASN botnet can still saturate the public contact-request queue without affecting the isolated <code>privateMailboxId</code> queue.</li>
+        <li><strong>Isolated Public Contact-Request Queue (<code>publicMailboxId</code>) &amp; <code>/48</code> IPv6 Fair Queuing:</strong> Initial contact requests from strangers who lack <code>mbxSecret</code> (and legacy <code>v1.0.x</code> peers) route to the separate queue <code>publicMailboxId = SHA-256("gc-mbx-v1:" || recipientPubHex)</code>. Recipients pull and ACK <code>[privateMailboxId, publicMailboxId]</code> in a single batched request. On each queue, the reference edge implementation (<code>tool/cloudflare_worker.js</code>) normalizes IPv6 clients to their <strong><code>/48</code> ISP allocation prefix</strong> (preventing a residential <code>/56</code> from spawning 256 distinct <code>/64</code> source buckets), enforces <code>60</code> pushes / 5 min per <code>(IP /48, mailboxId)</code>, caps each daily-salted <code>/48</code> source bucket at <code>60</code> items, and keeps at most <code>120</code> items. A full queue refuses new items and never removes one that waits; the sender keeps the message and tries again. <em>Operational note:</em> edge anti-flood limits apply on nodes running this Worker script; a globally distributed multi-ASN botnet can still saturate the public contact-request queue without affecting the isolated <code>privateMailboxId</code> queue.</li>
       </ul>
       <h3>4.1 Message Text inside iPhone Notifications</h3>
       <p>
@@ -544,20 +577,23 @@ sealKey   = HKDF-SHA256(X25519(sealEphPriv, recipientStaticPub), salt = sealEphP
       <pre><code>day     = floor(unixTimeMs / 86400000)                      // UTC day number, written in decimal
 private = "ghostchat/in/" || hex(HMAC-SHA256(key = mbxSecret, "gc-addr-v1:private:" || ghostId || ":" || day))
 open    = "ghostchat/in/" || hex(SHA-256("gc-addr-v1:open:" || ghostId || ":" || day))
-legacy  = "ghostchat/in/" || ghostId                          // versions that do not know the new addresses</code></pre>
+legacy  = "ghostchat/in/" || ghostId                          // only for versions that do not know the new addresses
+login   = "GC" || hex(SHA-256(hex(HMAC-SHA256(key = hex(x25519Priv), "gc-relay-name-v1:" || deviceId || ":" || round)) || ":" || relay))[0..20]</code></pre>
       <ul>
         <li><strong>Sending:</strong> Contacts who announced support get packets at <code>private</code>. The <code>open</code> address is used when the sender does not have the secret, and as a second address for contact requests and for repeated packets, in case the secret on file is out of date. Everybody else gets packets at <code>legacy</code>.</li>
-        <li><strong>Listening:</strong> A device subscribes to <code>private</code> for the days <code>&minus;4 &hellip; +2</code>, to <code>open</code> for <code>&minus;2 &hellip; +1</code>, and to <code>legacy</code>. This covers packets that waited up to 96 hours and clocks that are up to a day off. Addresses of past days are unsubscribed.</li>
-        <li><strong>Announcement:</strong> The address version and the relays in use are attached to packets for contacts, inside the end-to-end encryption. The new addresses are announced only once all linked devices understand them.</li>
-        <li><strong>Changing the Secret:</strong> Removing a linked computer creates a new <code>mbxSecret</code>. Up to two earlier secrets are still listened to for 90 days, until contacts have learned the new one. Deleting or blocking a contact does not change the secret.</li>
+        <li><strong>Listening:</strong> A device subscribes to <code>private</code> for the days <code>&minus;4 &hellip; +2</code>, to <code>open</code> for <code>&minus;2 &hellip; +1</code>, and to <code>legacy</code> only as long as a contact, a member of a shared group, or a linked device still has a version that needs it. This covers packets that waited up to 96 hours and clocks that are up to a day off. Addresses of past days are unsubscribed.</li>
+        <li><strong>Login Name:</strong> Relays keep waiting packets under the name a device logs in with. Up to 1.0.16 it began with the Ghost ID. Now it is made from the private identity key, different at every relay, and changed when the device stops using <code>legacy</code>. The older name is used once more, to fetch what still waits there, and then given up.</li>
+        <li><strong>Announcement:</strong> The address version and the relays in use are attached to packets for contacts, inside the end-to-end encryption. The new addresses are announced only once all linked devices understand them. Contacts who both have the current version use the channels of section 09 instead.</li>
+        <li><strong>Changing the Secret:</strong> Removing a linked computer creates a new <code>mbxSecret</code>, besides the new channels of section 9.2. Up to two earlier secrets are still listened to for 90 days, until contacts have learned the new one. Deleting or blocking a contact does not change the secret.</li>
       </ul>
       <div class="callout-note">
         <strong>What This Does Not Hide:</strong> The addresses protect against strangers who watch the relay, not against
-        the relay's operator. A device subscribes to all of its addresses over the same connection, including
-        <code>legacy</code> with the Ghost ID, so the operator can link them to each other and to the IP address. Someone
+        the relay's operator. A device subscribes to all of its addresses over the same connection, so the operator can link them to each other
+        and to the IP address. Someone
         who knows a Ghost ID can compute its <code>open</code> addresses. All accepted contacts hold the same secret, so a
         contact could watch when packets arrive at a <code>private</code> address, but not who sent them or what they say.
-        Contacts with older versions still send to <code>legacy</code>, where the Ghost ID is visible to everyone.
+        As long as a contact has an older version, both sides also use <code>legacy</code> addresses, where the Ghost ID is
+        visible to everyone.
       </div>
     </section>
 
@@ -589,7 +625,7 @@ event   = { "kind": 1059,                  // 21059 for packets that relays pass
 
       <h3>6.2 Choosing Relays, Sending &amp; Collecting</h3>
       <ul>
-        <li><strong>Choosing:</strong> The app contains a list of 12 free relays from 11 operators. Each phone picks 4 of them at random, at most one per operator. Before a relay is used, the app checks with random data that it passes a packet on at once and also keeps one. The relays in use are checked again once a day. One that refuses is replaced at once, one that is silent after a day. After a change, the old relay is still listened to for 98 hours.</li>
+        <li><strong>Choosing:</strong> The app contains a list of 11 free relays from 10 operators. Each phone picks 4 of them at random (6 on the level Total, of which every contact learns only 3), at most one per operator. Before a relay is used, the app checks with random data that it passes a packet on at once and also keeps one. The relays in use are checked again once a day. One that refuses is replaced at once, one that is silent after a day. After a change, the old relay is still listened to for 98 hours.</li>
         <li><strong>Sending:</strong> The sender stores an envelope on 3 of the relays the recipient announced, chosen at random, and tries the others if fewer than 2 confirm it. If there are still fewer than 2 confirmations, the envelope goes to the mailbox of section 04.</li>
         <li><strong>Collecting:</strong> A device asks its relays for the tags of the days <code>&minus;4 &hellip; +1</code>. Private and open tags are requested separately and have separate limits, so that strangers who know only the Ghost ID cannot bury messages from contacts. Duplicates are recognized by event ID and by the anti-replay cache of section 2.3.</li>
         <li><strong>When MQTT Is Unreachable:</strong> If no MQTT relay can be reached, messages and the signals of 1-on-1 calls go through Nostr alone, while file data and the connection data of group calls wait. Call invitations always take both routes. Other call signals do so only while the other side is not heard over MQTT.</li>
@@ -629,7 +665,7 @@ event   = { "kind": 1059,                  // 21059 for packets that relays pass
         <tbody>
           <tr>
             <td><strong>Always Relay Calls (Hide IP)</strong></td>
-            <td>Sets WebRTC <code>iceTransportPolicy: "relay"</code> and strips STUN servers so local/reflexive IP candidates are never gathered or disclosed to the remote peer.</td>
+            <td>Sets WebRTC <code>iceTransportPolicy: "relay"</code> and strips STUN servers so local/reflexive IP candidates are never gathered or disclosed to the remote peer. Relays named by the remote peer are not used either, because the owner of such a relay would see the address. The same applies while the SOCKS5 / Tor proxy is on.</td>
           </tr>
           <tr>
             <td><strong>Caller Tag in iPhone Call Pushes</strong></td>
@@ -645,7 +681,7 @@ event   = { "kind": 1059,                  // 21059 for packets that relays pass
           </tr>
           <tr>
             <td><strong>Delete on Read &amp; Delete for Everyone</strong></td>
-            <td>With Delete on Read, the deadline (30 s, 1, 5, or 10 minutes after reading) is stored with the message and still applies after the chat or the app was closed. Delete for Everyone sends an end-to-end encrypted request that is accepted only from the author of the message and repeated for up to 7 days until the other device confirms it. Older versions ignore the request, and nothing can delete what the other person has copied, photographed, or quoted in a reply.</td>
+            <td>With Delete on Read, the deadline (30 s, 1, 5, or 10 minutes, 1 hour, 1 day, or 1 week after reading) is stored with the message and still applies after the chat or the app was closed. Delete for Everyone sends an end-to-end encrypted request that is accepted only from the author of the message and repeated for up to 7 days until the other device confirms it. Older versions ignore the request, and nothing can delete what the other person has copied, photographed, or quoted in a reply.</td>
           </tr>
           <tr>
             <td><strong>Duress PIN &amp; App Switcher Shield</strong></td>
@@ -657,6 +693,78 @@ event   = { "kind": 1059,                  // 21059 for packets that relays pass
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <section class="wp-section">
+      <h2><span class="num">09</span> Private Channels, Linked Computers, Waiting Files &amp; Tor</h2>
+      <h3>9.1 One Channel for Every Contact</h3>
+      <p>
+        Between two current versions, every contact gets a channel with keys and addresses of its own. It takes the place of
+        the daily addresses of section 05 and of the outer envelope of section 03. The inner encryption stays that of
+        section 02 (<code>v5:</code> / <code>v6:</code>), with the keys of the channel instead of those of the Ghost ID.
+      </p>
+      <ul>
+        <li><strong>Keys:</strong> Each side has an <code>X25519</code> key, an <code>ML-KEM-768</code> key, rotating keys, and one-time keys for this contact only. As soon as a rotating key was used, the next packet brings a new one.</li>
+        <li><strong>Addresses:</strong> The delivery address follows from a secret that moves on every day through a one-way step. Secrets of past days are destroyed after 4 days, so a phone that is opened later does not reveal older addresses.</li>
+        <li><strong>Outer Layer:</strong> A symmetric layer with a key from the channel, a random nonce, and fixed sizes. It names nobody; only the address says which channel a packet belongs to.</li>
+        <li><strong>Authenticity:</strong> Who wrote a packet follows from a key exchange that both sides can calculate. There is no signature that one side could show to others as proof.</li>
+        <li><strong>No Way Back:</strong> Once a channel is open, packets outside of it are no longer accepted from that contact.</li>
+        <li><strong>One-Time Invitations:</strong> The link holds an <code>X25519</code> key and a 32-byte secret, but no Ghost ID, no name, and no push token. It works for one person and for 14 days. The secret of the finished channel also contains a value that the inviting side sends under <code>ML-KEM-768</code>, so the link and a recording of the exchange are not enough to calculate it, not even with a quantum computer. Whoever gets hold of an unused link can use it once, so comparing the safety number remains important.</li>
+        <li><strong>Private Groups:</strong> In a private group every member has keys and addresses made for this group. Members see these keys instead of Ghost IDs and cannot tell who is in another group as well. Only people who are already contacts recognize each other. All members need the current version; other groups work as in section 07.</li>
+      </ul>
+
+      <h3>9.2 Linked Computers</h3>
+      <ul>
+        <li><strong>What a Computer Gets:</strong> The Ghost ID as a public name and the keys of the channels and groups. It never gets the private key of the Ghost ID. Only the phone makes new keys, channels, and invitations.</li>
+        <li><strong>Removing One:</strong> The computer is told to erase itself, and the phone replaces every channel and every group key it knew. The computer can neither read nor forge the packets that do this.</li>
+        <li><strong>Boundary:</strong> Until a contact has been online after the removal, whoever holds a stolen and unlocked computer can still read and write in the chat with that contact.</li>
+      </ul>
+
+      <h3>9.3 Files That Wait</h3>
+      <p>
+        A file of up to 25 MB for a contact who is offline is encrypted under a random key, cut into pieces of fixed sizes, and
+        stored on two public Blossom servers of different operators for up to 7 days. The key and the places travel inside the
+        end-to-end encrypted message. The request for each piece is signed with a key made for that piece alone. The servers
+        see random bytes, their size, the time, and the IP address of the connection (that of a Tor exit on the levels
+        Private and Total). The sending app asks for deletion once the file has arrived; a server may ignore that.
+      </p>
+
+      <h3>9.4 Tor and the Privacy Levels</h3>
+      <p>
+        The app for Android, iPhone, and Mac contains Tor. The app for Windows and Linux needs a Tor proxy. A level never
+        lowers itself: if Tor cannot connect, messages wait, and nothing goes out directly.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Level</th>
+            <th>What It Does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Normal</strong></td>
+            <td>Direct connections to the servers. Every protection can be set on its own.</td>
+          </tr>
+          <tr>
+            <td><strong>Private</strong></td>
+            <td>Messages go through Tor. Calls are always relayed, receipts and typing status are off, and notifications show neither name nor text.</td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td>Also a separate Tor path for every contact and group, empty packets at random times while the app is open, no notifications through Apple or Google, new contacts only by one-time invitation, calls only where allowed, and no linked computers, GIF search, or link previews.</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Straight from Phone to Phone:</strong> On Private and Total, one of two contacts who write to each other opens an onion address for the other. Address and access key come from the channel, change every day, and are listed nowhere. Messages and files of up to 250 MB then pass no server at all. What is not confirmed within 4 seconds also takes the usual way. Not used for groups or while a computer is linked.</li>
+      </ul>
+      <div class="callout-note">
+        <strong>What This Does Not Hide:</strong> Tor does not carry calls. The relay of a call sees the IP addresses of everybody in it,
+        but not what is said. Your internet provider can see that you use Tor. Somebody who watches both ends of a connection
+        at the same time may match them by timing; the empty packets of the level Total make that harder, not impossible. A
+        contact can tell that you are online while a direct line is open.
+      </div>
     </section>
   </main>
 

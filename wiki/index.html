@@ -770,6 +770,7 @@
         <div class="toc-group">
           <div class="toc-group-title" data-i18n="wiki_cat_6">6. Network &amp; Advanced</div>
           <a class="toc-link" href="#edge-mailbox"><i class="fa-solid fa-inbox"></i> <span data-i18n="wiki_t_mailbox">Zero-Knowledge Mailbox</span></a>
+          <a class="toc-link" href="#privacy-levels"><i class="fa-solid fa-user-shield"></i> <span data-i18n="wiki_t_levels">Privacy Level</span></a>
           <a class="toc-link" href="#socks5-tor"><i class="fa-solid fa-mask"></i> <span data-i18n="wiki_t_tor">SOCKS5 / Tor &amp; Strict P2P</span></a>
           <a class="toc-link" href="#relays-updates"><i class="fa-solid fa-arrows-rotate"></i> <span data-i18n="wiki_t_relays">Signed Relays &amp; Updates</span></a>
           <a class="toc-link" href="#own-servers"><i class="fa-solid fa-network-wired"></i> <span data-i18n="wiki_t_own_servers">Own Servers</span></a>
@@ -805,7 +806,7 @@
         <div class="wiki-body" data-i18n-html="wb_ghost_id">
         <p>Ghost Chat never asks for a phone number, email address, username, or password. On your very first launch, your device locally generates a cryptographic identity consisting of a <strong>64-character hex X25519 public key (your Ghost ID)</strong> paired with an independent <strong>NIST FIPS 203 ML-KEM-768 post-quantum keypair</strong>.</p>
         <ul>
-          <li>Your private keys are stored inside hardware-backed OS secure storage (iOS Keychain, Android EncryptedSharedPreferences, or ChaCha20-Poly1305 desktop vaults). They never touch any server and leave your device only if you explicitly export a password-encrypted <code>.ghostkey</code> backup or link an authorized Desktop Companion via E2EE QR sync.</li>
+          <li>Your private keys are stored inside hardware-backed OS secure storage (iOS Keychain, Android EncryptedSharedPreferences, or ChaCha20-Poly1305 desktop vaults). They never touch any server and leave your device only if you explicitly export a password-encrypted <code>.ghostkey</code> backup.</li>
           <li>Because there is no central account database, nobody—not even Juvian Studio—can look up who you are, who you talk to, or suspend your identity.</li>
         </ul>
         </div>
@@ -831,6 +832,7 @@
           <li><strong>Enter ID:</strong> Paste a 64-character Ghost ID, assign a local nickname, and optionally attach a short <strong>intro message</strong> so they know who you are.</li>
           <li><strong>Share Invite Link:</strong> Send a clickable invite link (<code>juvianstudio.github.io/ghostchat/add/#id=...</code>) over any channel. Tapping it opens Ghost Chat directly to add you.</li>
         </ul>
+<p><strong>One-Time Invitation:</strong> For one person only. Neither of you sees the Ghost ID of the other.</p>
         <p>When someone adds you first, their request appears under <strong>Add &gt; Requests</strong> (and as a live popup if you're in the app) where you can <strong>Add Back</strong>, <strong>Add Later</strong>, or <strong>Ignore / Block</strong>.</p>
         </div>
       </article>
@@ -920,7 +922,7 @@
         </div>
         <div class="wiki-body" data-i18n-html="wb_chat_retention">
         <ul>
-          <li><strong>Per-Chat Retention:</strong> Open the chat menu (<code>⋮</code>) and tap <strong>Chat Retention</strong> to choose <strong>Keep Chat</strong>, <strong>Delete on Read</strong>, or <strong>Delete on Close</strong>. With Delete on Read, messages disappear 30 seconds (the default), 1, 5, or 10 minutes after they are read; the time keeps running after you leave the chat. Changes synchronize with your contact and apply strictly to <em>new</em> messages going forward.</li>
+          <li><strong>Per-Chat Retention:</strong> Open the chat menu (<code>⋮</code>) and tap <strong>Chat Retention</strong> to choose <strong>Keep Chat</strong>, <strong>Delete on Read</strong>, or <strong>Delete on Close</strong>. With Delete on Read, messages disappear 30 seconds (the default), 1, 5, or 10 minutes, 1 hour, 1 day, or 1 week after they are read; the time keeps running after you leave the chat. Changes synchronize with your contact and apply strictly to <em>new</em> messages going forward.</li>
           <li><strong>Delete for Everyone:</strong> Long-press something you sent, tap <strong>Delete</strong>, then <strong>Delete for everyone</strong>. It is also deleted from the other phones, in 1-on-1 chats and in groups. If a phone is off, it goes when Ghost Chat opens there. Contacts with an older version keep their copy, and replies that quote the message keep the quote.</li>
           <li><strong>Mutual Auto-Accept File Transfers:</strong> Large encrypted P2P files (up to 250 MB in 1-on-1 chats) normally ask for approval before downloading. You can request <strong>Mutual Auto-Accept</strong> for a trusted contact—both sides must approve it, and either person can revoke it unilaterally at any time.</li>
         </ul>
@@ -974,7 +976,8 @@
           <li><strong>Admin Controls:</strong> Group admins can rename the group, set a custom group photo or emoji avatar, invite additional contacts, or remove members from <strong>Group Info</strong>.</li>
           <li><strong>Membership Key Rotation (<code>keyEpoch</code>):</strong> Every group uses a shared 256-bit ChaCha20-Poly1305 group key distributed inside individual 1-on-1 Post-Quantum Sealed-Sender envelopes. Whenever a member leaves or is removed, Ghost Chat rotates the group key to a fresh <code>keyEpoch</code> so former members cannot decrypt future group traffic (distinct from 1-on-1 continuous <code>v5:</code> subkey ratcheting).</li>
           <li><strong>Encrypted Group Media:</strong> Share photos, videos, voice notes, GIFs, stickers, and files (up to 15 MB per file in groups).</li>
-        </ul>
+<li><strong>Private group:</strong> Nobody here sees your Ghost ID, and nobody can tell who you are in other groups.</li>
+</ul>
         </div>
       </article>
 
@@ -1022,8 +1025,9 @@
         <p>Ghost Chat protects 1-on-1 chats against <em>&ldquo;Harvest Now, Decrypt Later&rdquo;</em> quantum adversaries, static-key compromise, and Key Compromise Impersonation (KCI):</p>
         <ul>
           <li><strong>v5 Dual-Ring PQ Ephemeral Ratchet &amp; Ed25519 KCI Defense:</strong> Combines per-message ephemeral <strong>X25519</strong> with clock-aligned rotating <strong>X25519 + NIST FIPS 203 ML-KEM-768</strong> epoch subkeys (primary subkeys rotated every 12h or 50 content messages with a 4h spacing floor, 72h sender max-use from signed <code>rkTs</code>, and 180h recipient retention—backed by a 14-day rotated, 30-day valid backup <code>v5:</code> subkey <code>bkId</code> so multi-week idle chats keep forward secrecy) plus QR/Safety-Number pinned <strong>Ed25519</strong> KCI signatures with 96h timestamp freshness and 180h anti-replay.</li>
+          <li><strong>One-Time Keys:</strong> Between contacts with the current version, every message also gets a key of its own, which the recipient's phone destroys once the message is saved. Whoever recorded the traffic and later gets hold of the phone cannot decrypt that recording. When somebody was offline for so long that their keys are used up, the rotating keys protect messages on their own.</li>
           <li><strong>Post-Quantum Sealed Sender (<code>sealedPq</code>):</strong> On <code>v5:</code> sessions, the outer sender-identity wrapper is encapsulated with hybrid <code>X25519 + ML-KEM-768</code> so public relays and future quantum observers cannot read sender metadata in transit.</li>
-          <li><strong>Uniform Bucket Padding:</strong> Ciphertexts are padded into standardized size tiers to resist packet-length correlation (combine with <strong>SOCKS5 / Tor Proxy</strong> to also hide your IP address from relays). See the <a href="../whitepaper/" style="color:var(--accent-cyan);">Cryptographic Security Whitepaper (REV 1.8)</a> for full wire equations and threat-model boundaries.</li>
+          <li><strong>Uniform Bucket Padding:</strong> Ciphertexts are padded into standardized size tiers to resist packet-length correlation (combine with <strong>SOCKS5 / Tor Proxy</strong> to also hide your IP address from relays). See the <a href="../whitepaper/" style="color:var(--accent-cyan);">Cryptographic Security Whitepaper (REV 2.0)</a> for full wire equations and threat-model boundaries.</li>
         </ul>
         </div>
       </article>
@@ -1060,7 +1064,8 @@
         <div class="wiki-body" data-i18n-html="wb_pin_lock">
         <p>Protect local access in <strong>Settings &gt; Security</strong> with a 4&ndash;6 digit PIN (stored using PBKDF2-HMAC-SHA256 with 60,000 iterations and a random 128-bit salt—never in plaintext) and/or Face ID, Touch ID, or Fingerprint.</p>
         <ul>
-          <li><strong>Brute-Force Cooldown:</strong> After 5 wrong attempts, the lock screen enforces a persistent 30-second cooldown that survives app restarts.</li>
+          <li><strong>Brute-Force Cooldown:</strong> After every 5 wrong attempts in a row, the app waits before it accepts another PIN: 30 seconds the first time, then 1 minute, 5 minutes, 15 minutes, and 1 hour from there on. The wait survives app restarts and cannot be shortened by changing the date of the phone. It counts for every place in the app that asks for the PIN.</li>
+          <li><strong>New Fingerprints or Faces:</strong> If a fingerprint or face is added to the phone while a Lock PIN is set, the app asks for the PIN once before it accepts biometrics again.</li>
           <li><strong>Optional 10-Attempt Auto-Wipe:</strong> When enabled, 10 consecutive wrong PIN entries automatically wipe all local messages, voice notes, and media files (while keeping your Ghost ID and contacts intact). 1&ndash;2 accidental typos never wipe anything.</li>
           <li><strong>Desktop Support:</strong> On macOS, Windows, and Linux, you can type your PIN directly using your physical keyboard (<code>0&ndash;9</code> and <code>Backspace</code>) and the app locks automatically when minimized/hidden.</li>
         </ul>
@@ -1177,9 +1182,10 @@
         <div class="wiki-body" data-i18n-html="wb_linked_devices">
         <p>Pair Ghost Chat on your computer with your phone in seconds via <strong>Settings &gt; Linked Devices &gt; Link a Device</strong>:</p>
         <ul>
-          <li><strong>Zero-Cloud Optical Pairing:</strong> Your desktop displays a 256-bit ephemeral QR code. Scanning it establishes a direct ephemeral X25519 + ChaCha20-Poly1305 handshake to sync your identity, contacts, messages, reactions, and simultaneous call ringing without touching any cloud database.</li>
+          <li><strong>Zero-Cloud Optical Pairing:</strong> Your desktop displays a 256-bit ephemeral QR code. Scanning it establishes a direct ephemeral X25519 + ChaCha20-Poly1305 handshake to sync your Ghost ID, contacts, messages, reactions, and simultaneous call ringing without touching any cloud database.</li>
           <li><strong>Remote Revocation &amp; Wipe:</strong> Tap <strong>Unlink</strong> next to any computer on your phone to send an authenticated cryptographic command that wipes the desktop vault remotely.</li>
-        </ul>
+<li><strong>Keys of Its Own:</strong> The private key of your Ghost ID stays on your phone. The computer only gets keys for your chats, and when you unlink it, your phone replaces them.</li>
+</ul>
         </div>
       </article>
 
@@ -1206,7 +1212,52 @@
           <li>A log-free wake ping (Apple APNs/PushKit on iOS; Firebase FCM data-only wake on Android) wakes the phone to pull and decrypt locally. On an iPhone, the ping already carries the beginning of the message, encrypted for that iPhone only, so the notification does not have to fetch anything.</li>
           <li>Deleting a queued item requires a random <strong>128-bit <code>ackSecret</code></strong> hidden inside the E2E-encrypted payload, so third parties who only know your Ghost ID cannot delete pending messages.</li>
           <li><strong>Nostr Relays First (from version 1.0.16):</strong> Messages to your contacts wait mainly on public Nostr relays, for about four days. This mailbox stays as a reserve, and for contact requests and contacts with older versions.</li>
-        </ul>
+<li><strong>Files That Wait:</strong> A photo or file of up to 25 MB for a contact who is offline waits, encrypted, on two public file servers for up to 7 days. The servers see neither its content nor its name.</li>
+</ul>
+        </div>
+      </article>
+
+      <article class="wiki-card" id="privacy-levels" data-keywords="privacy level normal private total tor onion hide ip address direct phone to phone anonymous">
+        <div class="wiki-card-header">
+          <div class="wiki-card-title-wrap">
+            <div class="wiki-icon-box"><i class="fa-solid fa-user-shield"></i></div>
+            <h2 data-i18n="wh_levels">Privacy Level</h2>
+          </div>
+          <button type="button" class="copy-anchor-btn" data-anchor="privacy-levels"><i class="fa-solid fa-link"></i> <span data-i18n="w_link">Link</span></button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">All Platforms</span>
+          <span class="p-badge pq">Tor</span>
+        </div>
+        <div class="wiki-body" data-i18n-html="wb_levels">
+<p>Your messages are end-to-end encrypted on every level. The level decides how much of everything around them is hidden. <strong>Settings &gt; Privacy Level</strong></p>
+<p><strong>Normal:</strong> Fast, with everything a messenger has.</p>
+<ul>
+<li>You choose every detail yourself in Settings</li>
+</ul>
+<p><strong>Private:</strong> Servers and contacts do not see where you are.</p>
+<ul>
+<li>Messages go through Tor, which is part of the app. They take about a second longer.</li>
+<li>Calls and files use a relay, so contacts do not see your IP address</li>
+<li>Contacts do not see when you read or write</li>
+<li>Notifications show no names and no text</li>
+</ul>
+<p><strong>Total:</strong> Also makes it hard to see when you write and to how many people. Slower.</p>
+<ul>
+<li>Everything from Private</li>
+<li>A separate Tor path for every contact</li>
+<li>Empty messages at random times while the app is open make it hard to tell when you really write</li>
+<li><strong>iPhone:</strong> No notifications through Apple. New messages arrive when you open the app.</li>
+<li><strong>Android:</strong> No notifications through Google. The app stays connected instead.</li>
+<li>New contacts only with a one-time invitation</li>
+<li>Calls are off until you allow them for a contact or a group <br>A call goes through a relay server, which sees the IP address of everybody in it at the same time, but not what is said. Tor cannot carry calls.</li>
+<li>No linked computers, GIF search or link previews</li>
+</ul>
+<ul>
+<li><strong>Straight from Phone to Phone (Private, Total):</strong> While you and a contact write to each other, messages and files go through Tor from one phone to the other, without any server. The contact can then tell that you are online. Not while a computer is linked.</li>
+<li><strong>Private Chat:</strong> No read receipts or typing status, notifications without name and text, calls and files through a relay</li>
+<li><strong>Windows, Linux:</strong> This device has no Tor of its own. Nothing is sent or received until a Tor proxy, for example Tor Browser, is set up in Settings.</li>
+</ul>
         </div>
       </article>
 
@@ -1224,7 +1275,8 @@
         </div>
         <div class="wiki-body" data-i18n-html="wb_socks5_tor">
         <ul>
-          <li><strong>SOCKS5 / Tor / Orbot Proxy:</strong> Configure a local SOCKS5 proxy (such as Orbot <code>127.0.0.1:9050</code> or Tor Browser <code>127.0.0.1:9150</code>) in <strong>Settings &gt; Calls and Sounds</strong>. Ghost Chat tunnels all WebSocket relay traffic and HTTPS requests using remote hostname resolution (<code>ATYP=0x03</code>) so DNS queries never leak to your ISP.</li>
+<li><strong>Privacy Level &ndash; Private / Total:</strong> Messages go through Tor, which is part of the app. They take about a second longer.</li>
+          <li><strong>SOCKS5 / Tor / Orbot Proxy:</strong> Configure a local SOCKS5 proxy (such as Orbot <code>127.0.0.1:9050</code> or Tor Browser <code>127.0.0.1:9150</code>) in <strong>Settings &gt; Calls and Sounds</strong>. Ghost Chat tunnels all WebSocket relay traffic and HTTPS requests using remote hostname resolution (<code>ATYP=0x03</code>) so DNS queries never leak to your ISP. Calls and files cannot use the proxy. While it is on, they always go through a relay server: your contacts do not see your IP address, but the relay does.</li>
           <li><strong>Strict Direct P2P Only:</strong> Disable WebRTC TURN NAT-traversal relays completely if you require calls to connect strictly peer-to-peer (note: some restrictive corporate or mobile carrier NATs may require TURN to connect).</li>
         </ul>
         </div>

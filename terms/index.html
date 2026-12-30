@@ -92,7 +92,7 @@
       </nav>
     </div>
     <h2>Terms of Service</h2>
-            <div class="effective-date">Effective Date: December 26, 2026 | Published by Juvian Studio</div>
+            <div class="effective-date">Effective Date: December 30, 2026 | Published by Juvian Studio</div>
 
             <p>By installing or using Ghost Chat, you agree to these Terms of Service and our <a href="../#disclaimer"
                 onclick="switchTab(event, 'disclaimer')" style="color:var(--accent-cyan);">Legal Disclaimer &amp;
@@ -100,9 +100,9 @@
 
             <h3>1. Decentralized Peer-to-Peer Protocol</h3>
             <p>Ghost Chat functions as a decentralized peer-to-peer client utilizing encrypted WebSocket relay protocols
-              (MQTT over TLS with Ed25519-signed failover and optional SOCKS5 / Tor remote-DNS routing) and direct
+              (MQTT over TLS with Ed25519-signed failover and optional routing through Tor, which is part of the app, or a SOCKS5 proxy) and direct
               WebRTC P2P connections. Messages, files, and call signaling use Post-Quantum Hybrid end-to-end encryption
-              (X25519 + NIST FIPS 203 ML-KEM-768 + ChaCha20-Poly1305) with uniform bucket padding. There are no user accounts, and the servers along the way cannot read your messages. Messages that cannot be delivered right away wait, encrypted, for up to 72 hours in a mailbox or, from version 1.0.16, for about four days on public Nostr relays run by third parties.</p>
+              (X25519 + NIST FIPS 203 ML-KEM-768 + ChaCha20-Poly1305) with uniform bucket padding. There are no user accounts, and the servers along the way cannot read your messages. Messages that cannot be delivered right away wait, encrypted, for up to 72 hours in a mailbox or, from version 1.0.16, for about four days on public Nostr relays run by third parties. Files for somebody who is offline wait, encrypted, for up to 7 days on public file servers run by third parties.</p>
 
             <h3>2. User-Generated Content (UGC) &amp; Zero-Tolerance Policy (Apple Guideline 1.2 &amp; Google Play UGC)
             </h3>

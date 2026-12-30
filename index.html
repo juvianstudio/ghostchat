@@ -1849,6 +1849,12 @@
             Post-Quantum Sealed Sender envelope (sealedPq)—plus optional SOCKS5 / Tor routing.</p>
         </div>
 
+        <div class="bento-card bento-span-2">
+          <div class="bento-icon"><i class="fa-solid fa-user-shield"></i></div>
+          <h3 data-i18n="feat_levels_title">Privacy Level</h3>
+          <p data-i18n="feat_levels_desc">Normal: Fast, with everything a messenger has. Private: Servers and contacts do not see where you are. Total: Also makes it hard to see when you write and to how many people. Slower.</p>
+        </div>
+
         <div class="bento-card">
           <div class="bento-icon"><i class="fa-solid fa-phone-volume"></i></div>
           <h3 data-i18n="feat_calls_title">HD Encrypted 1-on-1 &amp; Group Calls</h3>
@@ -1903,11 +1909,11 @@
             authenticated encryption.</p>
         </div>
 
-        <div class="bento-card">
+        <div class="bento-card bento-span-2">
           <div class="bento-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
           <h3 data-i18n="feat_ghost_media_title">Ghost Media, Screenshot Shield &amp; Per-Chat Controls</h3>
           <p data-i18n="feat_ghost_media_desc">Send Ghost Photos &amp; Videos with native Android &amp; iOS screenshot/recording protection and an
-            unstoppable single-view self-destruct timer. Let read messages disappear after 30 seconds to 10 minutes, delete your own messages for everyone, and use mutual-approval Auto-Accept file transfers, multi-contact forwarding, and instant screenshot push alerts.</p>
+            unstoppable single-view self-destruct timer. Let read messages disappear after 30 seconds to 1 week, delete your own messages for everyone, and use mutual-approval Auto-Accept file transfers, multi-contact forwarding, and instant screenshot push alerts.</p>
         </div>
 
         <div class="bento-card bento-span-2">
@@ -1964,7 +1970,7 @@
           <div id="privacy-tab" class="tab-content active">
             <div id="privacy"></div>
             <h2>Privacy Policy</h2>
-            <div class="effective-date">Effective Date: December 28, 2026 | Published by Juvian Studio</div>
+            <div class="effective-date">Effective Date: December 30, 2026 | Published by Juvian Studio</div>
 
             <p>Ghost Chat ("we", "our", or "us") is committed to absolute user privacy and sovereign security. This
               Privacy Policy explains how the app protects your data and which servers it uses, in line with the rules of Google Play Store, Apple App Store, Microsoft Store, and international privacy standards.</p>
@@ -1986,26 +1992,37 @@
               your gallery or to another folder is a normal, unencrypted copy.</p>
 
             <h3>3. Servers the App Uses</h3>
-            <p>To deliver messages and calls, Ghost Chat uses the servers below. None of them can read your messages, files, or calls. Like any server on the internet, each one sees the IP address of the device that connects to it and the time of the connection; routing through Tor or a SOCKS5 proxy hides your address from them.</p>
+            <p>To deliver messages and calls, Ghost Chat uses the servers below. None of them can read your messages, files, or calls. Like any server on the internet, each one sees the IP address of the device that connects to it and the time of the connection; routing through Tor, which is part of the app, or through a SOCKS5 proxy hides your address from them. Calls cannot use Tor: when a call goes through a relay server, that server sees the addresses of those in it.</p>
+            <p>The <strong>Privacy Level</strong> in Settings decides how much is hidden around your messages. On <strong>Normal</strong>, the app connects directly. On <strong>Private</strong>, messages go through Tor, calls always go through a relay server so that contacts do not see your address, and notifications show no names and no text. On <strong>Total</strong>, every contact also gets a separate path through Tor, you get no notifications through Apple or Google, calls are off until you allow them, and linked computers, GIF search, and link previews are off. The app for Windows and Linux has no Tor of its own and needs a Tor proxy for these levels.</p>
             <ul>
               <li><strong>Decentralized Encrypted Message Relays &amp; Optional SOCKS5 / Tor Routing:</strong> 1-on-1
                 messages are encrypted client-side using the <code>v5:</code> Continuous Post-Quantum Ephemeral Subkey
-                Ratchet (rotating X25519 + NIST ML-KEM-768 subkeys + pinned Ed25519 KCI signatures, backward-compatible
+                Ratchet (rotating X25519 + NIST ML-KEM-768 subkeys + a one-time key for each message between current versions + pinned Ed25519 KCI signatures, backward-compatible
                 with signed <code>v4:</code> and <code>v3:</code>), padded to uniform size buckets, and wrapped in a
                 Post-Quantum Sealed Sender envelope (<code>sealedPq</code>) before crossing public decentralized
-                WebSocket relays (with optional Orbot / Tor SOCKS5 remote-DNS routing). Relay endpoints are discovered via an Ed25519-signed read-only manifest. The default relays are public servers run by third parties: EMQX (<code>broker.emqx.io</code>), HiveMQ (<code>broker.hivemq.com</code>), and Eclipse Mosquitto (<code>test.mosquitto.org</code>). Their operators can see your Ghost ID and the addresses your app sends to, but not what is inside the packets: the app also listens on an address made from your Ghost ID, so that contacts with older versions can reach you. You can use your own relays instead, in <strong>Settings &gt; Own Message Servers</strong>.</li>
+                WebSocket relays (directly, through the Tor in the app, or through a SOCKS5 proxy of your own, depending on your settings). Relay endpoints are discovered via an Ed25519-signed read-only manifest. The default relays are public servers run by third parties: EMQX (<code>broker.emqx.io</code>), HiveMQ (<code>broker.hivemq.com</code>), and Eclipse Mosquitto (<code>test.mosquitto.org</code>). Their operators can see the addresses your app listens on and sends to, but not what is inside the packets. These addresses look random; someone who already knows your Ghost ID can recognize some of them. Only while one of your contacts, a member of one of your groups, or a linked computer still has an older version does the app also use addresses that contain the Ghost ID itself. You can use your own relays instead, in <strong>Settings &gt; Own Message Servers</strong>.</li>
               <li><strong>Nostr Relays for Offline Delivery (from version 1.0.16):</strong> Encrypted messages for people who
                 are offline wait on Nostr relays. These are public servers run by different third parties, not by us. Your app
-                picks four of them from a built-in list, checks once a day with random test data that they still work, and tells
+                picks four of them (six on the level Total) from a built-in list, checks once a day with random test data that they still work, and tells
                 your contacts, end-to-end encrypted, which ones it uses. When you write to a contact, your app connects to the
                 relays that contact uses. Call signals can also go this way, and so can everything else when the relays above
                 cannot be reached. A Nostr relay receives the encrypted packet, a delivery tag that changes every day and does
                 not contain your Ghost ID, a one-time key made for that single packet, the time, and an expiry date about four days
                 later. Relays are asked to delete the packet by then, but because they are not ours, we cannot guarantee that
                 they do, and we cannot delete packets there for you. The built-in list may change with app updates. It currently
-                contains <code>nostr.rtvslawenia.com</code>, <code>nostr.mom</code>, <code>nos.lol</code>, <code>nostr.woodpeckersnest.space</code>, <code>nostr.bitcoiner.social</code>, <code>relay.nuts.cash</code>, <code>nostr.davenov.com</code>, <code>nostr.mehdibekhtaoui.com</code>, <code>nostria.at</code>, <code>relay.lanthings.com</code>, <code>relay.angor.io</code>, <code>social.amanah.eblessing.co</code>.
+                contains <code>nostr.rtvslawenia.com</code>, <code>nostr.mom</code>, <code>nos.lol</code>, <code>nostr.woodpeckersnest.space</code>, <code>nostr.bitcoiner.social</code>, <code>relay.nuts.cash</code>, <code>nostr.mehdibekhtaoui.com</code>, <code>nostria.at</code>, <code>relay.lanthings.com</code>, <code>relay.angor.io</code>, <code>social.amanah.eblessing.co</code>.
                 If you turn off the default servers in <strong>Settings &gt; Own Message Servers</strong>, your app no longer
                 receives messages through Nostr relays, but it can still connect to those of a contact you write to.</li>
+              <li><strong>Public File Servers:</strong> A photo or file of up to 25 MB for a contact who is offline is encrypted on
+                your device, cut into pieces, and left on two public file servers (Blossom) until the contact fetches it, for up
+                to 7 days. Different third parties run these servers, not us. They see random data, its size, and a one-time key
+                made for that piece, but no names. The key to the file travels inside the end-to-end encrypted message. Your app
+                asks the servers to delete the pieces when the file has arrived or nobody wants it any longer. Because the
+                servers are not ours, we cannot guarantee that they do. Larger files wait on your own device. The built-in list
+                may change with app updates. It currently contains <code>blossom.nmail.li</code>, <code>files.sovbit.host</code>, <code>milo.nostria.app</code>, <code>blossom.ditto.pub</code>, <code>blossom.dreamith.to</code>, <code>blossom.jumble.social</code>, <code>cherry.cyberguy.fyi</code>, <code>blssm.us</code>, <code>blossom.psbt.me</code>, <code>blossom.sector01.com</code>, <code>blossom.data.haus</code>.</li>
+              <li><strong>Straight from Phone to Phone (levels Private and Total):</strong> While you and a contact write to
+                each other, messages and files can go through Tor from one phone to the other, without any server. The contact
+                can then tell that you are online. You can turn this off in Settings.</li>
               <li><strong>Optional WebRTC STUN / TURN NAT Traversal &amp; Always Relay Calls:</strong> Voice and video
                 calls connect using DTLS-SRTP encryption. To find a direct path, the app contacts public STUN servers run by Google, Cloudflare, and Metered. When there is no direct path, a TURN server passes the encrypted call along without being able to decode it. Users can enable <strong>Always Relay Calls (Hide IP)</strong>
                 to mask their IP address from peers via TURN, or disable TURN completely via <strong>Settings &gt; Calls and Sounds &gt; Strict Direct P2P Only</strong>.</li>
@@ -2066,7 +2083,7 @@
             <h3>5. Multi-Device Companion Linking &amp; Zero-Cloud Sync</h3>
             <p>Ghost Chat offers companion desktop applications for Windows, macOS, and Linux. Linking a desktop
               companion is performed via an ephemeral optical QR code handshake using X25519 key exchange and
-              ChaCha20-Poly1305 authenticated encryption over the peer mesh. <strong>Everything is end-to-end encrypted on the way: no server ever receives readable messages or your private keys.</strong> Users maintain absolute control and can revoke
+              ChaCha20-Poly1305 authenticated encryption over the peer mesh. <strong>Everything is end-to-end encrypted on the way: no server ever receives readable messages or your private keys.</strong> The private key of your Ghost ID stays on your phone. The computer only gets keys for your chats, and your phone replaces them when you unlink it. Users maintain absolute control and can revoke
               any linked desktop companion at any time from mobile <code>Settings &gt; Linked Devices</code>, which
               immediately issues an authenticated remote wipe payload to purge the companion's local vault.</p>
 
@@ -2079,7 +2096,7 @@
             <p>Because Ghost Chat has no user accounts, user data deletion is fully
               under your control. To delete all application data, select <strong>Settings &gt; Delete Identity &amp; All
                 Data</strong> in the app, or uninstall the app. This permanently purges all local keys, linked device
-              authorizations, and encrypted local Hive chat vaults immediately. Encrypted messages still waiting for delivery are deleted from the mailbox automatically within 72 hours. Those waiting on Nostr relays expire after about four days; other people run these relays, so we cannot delete the messages there or guarantee that every relay does. You can also delete single messages, on your device only or, for messages you sent, for everyone. For complete step-by-step instructions,
+              authorizations, and encrypted local Hive chat vaults immediately. Encrypted messages still waiting for delivery are deleted from the mailbox automatically within 72 hours. Those waiting on Nostr relays expire after about four days; other people run these relays, so we cannot delete the messages there or guarantee that every relay does. The same applies to the encrypted pieces of files on public file servers. You can also delete single messages, on your device only or, for messages you sent, for everyone. For complete step-by-step instructions,
               see our <a href="#delete-data" onclick="switchTab(event, 'delete-data')"
                 style="color:var(--accent-cyan);">Data Deletion Policy</a>.</p>
 
@@ -2109,7 +2126,7 @@
           <div id="terms-tab" class="tab-content">
             <div id="terms"></div>
             <h2>Terms of Service</h2>
-            <div class="effective-date">Effective Date: December 26, 2026 | Published by Juvian Studio</div>
+            <div class="effective-date">Effective Date: December 30, 2026 | Published by Juvian Studio</div>
 
             <p>By installing or using Ghost Chat, you agree to these Terms of Service and our <a href="#disclaimer"
                 onclick="switchTab(event, 'disclaimer')" style="color:var(--accent-cyan);">Legal Disclaimer &amp;
@@ -2117,9 +2134,9 @@
 
             <h3>1. Decentralized Peer-to-Peer Protocol</h3>
             <p>Ghost Chat functions as a decentralized peer-to-peer client utilizing encrypted WebSocket relay protocols
-              (MQTT over TLS with Ed25519-signed failover and optional SOCKS5 / Tor remote-DNS routing) and direct
+              (MQTT over TLS with Ed25519-signed failover and optional routing through Tor, which is part of the app, or a SOCKS5 proxy) and direct
               WebRTC P2P connections. Messages, files, and call signaling use Post-Quantum Hybrid end-to-end encryption
-              (X25519 + NIST FIPS 203 ML-KEM-768 + ChaCha20-Poly1305) with uniform bucket padding. There are no user accounts, and the servers along the way cannot read your messages. Messages that cannot be delivered right away wait, encrypted, for up to 72 hours in a mailbox or, from version 1.0.16, for about four days on public Nostr relays run by third parties.</p>
+              (X25519 + NIST FIPS 203 ML-KEM-768 + ChaCha20-Poly1305) with uniform bucket padding. There are no user accounts, and the servers along the way cannot read your messages. Messages that cannot be delivered right away wait, encrypted, for up to 72 hours in a mailbox or, from version 1.0.16, for about four days on public Nostr relays run by third parties. Files for somebody who is offline wait, encrypted, for up to 7 days on public file servers run by third parties.</p>
 
             <h3>2. User-Generated Content (UGC) &amp; Zero-Tolerance Policy (Apple Guideline 1.2 &amp; Google Play UGC)
             </h3>
@@ -2247,14 +2264,14 @@
           <div id="delete-data-tab" class="tab-content">
             <div id="delete-data"></div>
             <h2>Data Deletion &amp; Account Purge Policy</h2>
-            <div class="effective-date">Google Play Store, Apple App Store &amp; Microsoft Store Compliance | Effective December 28, 2026</div>
+            <div class="effective-date">Google Play Store, Apple App Store &amp; Microsoft Store Compliance | Effective December 30, 2026</div>
 
             <p>Google Play Store, Apple App Store, and Microsoft Store policies require developers to provide clear,
               accessible instructions on how users can request or execute complete deletion of their account and
               associated personal data.</p>
 
             <h3>1. No Accounts, No User Profiles</h3>
-            <p>Ghost Chat operates entirely as a decentralized peer-to-peer (P2P) application. <strong>We do not maintain user accounts, email lists, contact books, or telemetry servers.</strong> The only user content our server can hold is encrypted messages waiting for delivery. They are deleted once delivered, or automatically after 72 hours at most. From version 1.0.16, encrypted messages also wait on public Nostr relays. They expire there after about four days, but other people run these relays, so we cannot delete the messages there or guarantee that every relay does. A notification for an iPhone can carry the encrypted beginning of a message; Apple may hold it for up to one day if the iPhone cannot be reached.</p>
+            <p>Ghost Chat operates entirely as a decentralized peer-to-peer (P2P) application. <strong>We do not maintain user accounts, email lists, contact books, or telemetry servers.</strong> The only user content our server can hold is encrypted messages waiting for delivery. They are deleted once delivered, or automatically after 72 hours at most. From version 1.0.16, encrypted messages also wait on public Nostr relays. They expire there after about four days, but other people run these relays, so we cannot delete the messages there or guarantee that every relay does. The same applies to files for somebody who is offline: their encrypted pieces wait for up to 7 days on public file servers run by others. A notification for an iPhone can carry the encrypted beginning of a message; Apple may hold it for up to one day if the iPhone cannot be reached.</p>
 
             <h3>2. How to Completely Purge Your Local Data</h3>
             <p>Because all message histories, cryptographic keypairs, contacts, and media files reside strictly on your
